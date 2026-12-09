@@ -60,8 +60,11 @@ void main(){
   vec3 c = acc + bl / 12.0 * bloom * 2.2;
   c *= expo;
   float l = luma(c); c = mix(vec3(l), c, sat);
-  c *= tint; c += lift * (1.0 - clamp(c, 0.0, 1.0));
+  c *= tint;
+  // v3: black lift must NOT touch the ink line (source ink is ~#000112, v2 lifted it to lum ~45 = 'blue pencil' look)
+  c += lift * (1.0 - clamp(c, 0.0, 1.0)) * smoothstep(0.004, 0.05, luma(c));
   c = aces(c * 0.95);
+  c *= 0.84;   // v3: source white-point: windows #acb0c8, heads #ababb9, nothing in the picture is pure white (v2 peaked at lum 228-255)
   vec2 q = vUv - 0.5; q.x *= res.x/res.y;
   c *= 1.0 - vig * smoothstep(0.30, 1.05, length(q) * 1.15);
   c += (hash(vUv * res + time) - 0.5) * grain;

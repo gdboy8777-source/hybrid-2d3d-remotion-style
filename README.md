@@ -42,3 +42,6 @@ Fixed vs v1 (see `docs/POSTMORTEM.md §2`, verified with `docs/compare/*.jpg`): 
 **Still not matching the source** (`POSTMORTEM §4`): no full 160-shot storyboard yet, extras look like pawns, no flat-2D "casting card" mode, hands/props are spheres, rooms are procedural boxes, outline of hero close-ups is still lighter than the source's ~8 px ink ring, CPU render is slow. The demo is a *style test*, not a reproduction.
 
 Samples: `docs/stills/_contact-sheet.jpg`, per-shot stills in `docs/stills/`, source|ours pairs in `docs/compare/`.
+
+## Status (v3) — see `docs/POSTMORTEM_v3.md`
+Audit of v1+v2 against the full source (82 sampled frames + pixel measurements). Fixed and **measured**: ink is black (black level 33 → 6, source 6), picture white-point 230 → 212 (source 185), hero outline 6 px → ~20 px @1920 (source 22–25). New tool `scripts/measure.py` (numeric look-gate). **Not fixed**: hero head is a shaded 3D sphere whereas the source hero is a flat disc with one uniform ink line; pink head tint near orbs; uneven hull ring; extras/props/rooms/storyboard as listed in the post-mortem. Pair: `docs/compare/S-02-v3-source_v2_v3.jpg`.

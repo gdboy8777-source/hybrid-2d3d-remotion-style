@@ -1,6 +1,6 @@
 ---
 name: hybrid-2d3d-remotion
-description: Reverse-engineer an animated explainer that mixes 3D-lit toon scenes, flat 2D cards and 2D typography, then rebuild it (or make new videos in that style) with Remotion + three.js. Use when a reference video has real perspective, depth-of-field, thick-outline toon characters, letterboxing and crisp 2D text on top. v2 - rewritten after docs/POSTMORTEM.md.
+description: Reverse-engineer an animated explainer that mixes 3D-lit toon scenes, flat 2D cards and 2D typography, then rebuild it (or make new videos in that style) with Remotion + three.js. Use when a reference video has real perspective, depth-of-field, thick-outline toon characters, letterboxing and crisp 2D text on top. v3 - adds numeric look-gates and a fix order, after docs/POSTMORTEM_v3.md.
 ---
 
 # Playbook: reverse-engineering a 2D+3D hybrid video in Remotion
@@ -63,3 +63,12 @@ Download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export
 
 ## 6. Don'ts
 No run of static front-on shots; no CSS blur for DOF; no committing source audio/video; no `Math.random`; no unreviewed renders; **no style claim without a source|ours pair**; never commit a token (`git remote set-url origin https://github.com/<repo>.git` after pushing with one).
+
+## 7. v3 additions — the order of work and the numeric gates (read `docs/POSTMORTEM_v3.md`)
+**Fix order (cheapest, biggest first):** ① tone curve (black level, white point, saturation) → ② line weight → ③ shapes/proportions → ④ textures/props → ⑤ motion. Never start at ③ before ① and ② pass.
+1. Extract the *same moment* from the source: `ffmpeg -ss <t> -i src.mp4 -frames:v 1 -vf scale=960:540 src.png`, render ours at scale 0.5 for the shot, then `python3 scripts/measure.py src.png ours.png`.
+2. Gates (tolerances in the script): **black ≈ 6** (ink must be black: never apply black-lift to pixels with luma < 0.05), **white ≈ 185** (no pure white in the picture; output ×0.84 after ACES), **sat ≈ 0.27**, ink-% ≈ 3-11 %, line ≈ 20-25 px @1920 on hero close-ups.
+3. **Line weight is a ratio**: ring ≈ 3.6 % of head diameter (hero close-up). Convert to world metres (head Ø 0.68 m → 0.024 m *visible*, hull 0.047 m because the hull is half hidden), not to a guessed px range.
+4. A gate failing = look at the pair; a gate passing ≠ match. Write `[measured]` / `[unverified]` on every claim in docs.
+5. Hero close-ups in the source are a **flat lavender disc + one uniform ink line + black oval eyes with one catch-light + lens mouth with teeth, no ears, stick neck**. A shaded 3D head is the wrong primitive there (POSTMORTEM_v3 §3.1) — build a flat-hero head next.
+6. Tokens: use `git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push …` so the token never lands in `.git/config`; ask the user to revoke it afterwards.

@@ -68,8 +68,10 @@ export const outlineMat = (thick = 0.021, color = C.ink, minPx = 1.8, maxPx = 20
       gl_Position = clip; }`,
     fragmentShader: `uniform vec3 col; void main(){ gl_FragColor = vec4(col,1.0); }`,
   });
-export const OUTLINE = outlineMat();
-export const OUTLINE_THIN = outlineMat(0.009, C.ink, 1.4, 9);
+/** v3: measured on the source hero close-up: ring = 22-25 px @1920 = 3.6 % of head diameter, pure black (#000112). v2 was ~6 px and lifted-grey. */
+export const INK_BLACK = '#030208';
+export const OUTLINE = outlineMat(0.047, INK_BLACK, 2.5, 44);
+export const OUTLINE_THIN = outlineMat(0.016, INK_BLACK, 1.8, 18);
 
 /* ---------- cached geometry ---------- */
 const geoCache = new Map<string, BufferGeometry>();
