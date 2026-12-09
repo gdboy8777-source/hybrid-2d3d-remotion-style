@@ -14,7 +14,7 @@ const src = (f) => fs.readFileSync(f, 'utf8');
 const looks = [...src('src/ink25d/style/characterCanvas.ts').matchAll(/^  (\w+): \{hair:/gm)].map((m) => m[1]);
 const faces = (src('src/ink25d/style/characterCanvas.ts').match(/export type Face = ([^;]+);/)?.[1] || '').match(/'(\w+)'/g)?.map((s) => s.slice(1, -1)) || [];
 const envs = [...(src('src/ink25d/style/envs/index.tsx').match(/export const ENVS = \{([\s\S]*?)\n\} (?:as|satisfies)/)?.[1] || '').matchAll(/^  (\w+):/gm)].map((m) => m[1]);
-const framings = ['close', 'ots', 'two', 'wide', 'orbs', 'insert'];
+const framings = ['close', 'ots', 'two', 'wide', 'orbs', 'face2', 'insert']; // v6: face2
 
 const errs = [], warn = [];
 const d = b.map((x) => x.end - x.start), med = [...d].sort((x, y) => x - y)[d.length >> 1];

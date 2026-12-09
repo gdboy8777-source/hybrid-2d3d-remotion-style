@@ -12,6 +12,8 @@ export interface OrbSpec {
   size?: number;
   lift?: number;
   color?: [number, number, number];
+  /** v6: false = glowing orb only (crowd bokeh). The source labels 1-3 timers per shot; 10 labels = unreadable clutter */
+  label?: boolean;
 }
 
 export const Orb: React.FC<OrbSpec> = ({size = 1, color = [2.6, 1.9, 0.55]}) => {

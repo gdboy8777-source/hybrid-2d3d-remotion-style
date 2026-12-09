@@ -40,6 +40,9 @@ export interface ActorSpec {
   opacity?: number;
 }
 
+/** v6 follow-through: gestures overshoot ~9 % then settle (v5 eased-in-out = stiff, mannequin arms) */
+const backOut = (x: number) => { const c1 = 1.1, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
 export const PX = 2 / CH; // metres per canvas pixel at scale 1
 export const HEAD_TOP = (CH - 100) * PX; // metres above feet
 
@@ -113,7 +116,7 @@ export const Actor: React.FC<ActorSpec> = (a) => {
       lookY: keyAt(a.lookY ?? 0, st.t).value,
       armsA: armsK.prev,
       armsB: armsK.value,
-      armsT: ease.soft(clamp(armsK.since / 0.35)),
+      armsT: backOut(clamp(armsK.since / 0.42)),
       talk: talking,
       walk: pose.walking ? pose.phase : null,
       legs: a.legs ?? false,

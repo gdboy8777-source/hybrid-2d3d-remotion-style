@@ -14,7 +14,12 @@
     "narrate:it": "python3 scripts/it-narration.py episodes/it-script.json episodes/it-demo.json public/audio/it-narration.mp3 --rate=-2% --pad=0.12",
     "lint:story": "node scripts/storyboard-lint.mjs episodes/it-demo.json",
     "palette": "node scripts/palette.mjs out/stills/*.png --channel=it",
-    "render:it": "remotion render src/index.ts Episode-it-demo out/it-demo.mp4 --gl=${GL:-swangle} --concurrency=2"
+    "render:it": "remotion render src/index.ts Episode-it-demo out/it-demo.mp4 --gl=${GL:-swangle} --concurrency=2",
+    "audit:anim": "node scripts/animation-audit.mjs",
+    "audit:ref": "node scripts/animation-audit.mjs episodes/it-ref.json",
+    "narrate:ref": "python3 scripts/it-narration.py episodes/it-ref-script.json episodes/it-ref.json public/audio/it-ref.mp3 --rate=+10% --pad=0.08",
+    "render:ref": "remotion render src/index.ts Episode-it-ref out/it-ref.mp4 --gl=${GL:-swangle} --concurrency=2",
+    "reference:cuts": "python3 scripts/reference-cuts.py"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

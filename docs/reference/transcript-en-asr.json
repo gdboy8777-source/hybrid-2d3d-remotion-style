@@ -1,0 +1,1827 @@
+[
+{
+"s": 0.0,
+"e": 3.2,
+"t": "Four people in this cafeteria find you attractive."
+},
+{
+"s": 3.2,
+"e": 4.52,
+"t": "You can see them."
+},
+{
+"s": 4.52,
+"e": 7.5,
+"t": "Each one has a small gold light overhead."
+},
+{
+"s": 7.5,
+"e": 9.6,
+"t": "A timer runs under each light."
+},
+{
+"s": 9.6,
+"e": 13.16,
+"t": "The girl two tables over has had hers for nine seconds."
+},
+{
+"s": 13.16,
+"e": 16.0,
+"t": "The goalkeeper has had his for four minutes."
+},
+{
+"s": 16.0,
+"e": 17.44,
+"t": "You look back at your tray."
+},
+{
+"s": 17.44,
+"e": 20.4,
+"t": "Somebody in the lunch line gets one for a single second."
+},
+{
+"s": 20.4,
+"e": 21.8,
+"t": "You're staring."
+},
+{
+"s": 21.8,
+"e": 23.4,
+"t": "Tess is your best friend."
+},
+{
+"s": 23.4,
+"e": 25.04,
+"t": "She's stealing your fries."
+},
+{
+"s": 25.04,
+"e": 28.72,
+"t": "Her timer says three years, two months, and 11 days."
+},
+{
+"s": 28.72,
+"e": 30.6,
+"t": "Then Camille looks your way."
+},
+{
+"s": 30.6,
+"e": 32.52,
+"t": "You've liked her since ninth grade."
+},
+{
+"s": 32.52,
+"e": 34.0,
+"t": "A fifth light comes on."
+},
+{
+"s": 34.0,
+"e": 35.64,
+"t": "It lasts three seconds."
+},
+{
+"s": 35.64,
+"e": 38.56,
+"t": "Told you, not in a million years."
+},
+{
+"s": 38.56,
+"e": 40.84,
+"t": "You believe there's a trick to everything."
+},
+{
+"s": 40.84,
+"e": 44.16,
+"t": "And now every feeling in this room comes with a stopwatch."
+},
+{
+"s": 44.16,
+"e": 47.16,
+"t": "You can test what starts a light and what keeps it on."
+},
+{
+"s": 47.16,
+"e": 49.16,
+"t": "But the longest timer in this cafeteria"
+},
+{
+"s": 49.16,
+"e": 51.28,
+"t": "is going to stop while you watch."
+},
+{
+"s": 51.28,
+"e": 54.4,
+"t": "So what if you could see who finds you attractive"
+},
+{
+"s": 54.4,
+"e": 55.64,
+"t": "and for how long?"
+},
+{
+"s": 55.64,
+"e": 58.76,
+"t": "A light lasts exactly as long as the feeling does."
+},
+{
+"s": 58.76,
+"e": 61.36,
+"t": "It never burns one second longer."
+},
+{
+"s": 61.36,
+"e": 62.76,
+"t": "You tell her right there."
+},
+{
+"s": 62.76,
+"e": 65.04,
+"t": "I can see who finds me attractive."
+},
+{
+"s": 65.04,
+"e": 67.24,
+"t": "There's a light and a number."
+},
+{
+"s": 67.24,
+"e": 68.76,
+"t": "How long does it say?"
+},
+{
+"s": 68.76,
+"e": 71.28,
+"t": "Then she asks if it's anyone she knows."
+},
+{
+"s": 71.28,
+"e": 73.16,
+"t": "Not you, obviously."
+},
+{
+"s": 73.16,
+"e": 75.04,
+"t": "From right, obviously."
+},
+{
+"s": 75.04,
+"e": 77.64,
+"t": "The timer over her head adds a second."
+},
+{
+"s": 77.64,
+"e": 79.12,
+"t": "Then it adds another."
+},
+{
+"s": 79.12,
+"e": 81.6,
+"t": "You've never noticed in three years."
+},
+{
+"s": 81.6,
+"e": 83.84,
+"t": "In one study, men missed a woman's flirting"
+},
+{
+"s": 83.84,
+"e": 85.8,
+"t": "about two times out of three."
+},
+{
+"s": 85.8,
+"e": 88.64,
+"t": "You could tell her now, but you lose the one person"
+},
+{
+"s": 88.64,
+"e": 90.44,
+"t": "you never have to impress."
+},
+{
+"s": 90.44,
+"e": 93.28,
+"t": "On the 310 bus home, her head finds your shoulder"
+},
+{
+"s": 93.28,
+"e": 94.72,
+"t": "by the second stop."
+},
+{
+"s": 94.72,
+"e": 96.28,
+"t": "She sleeps the whole way."
+},
+{
+"s": 96.28,
+"e": 98.2,
+"t": "It's been like this since 10th grade."
+},
+{
+"s": 98.2,
+"e": 101.08,
+"t": "In the window, her reflection keeps its light."
+},
+{
+"s": 101.08,
+"e": 103.32,
+"t": "Your own reflection has nothing over it."
+},
+{
+"s": 103.32,
+"e": 105.56,
+"t": "You ride four stops past your own."
+},
+{
+"s": 105.56,
+"e": 106.64,
+"t": "You always do."
+},
+{
+"s": 106.64,
+"e": 108.24,
+"t": "Today you do the math."
+},
+{
+"s": 108.24,
+"e": 109.6,
+"t": "Three years back."
+},
+{
+"s": 109.6,
+"e": 112.52,
+"t": "Then two months, then 11 days."
+},
+{
+"s": 112.52,
+"e": 114.72,
+"t": "You land on a Thursday in December,"
+},
+{
+"s": 114.72,
+"e": 116.76,
+"t": "the ninth grade winter showcase."
+},
+{
+"s": 116.76,
+"e": 119.44,
+"t": "She sang her own song and lost the second verse"
+},
+{
+"s": 119.44,
+"e": 121.48,
+"t": "in front of 400 parents."
+},
+{
+"s": 121.48,
+"e": 122.96,
+"t": "You were in row five."
+},
+{
+"s": 122.96,
+"e": 124.2,
+"t": "You didn't know her name."
+},
+{
+"s": 124.2,
+"e": 126.0,
+"t": "You sang her first verse back at her"
+},
+{
+"s": 126.0,
+"e": 128.32,
+"t": "as loud and as wrong as you could."
+},
+{
+"s": 128.32,
+"e": 130.0,
+"t": "The room laughed with you."
+},
+{
+"s": 130.0,
+"e": 131.28,
+"t": "The verse came back."
+},
+{
+"s": 131.28,
+"e": 133.96,
+"t": "She sang the rest of it straight at row five."
+},
+{
+"s": 133.96,
+"e": 137.4,
+"t": "Her light is exactly as old as your friendship."
+},
+{
+"s": 137.4,
+"e": 140.64,
+"t": "The next morning, you only walk up to people with a light."
+},
+{
+"s": 140.64,
+"e": 144.72,
+"t": "The girl behind you in Spanish has had hers for 41 seconds."
+},
+{
+"s": 144.72,
+"e": 147.12,
+"t": "She lends you her notes before you finish asking."
+},
+{
+"s": 147.12,
+"e": 150.68,
+"t": "You get the last slice and the good seat just by asking."
+},
+{
+"s": 150.68,
+"e": 154.48,
+"t": "By the last bell, nobody has said no to you even once."
+},
+{
+"s": 154.48,
+"e": 157.2,
+"t": "At her locker, Camille gives you four seconds."
+},
+{
+"s": 157.2,
+"e": 158.56,
+"t": "It's your best so far."
+},
+{
+"s": 158.56,
+"e": 161.04,
+"t": "So your belief becomes a plan."
+},
+{
+"s": 161.04,
+"e": 162.76,
+"t": "You'll find out what starts a light"
+},
+{
+"s": 162.76,
+"e": 164.72,
+"t": "and then what keeps hers on."
+},
+{
+"s": 164.72,
+"e": 166.52,
+"t": "Tess opens a notebook for you."
+},
+{
+"s": 166.52,
+"e": 168.04,
+"t": "She draws two columns."
+},
+{
+"s": 168.04,
+"e": 170.56,
+"t": "Her rule is one change at a time."
+},
+{
+"s": 170.56,
+"e": 172.0,
+"t": "You write down the seconds."
+},
+{
+"s": 172.0,
+"e": 174.24,
+"t": "You log every light in the building."
+},
+{
+"s": 174.24,
+"e": 178.12,
+"t": "A sophomore you've never spoken to has had one for two months."
+},
+{
+"s": 178.12,
+"e": 179.84,
+"t": "The girl who beat you for class treasurer"
+},
+{
+"s": 179.84,
+"e": 182.4,
+"t": "gives you 11 seconds twice a day."
+},
+{
+"s": 182.4,
+"e": 185.4,
+"t": "While you write, a junior named Trevor walks up to her."
+},
+{
+"s": 185.4,
+"e": 186.92,
+"t": "He gets as far as her name."
+},
+{
+"s": 186.92,
+"e": 188.56,
+"t": "No, Trevor."
+},
+{
+"s": 188.56,
+"e": 190.4,
+"t": "That makes four boys this year."
+},
+{
+"s": 190.4,
+"e": 192.32,
+"t": "None got to finish the question."
+},
+{
+"s": 192.32,
+"e": 195.12,
+"t": "A face gets judged in a tenth of a second."
+},
+{
+"s": 195.12,
+"e": 198.12,
+"t": "Scientists flashed faces for exactly that long."
+},
+{
+"s": 198.12,
+"e": 200.36,
+"t": "Then they gave people unlimited time."
+},
+{
+"s": 200.36,
+"e": 202.16,
+"t": "The verdicts barely moved."
+},
+{
+"s": 202.16,
+"e": 205.8,
+"t": "Most of your lights are a tenth of a second that got lucky."
+},
+{
+"s": 205.8,
+"e": 209.48,
+"t": "For experiment one, Tess has you take the same library chair"
+},
+{
+"s": 209.48,
+"e": 212.88,
+"t": "for 15 days and say nothing to anyone."
+},
+{
+"s": 212.88,
+"e": 214.24,
+"t": "Tess makes a prediction."
+},
+{
+"s": 214.24,
+"e": 216.16,
+"t": "You'll get two on day 10."
+},
+{
+"s": 216.16,
+"e": 218.28,
+"t": "Two timers start on day 10."
+},
+{
+"s": 218.28,
+"e": 220.6,
+"t": "One is over the girl at the front desk."
+},
+{
+"s": 220.6,
+"e": 223.32,
+"t": "The other is over the boy who puts the books back."
+},
+{
+"s": 223.32,
+"e": 225.76,
+"t": "Neither has ever heard your voice."
+},
+{
+"s": 225.76,
+"e": 229.64,
+"t": "Two psychologists once had four women sit in on a college course."
+},
+{
+"s": 229.64,
+"e": 231.48,
+"t": "They talked to nobody."
+},
+{
+"s": 231.48,
+"e": 233.44,
+"t": "The more classes a woman showed up for,"
+},
+{
+"s": 233.44,
+"e": 235.68,
+"t": "the more attractive the students rated her."
+},
+{
+"s": 235.68,
+"e": 238.76,
+"t": "You found experiment two online in a French study."
+},
+{
+"s": 238.76,
+"e": 240.8,
+"t": "It reported that a man with a guitar case"
+},
+{
+"s": 240.8,
+"e": 243.2,
+"t": "gets more than twice as many phone numbers."
+},
+{
+"s": 243.2,
+"e": 245.4,
+"t": "You borrow a case from Tess's brother."
+},
+{
+"s": 245.4,
+"e": 247.24,
+"t": "Tess sees one problem."
+},
+{
+"s": 247.24,
+"e": 248.16,
+"t": "You don't play."
+},
+{
+"s": 248.16,
+"e": 249.76,
+"t": "They don't know that."
+},
+{
+"s": 249.76,
+"e": 252.56,
+"t": "The hallway turns gold for you on Monday morning."
+},
+{
+"s": 252.56,
+"e": 254.56,
+"t": "Two freshmen ask if you're in a band."
+},
+{
+"s": 254.56,
+"e": 257.28,
+"t": "A girl from the swim team holds the door for the case."
+},
+{
+"s": 257.28,
+"e": 259.4,
+"t": "Camille gives you nine seconds."
+},
+{
+"s": 259.4,
+"e": 261.68,
+"t": "That study was retracted in 2020."
+},
+{
+"s": 261.68,
+"e": 263.04,
+"t": "The journal took it back."
+},
+{
+"s": 263.04,
+"e": 264.72,
+"t": "Your lights didn't get the news."
+},
+{
+"s": 264.72,
+"e": 267.52,
+"t": "Tess writes four words under Monday's numbers."
+},
+{
+"s": 267.52,
+"e": 269.52,
+"t": "Trix get you seconds."
+},
+{
+"s": 269.52,
+"e": 272.56,
+"t": "Every light from Monday is out by lunch."
+},
+{
+"s": 272.56,
+"e": 275.04,
+"t": "So the case comes with you every morning."
+},
+{
+"s": 275.04,
+"e": 277.96,
+"t": "Every morning the hallway turns gold again."
+},
+{
+"s": 277.96,
+"e": 279.88,
+"t": "And it goes dark again by lunch."
+},
+{
+"s": 279.88,
+"e": 281.8,
+"t": "You don't walk up to people anymore."
+},
+{
+"s": 281.8,
+"e": 283.24,
+"t": "They walk up to you."
+},
+{
+"s": 283.24,
+"e": 285.8,
+"t": "By April, your notebook shows a pattern."
+},
+{
+"s": 285.8,
+"e": 287.88,
+"t": "Camille's seconds follow the room."
+},
+{
+"s": 287.88,
+"e": 290.48,
+"t": "She gives you four seconds with a few lights around you"
+},
+{
+"s": 290.48,
+"e": 292.44,
+"t": "and nine in a full hallway."
+},
+{
+"s": 292.44,
+"e": 293.96,
+"t": "At the bonfire by the lake,"
+},
+{
+"s": 293.96,
+"e": 296.28,
+"t": "half the senior class has a light for you."
+},
+{
+"s": 296.28,
+"e": 297.6,
+"t": "You get 31."
+},
+{
+"s": 297.6,
+"e": 301.0,
+"t": "People who've just met mostly agree on who's attractive"
+},
+{
+"s": 301.0,
+"e": 302.52,
+"t": "and they copy each other."
+},
+{
+"s": 302.52,
+"e": 306.16,
+"t": "In one experiment, women watched videos of real speed dates."
+},
+{
+"s": 306.16,
+"e": 308.04,
+"t": "When the woman on screen liked the man,"
+},
+{
+"s": 308.04,
+"e": 310.12,
+"t": "the women watching liked him more."
+},
+{
+"s": 310.12,
+"e": 311.84,
+"t": "Your notebook says it plainly."
+},
+{
+"s": 311.84,
+"e": 314.68,
+"t": "You need a bigger room more than you need a better trick."
+},
+{
+"s": 314.68,
+"e": 317.52,
+"t": "The biggest room in school is the spring showcase."
+},
+{
+"s": 317.52,
+"e": 320.76,
+"t": "It fills 400 seats on the last Friday and April."
+},
+{
+"s": 320.76,
+"e": 322.24,
+"t": "Tess will be up in the booth."
+},
+{
+"s": 322.24,
+"e": 325.32,
+"t": "She has run the lights for every show since ninth grade."
+},
+{
+"s": 325.32,
+"e": 328.2,
+"t": "She hasn't stood on that stage since she lost her verse."
+},
+{
+"s": 328.2,
+"e": 331.04,
+"t": "At the sign up sheet, Camille sees your guitar case."
+},
+{
+"s": 331.04,
+"e": 334.24,
+"t": "She asks if you play and she's already writing your name."
+},
+{
+"s": 334.24,
+"e": 335.72,
+"t": "Her light is on."
+},
+{
+"s": 335.72,
+"e": 337.68,
+"t": "You watch the timer instead of thinking."
+},
+{
+"s": 337.68,
+"e": 339.36,
+"t": "Yeah, I play."
+},
+{
+"s": 339.36,
+"e": 341.28,
+"t": "The timer hits 35 seconds"
+},
+{
+"s": 341.28,
+"e": 343.76,
+"t": "and Tess doesn't write that one down."
+},
+{
+"s": 343.76,
+"e": 347.32,
+"t": "Tess's brother spends three weeks teaching you one chord."
+},
+{
+"s": 347.32,
+"e": 349.48,
+"t": "Your fingers get it wrong every time."
+},
+{
+"s": 349.48,
+"e": 351.28,
+"t": "There's no trick to a guitar."
+},
+{
+"s": 351.28,
+"e": 352.88,
+"t": "The afternoon before the show,"
+},
+{
+"s": 352.88,
+"e": 354.72,
+"t": "you climb up to the light booth."
+},
+{
+"s": 354.72,
+"e": 356.4,
+"t": "You tell Tess the truth."
+},
+{
+"s": 356.4,
+"e": 357.68,
+"t": "You've got nothing."
+},
+{
+"s": 357.68,
+"e": 359.72,
+"t": "She's writing tomorrow's Q sheet."
+},
+{
+"s": 359.72,
+"e": 362.24,
+"t": "Every light change in a show waits for a line."
+},
+{
+"s": 362.24,
+"e": 364.36,
+"t": "Somebody on stage says the words."
+},
+{
+"s": 364.36,
+"e": 366.04,
+"t": "She hits the switch up here."
+},
+{
+"s": 366.04,
+"e": 368.44,
+"t": "Your act needs one line to end on."
+},
+{
+"s": 368.44,
+"e": 370.56,
+"t": "On that line, she'll put out every light"
+},
+{
+"s": 370.56,
+"e": 371.96,
+"t": "but the spotlight on you."
+},
+{
+"s": 371.96,
+"e": 374.16,
+"t": "You have a guitar and no line."
+},
+{
+"s": 374.16,
+"e": 376.64,
+"t": "She unpins the oldest sheet in the booth."
+},
+{
+"s": 376.64,
+"e": 378.92,
+"t": "It's from the ninth grade winter showcase."
+},
+{
+"s": 378.92,
+"e": 380.08,
+"t": "It's her own act."
+},
+{
+"s": 380.08,
+"e": 382.68,
+"t": "Q19 was waiting for one line."
+},
+{
+"s": 382.68,
+"e": 383.92,
+"t": "You read it out loud."
+},
+{
+"s": 383.92,
+"e": 386.84,
+"t": "I like every room better with you in it."
+},
+{
+"s": 386.84,
+"e": 389.16,
+"t": "It's the first line of the verse she lost."
+},
+{
+"s": 389.16,
+"e": 390.44,
+"t": "She found it again that night"
+},
+{
+"s": 390.44,
+"e": 392.0,
+"t": "and sang it straight at you."
+},
+{
+"s": 392.0,
+"e": 393.0,
+"t": "Take mine."
+},
+{
+"s": 393.0,
+"e": 395.44,
+"t": "Nobody has said it on that stage since."
+},
+{
+"s": 395.44,
+"e": 397.68,
+"t": "You take the line because it's a good line"
+},
+{
+"s": 397.68,
+"e": 399.84,
+"t": "and you tell yourself that's all it is."
+},
+{
+"s": 399.84,
+"e": 401.64,
+"t": "She pencils it into your act."
+},
+{
+"s": 401.64,
+"e": 404.24,
+"t": "Then she swings the spotlight down to test it."
+},
+{
+"s": 404.24,
+"e": 407.28,
+"t": "For one second, the circle sits a foot too high."
+},
+{
+"s": 407.28,
+"e": 409.76,
+"t": "It rests on the empty air above your head."
+},
+{
+"s": 409.76,
+"e": 412.04,
+"t": "Then it drops to your face."
+},
+{
+"s": 412.04,
+"e": 414.28,
+"t": "It's the last period on Friday."
+},
+{
+"s": 414.28,
+"e": 417.04,
+"t": "Every seat in the auditorium is taken."
+},
+{
+"s": 417.04,
+"e": 418.56,
+"t": "The house lights go down."
+},
+{
+"s": 418.56,
+"e": 420.44,
+"t": "The stage stays bright."
+},
+{
+"s": 420.44,
+"e": 421.56,
+"t": "You're on a stool."
+},
+{
+"s": 421.56,
+"e": 423.8,
+"t": "You hold a guitar and you don't touch."
+},
+{
+"s": 423.8,
+"e": 426.64,
+"t": "400 classmates are waiting for a song."
+},
+{
+"s": 426.64,
+"e": 428.08,
+"t": "You can't play one."
+},
+{
+"s": 428.08,
+"e": 430.28,
+"t": "The silence goes on too long."
+},
+{
+"s": 430.28,
+"e": 432.36,
+"t": "Camille is in row five."
+},
+{
+"s": 432.36,
+"e": 435.16,
+"t": "I like every room better with you in it."
+},
+{
+"s": 435.16,
+"e": 437.8,
+"t": "That line puts out every light but one."
+},
+{
+"s": 437.8,
+"e": 440.6,
+"t": "A tight white circle holds you in the dark."
+},
+{
+"s": 440.6,
+"e": 443.04,
+"t": "Test does it exactly as she wrote it."
+},
+{
+"s": 443.04,
+"e": 445.28,
+"t": "Then the dark turns gold."
+},
+{
+"s": 445.28,
+"e": 448.52,
+"t": "300 small lights come on row after row."
+},
+{
+"s": 448.52,
+"e": 450.72,
+"t": "Every timer says four seconds."
+},
+{
+"s": 450.72,
+"e": 453.4,
+"t": "You have never seen so many at once."
+},
+{
+"s": 453.4,
+"e": 455.2,
+"t": "The applause goes on."
+},
+{
+"s": 455.2,
+"e": 458.76,
+"t": "In row five, Camille's timer passes 35 seconds."
+},
+{
+"s": 458.76,
+"e": 459.96,
+"t": "It keeps running."
+},
+{
+"s": 459.96,
+"e": 461.8,
+"t": "You look up at the booth to share it."
+},
+{
+"s": 461.8,
+"e": 463.64,
+"t": "You share everything with her."
+},
+{
+"s": 463.64,
+"e": 465.08,
+"t": "Her timer has stopped."
+},
+{
+"s": 465.08,
+"e": 468.44,
+"t": "It says three years, four months, and nine days."
+},
+{
+"s": 468.44,
+"e": 470.6,
+"t": "The circle on you doesn't move an inch."
+},
+{
+"s": 470.6,
+"e": 473.52,
+"t": "And behind the glass, her light goes out."
+},
+{
+"s": 473.52,
+"e": 476.0,
+"t": "You climb to the booth after the show to tell her."
+},
+{
+"s": 476.0,
+"e": 478.4,
+"t": "In three years, she has never left"
+},
+{
+"s": 478.4,
+"e": 479.96,
+"t": "before the stage was cleared."
+},
+{
+"s": 479.96,
+"e": 483.2,
+"t": "Tonight, the board is covered and her jacket is gone."
+},
+{
+"s": 483.2,
+"e": 486.44,
+"t": "On Monday, most of your 300 lights are dark."
+},
+{
+"s": 486.44,
+"e": 487.96,
+"t": "Camille's is still on."
+},
+{
+"s": 487.96,
+"e": 490.6,
+"t": "It says two days and 18 hours."
+},
+{
+"s": 490.6,
+"e": 492.56,
+"t": "The hallway moves aside for you."
+},
+{
+"s": 492.56,
+"e": 494.36,
+"t": "A stranger carries your tray."
+},
+{
+"s": 494.36,
+"e": 495.96,
+"t": "Camille saves you a seat."
+},
+{
+"s": 495.96,
+"e": 498.2,
+"t": "She talks about prom as if it's settled."
+},
+{
+"s": 498.2,
+"e": 501.0,
+"t": "Across the cafeteria, the goalkeeper's timer says"
+},
+{
+"s": 501.0,
+"e": 502.72,
+"t": "two months and a day."
+},
+{
+"s": 502.72,
+"e": 504.12,
+"t": "You look back at your tray."
+},
+{
+"s": 504.12,
+"e": 506.96,
+"t": "By the numbers, you've never had a week like it."
+},
+{
+"s": 506.96,
+"e": 510.4,
+"t": "By Wednesday, there are 11 guitar cases in the hallway."
+},
+{
+"s": 510.4,
+"e": 512.28,
+"t": "Not one has a light near it."
+},
+{
+"s": 512.28,
+"e": 516.36,
+"t": "On Thursday, Camille's timer says seven minutes and 12 seconds."
+},
+{
+"s": 516.36,
+"e": 518.68,
+"t": "It should say almost six days."
+},
+{
+"s": 518.68,
+"e": 520.4,
+"t": "Her light went out in the night."
+},
+{
+"s": 520.4,
+"e": 522.68,
+"t": "This morning, she saw your guitar case."
+},
+{
+"s": 522.68,
+"e": 524.4,
+"t": "A new one started from zero."
+},
+{
+"s": 524.4,
+"e": 526.76,
+"t": "A light never picks up where it left off."
+},
+{
+"s": 526.76,
+"e": 529.0,
+"t": "It's shorter every morning after that."
+},
+{
+"s": 529.0,
+"e": 530.8,
+"t": "One lasts 19 minutes."
+},
+{
+"s": 530.8,
+"e": 532.6,
+"t": "The next lasts six."
+},
+{
+"s": 532.6,
+"e": 535.16,
+"t": "One Monday in May, it doesn't start at all."
+},
+{
+"s": 535.16,
+"e": 536.4,
+"t": "She's kind about it."
+},
+{
+"s": 536.4,
+"e": 538.96,
+"t": "She says you're quieter when nobody's watching"
+},
+{
+"s": 538.96,
+"e": 540.92,
+"t": "and she doesn't really know that boy."
+},
+{
+"s": 540.92,
+"e": 544.24,
+"t": "She liked the show and you ran out of show."
+},
+{
+"s": 544.24,
+"e": 546.76,
+"t": "Nobody takes your fries at lunch."
+},
+{
+"s": 546.76,
+"e": 548.56,
+"t": "Tess eats up in the booth now."
+},
+{
+"s": 548.56,
+"e": 550.24,
+"t": "She rides the late bus."
+},
+{
+"s": 550.24,
+"e": 553.24,
+"t": "One day, you see her at the far end of a hallway."
+},
+{
+"s": 553.24,
+"e": 554.48,
+"t": "She doesn't wave."
+},
+{
+"s": 554.48,
+"e": 556.2,
+"t": "There's nothing over her head."
+},
+{
+"s": 556.2,
+"e": 559.16,
+"t": "That light was part of her face for two months."
+},
+{
+"s": 559.16,
+"e": 562.08,
+"t": "In your notebook, her handwriting stops in April."
+},
+{
+"s": 562.08,
+"e": 564.32,
+"t": "The pages after that are yours."
+},
+{
+"s": 564.32,
+"e": 566.84,
+"t": "So you run the one experiment that was real."
+},
+{
+"s": 566.84,
+"e": 569.12,
+"t": "You take the chair next to hers in the library."
+},
+{
+"s": 569.12,
+"e": 571.28,
+"t": "You sit there for 15 days."
+},
+{
+"s": 571.28,
+"e": 572.8,
+"t": "You don't say a word."
+},
+{
+"s": 572.8,
+"e": 574.44,
+"t": "You look up on day 10."
+},
+{
+"s": 574.44,
+"e": 575.76,
+"t": "Nothing has started."
+},
+{
+"s": 575.76,
+"e": 577.6,
+"t": "She keeps her eyes on her homework."
+},
+{
+"s": 577.6,
+"e": 579.76,
+"t": "The scientists who found that strangers agree"
+},
+{
+"s": 579.76,
+"e": 580.8,
+"t": "kept watching."
+},
+{
+"s": 580.8,
+"e": 583.96,
+"t": "People who have known each other for months agree far less."
+},
+{
+"s": 583.96,
+"e": 586.96,
+"t": "Each one sees something the room never voted on."
+},
+{
+"s": 586.96,
+"e": 588.32,
+"t": "So you try words."
+},
+{
+"s": 588.32,
+"e": 590.0,
+"t": "You wait for her at the late bus."
+},
+{
+"s": 590.0,
+"e": 591.4,
+"t": "You tell her you're sorry."
+},
+{
+"s": 591.4,
+"e": 593.0,
+"t": "She asks you what for."
+},
+{
+"s": 593.0,
+"e": 594.8,
+"t": "To answer, you'd have to say what you've"
+},
+{
+"s": 594.8,
+"e": 596.92,
+"t": "watched over her head since February."
+},
+{
+"s": 596.92,
+"e": 598.52,
+"t": "For the line?"
+},
+{
+"s": 598.52,
+"e": 600.08,
+"t": "It was a good line."
+},
+{
+"s": 600.08,
+"e": 602.12,
+"t": "Then she looks at the air above your head."
+},
+{
+"s": 602.12,
+"e": 604.4,
+"t": "She looks at it the way you'd look at a clock"
+},
+{
+"s": 604.4,
+"e": 606.36,
+"t": "and she gets on the late bus."
+},
+{
+"s": 606.36,
+"e": 608.2,
+"t": "You ride the three 10 alone now"
+},
+{
+"s": 608.2,
+"e": 610.16,
+"t": "with your notebook open on your knees."
+},
+{
+"s": 610.16,
+"e": 613.6,
+"t": "It holds three months of notes on hundreds of strangers."
+},
+{
+"s": 613.6,
+"e": 615.68,
+"t": "There isn't one page about her."
+},
+{
+"s": 615.68,
+"e": 618.36,
+"t": "About two out of three couples start out as friends."
+},
+{
+"s": 618.36,
+"e": 622.0,
+"t": "And most studies of how love begins look only at strangers."
+},
+{
+"s": 622.0,
+"e": 623.84,
+"t": "Science made your mistake."
+},
+{
+"s": 623.84,
+"e": 625.52,
+"t": "It studied the cafeteria."
+},
+{
+"s": 625.52,
+"e": 627.32,
+"t": "You turn to a clean page."
+},
+{
+"s": 627.32,
+"e": 628.48,
+"t": "You write her name."
+},
+{
+"s": 628.48,
+"e": 631.2,
+"t": "Under it, you write what you can't explain."
+},
+{
+"s": 631.2,
+"e": 633.48,
+"t": "You told her about a number on day one."
+},
+{
+"s": 633.48,
+"e": 634.96,
+"t": "She asked you how long."
+},
+{
+"s": 634.96,
+"e": 637.52,
+"t": "She knew day 10 would bring two lights."
+},
+{
+"s": 637.52,
+"e": 640.0,
+"t": "Four boys never got to finish a question."
+},
+{
+"s": 640.0,
+"e": 642.64,
+"t": "And she looked above your head like checking a clock."
+},
+{
+"s": 642.64,
+"e": 644.68,
+"t": "It isn't enough without a measurement."
+},
+{
+"s": 644.68,
+"e": 646.8,
+"t": "The school has posted the showcase."
+},
+{
+"s": 646.8,
+"e": 649.44,
+"t": "A camera sees no lights and no timers."
+},
+{
+"s": 649.44,
+"e": 651.84,
+"t": "It sees a stage and a white circle."
+},
+{
+"s": 651.84,
+"e": 656.48,
+"t": "In act after act, her circle sits dead center on every face."
+},
+{
+"s": 656.48,
+"e": 660.24,
+"t": "It follows a juggler across the whole stage and never loses him."
+},
+{
+"s": 660.24,
+"e": 662.92,
+"t": "In your act, from the first second to the last,"
+},
+{
+"s": 662.92,
+"e": 665.36,
+"t": "your face sits at the bottom of the circle."
+},
+{
+"s": 665.36,
+"e": 668.6,
+"t": "The circle is a foot too high and it never moves."
+},
+{
+"s": 668.6,
+"e": 670.16,
+"t": "You watch it four times."
+},
+{
+"s": 670.16,
+"e": 673.4,
+"t": "Then you get off at the next stop and walk back to school."
+},
+{
+"s": 673.4,
+"e": 676.6,
+"t": "She's coiling cable in the booth above the dark stage."
+},
+{
+"s": 676.6,
+"e": 678.32,
+"t": "You were a foot too high."
+},
+{
+"s": 678.32,
+"e": 679.68,
+"t": "The whole act."
+},
+{
+"s": 679.68,
+"e": 681.36,
+"t": "I wasn't aiming at you."
+},
+{
+"s": 681.36,
+"e": 682.92,
+"t": "She puts the cable down."
+},
+{
+"s": 682.92,
+"e": 684.28,
+"t": "Want to know yours?"
+},
+{
+"s": 684.28,
+"e": 687.12,
+"t": "You have never seen anything over your own head."
+},
+{
+"s": 687.12,
+"e": 690.24,
+"t": "Two years, eight months, six days."
+},
+{
+"s": 690.24,
+"e": 693.8,
+"t": "It came on in October of 10th grade on a bus ride home."
+},
+{
+"s": 693.8,
+"e": 695.8,
+"t": "She watched it come on in the window."
+},
+{
+"s": 695.8,
+"e": 698.12,
+"t": "She'd been seeing lights for a month by then."
+},
+{
+"s": 698.12,
+"e": 701.76,
+"t": "You said, not you, obviously, with that light on above you."
+},
+{
+"s": 701.76,
+"e": 704.36,
+"t": "It stayed on through every trick you tried."
+},
+{
+"s": 704.36,
+"e": 706.44,
+"t": "At the showcase, on her own line,"
+},
+{
+"s": 706.44,
+"e": 708.52,
+"t": "she put out every light in the hall."
+},
+{
+"s": 708.52,
+"e": 711.24,
+"t": "The one circle left in the dark was hers."
+},
+{
+"s": 711.24,
+"e": 714.8,
+"t": "She kept that circle on the one light she'd ever wanted to keep."
+},
+{
+"s": 714.8,
+"e": 718.04,
+"t": "It burned over your head while you gave her line to row five."
+},
+{
+"s": 718.04,
+"e": 720.28,
+"t": "You look at the dark air over her head."
+},
+{
+"s": 720.28,
+"e": 724.52,
+"t": "Yours stopped at three years, four months, nine days."
+},
+{
+"s": 724.52,
+"e": 725.96,
+"t": "She didn't know the number."
+},
+{
+"s": 725.96,
+"e": 728.12,
+"t": "She has never seen her own light either."
+},
+{
+"s": 728.12,
+"e": 730.24,
+"t": "You pointed the air over your own head."
+},
+{
+"s": 730.24,
+"e": 731.72,
+"t": "Mine's still on."
+},
+{
+"s": 731.72,
+"e": 733.76,
+"t": "A light isn't a choice."
+},
+{
+"s": 733.76,
+"e": 735.32,
+"t": "She switches off the board."
+},
+{
+"s": 735.32,
+"e": 737.8,
+"t": "The whole booth goes dark around you."
+},
+{
+"s": 737.8,
+"e": 739.4,
+"t": "On the last day of school,"
+},
+{
+"s": 739.4,
+"e": 741.96,
+"t": "you leave your guitar case in the band room."
+},
+{
+"s": 741.96,
+"e": 744.28,
+"t": "You give up your chair in the library."
+},
+{
+"s": 744.28,
+"e": 747.92,
+"t": "Your lights go out one by one in the hallway behind you."
+},
+{
+"s": 747.92,
+"e": 749.76,
+"t": "Two of your lights stay lit."
+},
+{
+"s": 749.76,
+"e": 751.52,
+"t": "You don't check who they are."
+},
+{
+"s": 751.52,
+"e": 753.76,
+"t": "There's no late bus on the last day."
+},
+{
+"s": 753.76,
+"e": 756.0,
+"t": "Test is by the window on the 310."
+},
+{
+"s": 756.0,
+"e": 757.72,
+"t": "There's nothing over her head."
+},
+{
+"s": 757.72,
+"e": 760.24,
+"t": "The seat next to her is the only empty one."
+},
+{
+"s": 760.24,
+"e": 762.16,
+"t": "She lets you sit down next to her."
+},
+{
+"s": 762.16,
+"e": 764.4,
+"t": "You count back from the number she gave you."
+},
+{
+"s": 764.4,
+"e": 767.12,
+"t": "Two years, eight months, seven days ago"
+},
+{
+"s": 767.12,
+"e": 768.92,
+"t": "was a Thursday in October."
+},
+{
+"s": 768.92,
+"e": 772.08,
+"t": "It was 10th grade and the bus home from the planetarium."
+},
+{
+"s": 772.08,
+"e": 775.0,
+"t": "She talked about Andromeda for 40 minutes."
+},
+{
+"s": 775.0,
+"e": 778.4,
+"t": "The light you see from it is two and a half million years old."
+},
+{
+"s": 778.4,
+"e": 780.28,
+"t": "Then in the middle of a sentence,"
+},
+{
+"s": 780.28,
+"e": 782.36,
+"t": "she was asleep against your shoulder."
+},
+{
+"s": 782.36,
+"e": 784.56,
+"t": "You didn't move for four stops."
+},
+{
+"s": 784.56,
+"e": 786.72,
+"t": "Your stop goes by outside the window."
+},
+{
+"s": 786.72,
+"e": 788.72,
+"t": "You fell asleep on my shoulder."
+},
+{
+"s": 788.72,
+"e": 790.44,
+"t": "I let my stop go by."
+},
+{
+"s": 790.44,
+"e": 792.76,
+"t": "She keeps her eyes on the window."
+},
+{
+"s": 792.76,
+"e": 795.48,
+"t": "She stays quiet for a long time."
+},
+{
+"s": 795.48,
+"e": 796.88,
+"t": "I wasn't asleep."
+},
+{
+"s": 796.88,
+"e": 799.56,
+"t": "A small gold light comes on above her."
+},
+{
+"s": 799.56,
+"e": 802.48,
+"t": "Under it, a new timer starts from zero."
+},
+{
+"s": 802.48,
+"e": 805.44,
+"t": "It passes three seconds and keeps counting."
+},
+{
+"s": 805.44,
+"e": 807.56,
+"t": "The three years don't come back."
+},
+{
+"s": 807.56,
+"e": 809.8,
+"t": "Her new timer says five seconds."
+},
+{
+"s": 809.8,
+"e": 812.24,
+"t": "Only you can see that your best friend's light"
+},
+{
+"s": 812.24,
+"e": 813.96,
+"t": "has been on for years."
+},
+{
+"s": 813.96,
+"e": 815.04,
+"t": "Do you tell them?"
+},
+{
+"s": 815.04,
+"e": 817.64,
+"t": "Or do you say, not you, obviously?"
+},
+{
+"s": 817.64,
+"e": 819.08,
+"t": "Tell us which in the comments."
+},
+{
+"s": 819.08,
+"e": 821.36,
+"t": "And subscribe because a small gold light"
+},
+{
+"s": 821.36,
+"e": 824.08,
+"t": "just came on somewhere on this side of the screen."
+}
+]

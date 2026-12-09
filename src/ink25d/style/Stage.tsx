@@ -117,7 +117,7 @@ export const Stage: React.FC<{shot: ShotSpec}> = ({shot}) => {
 
       {/* 3D-tracked 2D UI: timers that follow the orbs in perspective */}
       {(shot.actors ?? []).map((a, i) => {
-        if (!a.orb || (!a.orb.timer && a.orb.timer !== 0 && !a.orb.text)) return null;
+        if (!a.orb || a.orb.label === false || (!a.orb.timer && a.orb.timer !== 0 && !a.orb.text)) return null;
         const p = project(cam, aspect, orbWorldPos(a, t));
         if (p.behind || Math.abs(p.x) > 1.3 || Math.abs(p.y) > 1.3) return null;
         const px = clamp((0.13 * height) / (2 * tanH * p.dist), 11, 64) * (a.orb.size ?? 1) ** 0.3;

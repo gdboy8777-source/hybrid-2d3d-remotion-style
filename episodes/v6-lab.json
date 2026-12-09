@@ -1,0 +1,119 @@
+{
+ "title": "v6 lab",
+ "channel": "it",
+ "captions": false,
+ "beats": [
+  {
+   "text": "Tess ti ruba le patatine. Il suo timer dice tre anni.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "start": 0,
+   "end": 3.0,
+   "emo": "smug",
+   "emo2": "happy",
+   "speaker": 1,
+   "orb2": 0,
+   "stamp": {
+    "y": 3,
+    "m": 2,
+    "d": 11
+   }
+  },
+  {
+   "text": "Poi Camille ti guarda. E si accende una quinta luce.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "start": 3.0,
+   "end": 6.0,
+   "emo": "shock",
+   "emo2": "shy",
+   "orb2": 0
+  },
+  {
+   "text": "Dura tre secondi. Non in un milione di anni.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "start": 6.0,
+   "end": 9.0,
+   "emo": "thinking",
+   "orb": 0,
+   "gesture": "chin"
+  },
+  {
+   "text": "Le dici tutto, lì, davanti al vassoio.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "start": 9.0,
+   "end": 12.0,
+   "emo": "excited",
+   "emo2": "surprised",
+   "speaker": 0
+  },
+  {
+   "text": "Lei chiede: è qualcuno che conosco?",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "start": 12.0,
+   "end": 15.0,
+   "emo": "anxious",
+   "emo2": "thinking",
+   "speaker": 1
+  },
+  {
+   "text": "Su ogni testa, una luce e un numero.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "curlKid"
+   ],
+   "start": 15.0,
+   "end": 18.0,
+   "orb": 3
+  },
+  {
+   "text": "Annoti i secondi sul quaderno.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "start": 18.0,
+   "end": 21.0,
+   "emo": "deadpan",
+   "gesture": "write"
+  },
+  {
+   "text": "Guardi il telefono. Hai già capito.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "start": 21.0,
+   "end": 24.0,
+   "emo": "worried",
+   "gesture": "phone",
+   "orb": 12
+  }
+ ]
+}

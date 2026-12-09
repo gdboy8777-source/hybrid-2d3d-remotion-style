@@ -11,13 +11,16 @@
 import type {Face, Arms} from '../style/characterCanvas';
 import {K, Keyed, rng, ease} from '../style/util';
 
-export type Emotion = 'neutral' | 'happy' | 'smug' | 'shy' | 'worried' | 'surprised' | 'sad' | 'bored' | 'laugh' | 'sleepy' | 'sing' | 'sly';
+export type Emotion = 'neutral' | 'happy' | 'smug' | 'shy' | 'worried' | 'surprised' | 'sad' | 'bored' | 'laugh' | 'sleepy' | 'sing' | 'sly'
+  /** v6: the source's wider range -- lens-mouth grin, deadpan half-lid, worry brows, hand-on-chin thinking */
+  | 'excited' | 'shock' | 'deadpan' | 'anxious' | 'thinking' | 'wink';
 export type Reaction = 'nod' | 'shake' | 'gasp' | 'tilt' | 'none';
 export type Gaze = 'partner' | 'camera' | 'away' | 'down';
 
 export const EMOTION_FACE: Record<Emotion, Face> = {
   neutral: 'neutral', happy: 'smile', smug: 'smirk', shy: 'smile', worried: 'sad', surprised: 'surprise',
   sad: 'sad', bored: 'bored', laugh: 'laugh', sleepy: 'sleep', sing: 'sing', sly: 'sly',
+  excited: 'grin', shock: 'wow', deadpan: 'deadpan', anxious: 'worry', thinking: 'deadpan', wink: 'wink',
 };
 
 export interface Personality {
@@ -100,6 +103,8 @@ export interface ActingInput {
   react?: Reaction;
   gaze?: Gaze;
   gesture?: Arms;
+  /** v6: dialogue partner is in the scene -> base eyeline is AT the partner (v5 looked away by default = disengaged) */
+  engaged?: boolean;
 }
 export interface ActingOut {
   face: Keyed<Face>;
@@ -126,15 +131,15 @@ export function act(look: string, inp: ActingInput, dur: number, seed: number, r
   /* --- face arc: neutral -> target (anticipation), long beats drift into a second micro-expression --- */
   const faceKeys: Array<[number, Face]> = onset === 0 || target === 'neutral' ? [[0, target]] : [[0, 'neutral'], [onset, target]];
   if (dur > 3.6 && target !== 'sleep') {
-    const drift: Partial<Record<Face, Face>> = {smile: 'smirk', smirk: 'smile', neutral: 'bored', sad: 'neutral', sly: 'smirk', bored: 'neutral', surprise: 'neutral', laugh: 'smile'};
+    const drift: Partial<Record<Face, Face>> = {smile: 'smirk', smirk: 'smile', neutral: 'bored', sad: 'neutral', sly: 'smirk', bored: 'neutral', surprise: 'neutral', laugh: 'smile', grin: 'smile', worry: 'sad', deadpan: 'bored', wow: 'surprise', wink: 'smirk'};
     faceKeys.push([dur * (0.55 + r() * 0.15), drift[target] ?? target]);
   }
   if (!emo && !inp.face && /!/.test(text) && dur > 1.6) faceKeys.splice(1, 0, [0.12, 'surprise'], [0.57, 'neutral']);
 
   /* --- gaze: base glance, partner glance mid-beat --- */
   const who = role ? -1 : 1;
-  const base = -0.4 * side * who;
-  const toward = 0.55 * side * who; // looking at the partner
+  const base = (inp.engaged ? 0.42 : -0.4) * side * who; // v6: engaged characters hold the eyeline on each other
+  const toward = (inp.engaged ? 0.7 : 0.55) * side * who; // looking at the partner
   const lx: Array<[number, number]> = [[0, base]];
   const gaze = inp.gaze ?? (r() < p.glance ? 'partner' : undefined);
   if (gaze === 'camera') lx.push([Math.min(0.3, dur * 0.2), 0]);
@@ -165,6 +170,10 @@ export function act(look: string, inp: ActingInput, dur: number, seed: number, r
     if (GREET.test(text)) w.wave = 3;
     if (emo === 'smug' || emo === 'sly') { w.cross = 2; w.hip = 1.4; }
     if (emo === 'worried' || emo === 'sad' || emo === 'shy') { w.cross = 2; w.hold = 1.2; }
+    if (emo === 'thinking') { w.chin = 4; w.lip = 2; w.cross = 0.8; }
+    if (emo === 'anxious') { w.shrug = 2.2; w.cross = 1.5; w.lip = 1; }
+    if (emo === 'excited') { w.up = 2.2; w.shrug = 1.2; }
+    if (emo === 'shock') { w.up = 1.6; w.shrug = 1.4; }
     if (emo === 'happy' || emo === 'laugh' || emo === 'surprised') w.up = 1.8;
     if (lastGesture) w[lastGesture] = (w[lastGesture] ?? 0) * 0.1;
     const ks = Object.keys(w) as Arms[];

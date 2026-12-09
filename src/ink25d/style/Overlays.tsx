@@ -119,6 +119,23 @@ export const NotebookInsert: React.FC<{lines: string[]; dur: number}> = ({lines,
               <div key={i} style={{position: 'absolute', left: 130, top: 40 + i * 134, fontFamily: `${FONT_HAND}, ${FONT_HAND_BN}`, fontWeight: 700, fontSize: 84, color: '#2a2a58', clipPath: `inset(0 ${(1 - reveal) * 100}% 0 0)`, whiteSpace: 'nowrap'}}>{l}</div>
             );
           })}
+          {/* v6: the writing hand (source 10:25-10:40, 2:55): ink mitten + pen + mustard sleeve follows the line being written, with a small hand tremor */}
+          {(() => {
+            const cur = Math.min(lines.length - 1, Math.floor(t / 0.55));
+            const rv = Math.max(0, Math.min(1, (t - cur * 0.55) / 0.55));
+            const x = 130 + rv * Math.min(640, lines[cur].length * 52) + 40 + Math.sin(t * 38) * 3;
+            const y = 40 + cur * 134 + 70 + Math.cos(t * 31) * 2;
+            return (
+              <svg width="460" height="360" viewBox="0 0 460 360" style={{position: 'absolute', left: x, top: y, filter: 'drop-shadow(14px 22px 12px rgba(0,0,0,0.35))'}}>
+                <path d="M300 170 L460 330 L460 360 L330 360 L250 230 Z" fill="#e3a020" stroke="#1c1727" strokeWidth="10" strokeLinejoin="round" />
+                <path d="M30 6 L190 150" stroke="#1c1727" strokeWidth="26" strokeLinecap="round" />
+                <path d="M30 6 L190 150" stroke="#3563c9" strokeWidth="14" strokeLinecap="round" />
+                <ellipse cx="236" cy="190" rx="78" ry="64" transform="rotate(40 236 190)" fill="#f4f1fb" stroke="#1c1727" strokeWidth="10" />
+                <ellipse cx="196" cy="150" rx="30" ry="22" transform="rotate(40 196 150)" fill="#f4f1fb" stroke="#1c1727" strokeWidth="9" />
+                <path d="M270 160 Q288 176 280 198" stroke="#1c1727" strokeWidth="6" fill="none" strokeLinecap="round" />
+              </svg>
+            );
+          })()}
         </div>
       </div>
       <FilmOverlay />

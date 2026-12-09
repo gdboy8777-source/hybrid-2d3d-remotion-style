@@ -16,6 +16,7 @@ export type Framing =
   | 'two'    // two-shot, seated / side by side
   | 'wide'   // elevated establishing wide at modest height, crowd + orbs (punctuation, not default)
   | 'orbs'   // crowd with a timer on every head (bokeh)
+  | 'face2'  // v6: face-to-face two-shot, both heads large and overlapping, eyelines on each other (source 1:00, 1:35, 4:05)
   | 'insert'; // full-screen prop (notebook, ...) -- see `insert`
 
 export interface Beat {

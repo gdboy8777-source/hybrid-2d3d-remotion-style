@@ -5,7 +5,7 @@ import type {Beat, Storyboard} from './types';
 
 export interface Issue {sev: 'error' | 'warn'; beat?: number; msg: string}
 
-const FRAMINGS = ['close', 'ots', 'two', 'wide', 'orbs', 'insert'];
+const FRAMINGS = ['close', 'ots', 'two', 'wide', 'orbs', 'face2', 'insert'];
 
 /**
  * Runtime storyboard check. v3 crashed deep inside three.js (`LOOKS[x] is undefined`) or silently rendered an

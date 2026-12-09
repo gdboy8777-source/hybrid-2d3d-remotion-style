@@ -18,8 +18,8 @@ export const HX = 320;
 export const HY = 250;
 export const HR = 150;
 
-export type Face = 'neutral' | 'smirk' | 'sly' | 'smile' | 'laugh' | 'surprise' | 'bored' | 'sad' | 'sleep' | 'sing';
-export type Arms = 'rest' | 'wave' | 'cross' | 'hold' | 'point' | 'hip' | 'up';
+export type Face = 'neutral' | 'smirk' | 'sly' | 'smile' | 'laugh' | 'surprise' | 'bored' | 'sad' | 'sleep' | 'sing' | 'grin' | 'worry' | 'deadpan' | 'wow' | 'wink';
+export type Arms = 'rest' | 'wave' | 'cross' | 'hold' | 'point' | 'hip' | 'up' | 'chin' | 'write' | 'phone' | 'shrug' | 'lip';
 export type Hair = 'curl' | 'bun' | 'long' | 'spiky' | 'hijab' | 'bob' | 'swoop' | 'none';
 export type Top = 'hoodie' | 'jacket' | 'cardigan' | 'shirt' | 'sweater';
 
@@ -183,6 +183,25 @@ const shadeCol = (c: string, a: number) => {
   return `rgb(${r},${g},${b})`;
 };
 
+/** v6: mitten hand (palm + separate thumb, ink outline) oriented along the forearm. Source hands are fat white mittens, not dots. */
+function mitten(ctx: CanvasRenderingContext2D, a: P, b: P, side: number, skin: string, bt: number, seed: number, grip = 0) {
+  const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+  ctx.save();
+  ctx.translate(b[0], b[1]);
+  ctx.rotate(ang);
+  // thumb (behind the palm, pointing forward-and-sideways)
+  const th = side * (30 - grip * 8);
+  shape(ctx, circlePts(16, th * 0.62, 17, 11, 12).map(([x, y]) => [x, y] as P), skin, seed + 3, bt, 6, 0.8);
+  // palm
+  const g = ctx.createRadialGradient(8, -8, 4, 10, 0, 34);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(1, skin);
+  shape(ctx, circlePts(14, 0, 31 - grip * 4, 25 - grip * 3, 16), g, seed, bt, 7, 1);
+  // finger crease: one ink tick makes it read as a mitten, not a ball
+  ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(30, -6); ctx.quadraticCurveTo(36, 0, 30, 8); ctx.stroke();
+  ctx.restore();
+}
+
 /* ---------------- poses ---------------- */
 const SL: P = [236, 458];
 const SR: P = [404, 458];
@@ -193,12 +212,20 @@ const ARMS: Record<Arms, {l: P[]; r: P[]}> = {
   wave: {l: [SL, [200, 560], [210, 655]], r: [SR, [490, 430], [510, 320]]},
   point: {l: [SL, [200, 560], [210, 655]], r: [SR, [490, 470], [590, 460]]},
   hip: {l: [SL, [200, 560], [210, 655]], r: [SR, [500, 540], [430, 625]]},
-  up: {l: [SL, [160, 400], [150, 300]], r: [SR, [480, 400], [490, 300]]},
+  up: {l: [SL, [140, 430], [92, 330]], r: [SR, [500, 430], [548, 330]]}, // v6: wider -- v5 'up' put both mittens beside the ears (read as 'holding the head')
+  /* v6: hand to chin / finger on lip (source 2:40, 1:15) -- hand is drawn IN FRONT of the face, see FRONT_HAND */
+  chin: {l: [SL, [200, 560], [210, 655]], r: [SR, [498, 520], [374, 398]]},
+  lip: {l: [SL, [200, 560], [210, 655]], r: [SR, [490, 500], [352, 436]]},
+  write: {l: [SL, [205, 570], [290, 620]], r: [SR, [440, 575], [372, 628]]},
+  phone: {l: [SL, [214, 560], [262, 566]], r: [SR, [426, 560], [378, 566]]},
+  shrug: {l: [SL, [150, 520], [118, 470]], r: [SR, [490, 520], [522, 470]]},
 };
+/** poses whose right hand must be painted over the face (after the head) */
+const FRONT_HAND: Partial<Record<Arms, true>> = {chin: true, lip: true};
 const lerpPts = (a: P[], b: P[], t: number): P[] => a.map((p, i) => [lerp(p[0], b[i][0], t), lerp(p[1], b[i][1], t)] as P);
 
 /* ---------------- expressions ---------------- */
-interface Ex { lid: number; browY: number; tilt: number; browR?: number; mouth: 'flat' | 'smile' | 'smirk' | 'frown' | 'o' | 'laugh'; closed?: 'up' | 'down' }
+interface Ex { lid: number; browY: number; tilt: number; browR?: number; mouth: 'flat' | 'smile' | 'smirk' | 'frown' | 'o' | 'laugh' | 'grin'; closed?: 'up' | 'down' }
 const FACES: Record<Face, Ex> = {
   neutral: {lid: 0.8, browY: 0, tilt: 0, mouth: 'flat'},
   smirk: {lid: 0.72, browY: 0, tilt: 0.05, browR: -9, mouth: 'smirk'},
@@ -210,6 +237,12 @@ const FACES: Record<Face, Ex> = {
   sad: {lid: 0.7, browY: 0, tilt: -0.34, mouth: 'frown'},
   sleep: {lid: 0, browY: 4, tilt: -0.04, mouth: 'flat', closed: 'down'},
   sing: {lid: 0.85, browY: -4, tilt: -0.06, mouth: 'o'},
+  /* v6: the source's lens mouth with white teeth, wide beads, worried brows, deadpan half-lids */
+  grin: {lid: 0.95, browY: -8, tilt: -0.08, mouth: 'grin'},
+  worry: {lid: 0.9, browY: -12, tilt: -0.5, browR: -3, mouth: 'frown'},
+  deadpan: {lid: 0.6, browY: 3, tilt: 0.1, mouth: 'flat'},
+  wow: {lid: 1.2, browY: -24, tilt: -0.12, mouth: 'grin'},
+  wink: {lid: 0.9, browY: -4, tilt: -0.04, mouth: 'smirk', closed: 'up'},
 };
 export const FACE_NAMES = Object.keys(FACES) as Face[];
 
@@ -228,8 +261,10 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
   const sd = s.seed * 31;
   const skin = look.skin ?? '#efeaf8';
   const breath = Math.sin(frame * 0.06 + s.seed) * 0.012;
-  const bob = Math.sin(frame * 0.045 + s.seed * 2) * 3;
-  const sway = n2('sw' + s.seed, frame * 0.012, 0) * 0.025 + s.tilt;
+  // v6 secondary action: while talking the head rides the speech envelope (nod on stressed syllables) instead of floating at idle
+  const talkBob = s.talk ? (s.mouth !== undefined ? clamp(s.mouth) * 6 : Math.abs(Math.sin(frame * 0.21 + s.seed)) * 3.5) : 0;
+  const bob = Math.sin(frame * 0.045 + s.seed * 2) * 3 + talkBob;
+  const sway = n2('sw' + s.seed, frame * 0.012, 0) * 0.025 + s.tilt + (s.talk ? Math.sin(frame * 0.13 + s.seed * 3) * 0.014 : 0);
 
   /* legs */
   if (s.legs) {
@@ -271,6 +306,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     }
   };
 
+  let frontHandPts: P[] | null = null;
   /* body */
   const body = () => {
     const tc = look.topColor;
@@ -282,13 +318,13 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     // arms behind torso: left (viewer-left)
     const pa = ARMS[s.armsA];
     const pb = ARMS[s.armsB];
-    const t = clamp(s.armsT);
+    const t = clamp(s.armsT, 0, 1.14); // >1 = overshoot (follow-through), the arm settles back
     const idle = Math.sin(frame * 0.05 + s.seed) * 4;
     const L = lerpPts(pa.l, pb.l, t).map(([x, y], i) => [x, y + (i > 0 ? idle : 0)] as P);
     const R = lerpPts(pa.r, pb.r, t).map(([x, y], i) => [x, y + (i > 0 ? -idle : 0)] as P);
     if (s.armsB === 'wave' && t > 0.5) R[2] = [R[2][0] + Math.sin(frame * 0.5) * 22, R[2][1]];
     limb(ctx, L, 52, tc, bt, sd + 20);
-    shape(ctx, circlePts(L[2][0], L[2][1] + 8, 25, 26, 14), skin, sd + 21, bt, 7, 1);
+    mitten(ctx, L[1], L[2], -1, skin, bt, sd + 21, s.armsB === 'write' || s.armsB === 'phone' ? 1 : 0);
 
     // torso
     shape(ctx, polyPts([[222, 432], [418, 432], [436, 696], [204, 696]], 3), tc, sd + 30, bt, 9, 2);
@@ -320,7 +356,23 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     }
     // right arm in front of torso
     limb(ctx, R, 52, tc, bt, sd + 40);
-    shape(ctx, circlePts(R[2][0], R[2][1] + 8, 25, 26, 14), skin, sd + 41, bt, 7, 1);
+    const front = (FRONT_HAND[s.armsB] && t > 0.5) || (FRONT_HAND[s.armsA] && t <= 0.5);
+    frontHandPts = front ? [R[1], R[2]] : null;
+    if (!front) mitten(ctx, R[1], R[2], 1, skin, bt, sd + 41, s.armsB === 'write' || s.armsB === 'phone' ? 1 : 0);
+    // props that live in the hands
+    if (s.armsB === 'write' && t > 0.4) {
+      ctx.save(); ctx.lineCap = 'round';
+      ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(R[2][0] - 8, R[2][1] + 30); ctx.lineTo(R[2][0] + 36, R[2][1] - 38); ctx.stroke();
+      ctx.strokeStyle = '#3563c9'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(R[2][0] - 8, R[2][1] + 30); ctx.lineTo(R[2][0] + 36, R[2][1] - 38); ctx.stroke();
+      ctx.restore();
+    }
+    if (s.armsB === 'phone' && t > 0.4) {
+      const cx = (L[2][0] + R[2][0]) / 2, cy = L[2][1] - 38;
+      shape(ctx, polyPts([[cx - 52, cy - 70], [cx + 52, cy - 70], [cx + 52, cy + 76], [cx - 52, cy + 76]], 2), '#1d2033', sd + 60, bt, 7, 0.8);
+      const gl = ctx.createLinearGradient(cx, cy - 60, cx, cy + 66); gl.addColorStop(0, 'rgba(150,190,255,0.95)'); gl.addColorStop(1, 'rgba(90,110,200,0.8)');
+      ctx.fillStyle = gl; ctx.fillRect(cx - 40, cy - 58, 80, 118);
+      mitten(ctx, L[1], L[2], -1, skin, bt, sd + 62, 1); mitten(ctx, R[1], R[2], 1, skin, bt, sd + 63, 1);
+    }
     ctx.restore();
   };
 
@@ -347,6 +399,12 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     drawHairFront();
     drawFace();
     ctx.restore();
+    if (frontHandPts) {
+      // hand painted over the face, follows the head bob so it does not slide off the chin
+      ctx.save(); ctx.translate(0, bob * 0.8);
+      mitten(ctx, frontHandPts[0], frontHandPts[1], 1, skin, bt, sd + 70, 1);
+      ctx.restore();
+    }
   };
 
   const drawHairFront = () => {
@@ -440,7 +498,8 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     [-1, 1].forEach((side) => {
       const x = side * 54;
       const y = 0;
-      if (lid < 0.16) {
+      const winkOn = side === 1 && ((s.faceT ?? 0) < 0.5 ? s.face : (s.faceB ?? s.face)) === 'wink';
+      if (lid < 0.16 || winkOn) {
         ctx.lineWidth = 8;
         ctx.beginPath();
         if (ex.closed === 'up') { ctx.moveTo(x - 24, y + 6); ctx.quadraticCurveTo(x, y - 20, x + 24, y + 6); }
@@ -492,6 +551,13 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     else if (ex.mouth === 'smile') { ctx.moveTo(-30, my - 6); ctx.quadraticCurveTo(0, my + 26, 30, my - 6); ctx.stroke(); }
     else if (ex.mouth === 'smirk') { ctx.moveTo(-20, my + 2); ctx.quadraticCurveTo(8, my + 16, 34, my - 12); ctx.stroke(); }
     else if (ex.mouth === 'frown') { ctx.moveTo(-24, my + 10); ctx.quadraticCurveTo(0, my - 10, 24, my + 10); ctx.stroke(); }
+    else if (ex.mouth === 'grin') {
+      // source "lens" mouth: wide lens, dark inside, one white tooth band
+      const w = 36;
+      ctx.moveTo(-w, my - 8); ctx.quadraticCurveTo(0, my - 22, w, my - 8); ctx.quadraticCurveTo(0, my + 34, -w, my - 8); ctx.closePath();
+      ctx.fillStyle = '#2b1a26'; ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.clip(); ctx.fillStyle = '#fbfbff'; ctx.fillRect(-w, my - 14, w * 2, 11); ctx.restore();
+    }
     else if (ex.mouth === 'o') { ctx.ellipse(0, my + 4, 13, 17, 0, 0, Math.PI * 2); ctx.fillStyle = '#2b1a26'; ctx.fill(); ctx.stroke(); }
     else if (ex.mouth === 'laugh') {
       const o = 8 + Math.abs(Math.sin(frame * 0.7)) * 12;

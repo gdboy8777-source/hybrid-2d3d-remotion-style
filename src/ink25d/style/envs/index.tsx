@@ -34,49 +34,87 @@ const Lamp: React.FC<{p: V; r?: number}> = ({p, r = 0.42}) => (
   </group>
 );
 
-/* ===================== CAFETERIA ===================== */
+/* ===================== CAFETERIA (v6: grey-blue, dark, lived-in) ===================== */
+/** foreground table: hides hips/legs, gives the hands somewhere to rest, carries trays + cups (source 0:20, 1:00, 5:05) */
+export const CafeTable: React.FC<{p: V; size?: [number, number]}> = ({p, size = [2.4, 0.9]}) => (
+  <group position={p}>
+    <Box p={[0, 0.3, 0]} s={[size[0], 0.06, size[1]]} c="#c9cbdc" />
+    <Box p={[0, 0.15, 0]} s={[size[0] * 0.9, 0.3, size[1] * 0.8]} c="#6b6f91" />
+    <Box p={[-size[0] * 0.28, 0.34, 0.12]} s={[0.5, 0.025, 0.34]} c="#9a8f86" />
+    <mesh position={[-size[0] * 0.28 - 0.06, 0.375, 0.1]}><cylinderGeometry args={[0.1, 0.1, 0.04, 16]} /><meshLambertMaterial color="#d9a441" /></mesh>
+    <mesh position={[size[0] * 0.3, 0.38, -0.1]}><cylinderGeometry args={[0.045, 0.04, 0.09, 12]} /><meshLambertMaterial color="#e8e4f4" /></mesh>
+    <mesh position={[size[0] * 0.18, 0.345, 0.2]}><boxGeometry args={[0.2, 0.03, 0.14]} /><meshLambertMaterial color="#5e8f5a" /></mesh>
+  </group>
+);
+
 const Cafeteria: React.FC = () => {
-  const win = windowTex('cafe', 9, 3, '#e4e9ff', '#aeb8ea');
-  const floor = checkerTex('cafe-floor', '#7a7ea6', '#6d7199', 12);
+  // windows: dusk grey with a faint pink low band (source: grey-blue room, pink-violet sky behind frosted panes)
+  const win = windowTex('cafe', 9, 3, '#8d95b8', '#b79bb8', 0.7);
+  const winSide = windowTex('cafeside', 12, 2, '#8f98ba', '#b5a0bd', 0.7);
+  const floor = checkerTex('cafe-floor', '#555a78', '#4d5270', 12);
   floor.repeat.set(14, 14); floor.wrapS = floor.wrapT = THREE.RepeatWrapping;
   const cols = [-4.4, -1.45, 1.45, 4.4];
+  const lampGlow = radialTex('lampglow', [[0, 'rgba(255,214,150,0.9)'], [0.3, 'rgba(255,190,110,0.28)'], [1, 'rgba(255,170,80,0)']]);
   return (
     <group>
-      <hemisphereLight args={['#c4c9ee', '#3e4068', 2.1]} />
-      <directionalLight position={[-4, 6, 6]} intensity={0.9} color="#fff0d8" />
-      <pointLight position={[0, 4, -3]} color="#ffd9a0" intensity={30} distance={16} decay={2} />
+      <hemisphereLight args={['#aab1d0', '#2b2d47', 1.55]} />
+      <directionalLight position={[-6, 6, 4]} intensity={1.15} color="#ffe9d0" />
+      <pointLight position={[0, 4, -3]} color="#ffd9a0" intensity={22} distance={16} decay={2} />
       <Plane p={[0, 0, -4]} s={[44, 44]} rot={FLOOR} map={floor} />
-      <Plane p={[0, 3.2, -13]} s={[40, 6.4]} map={win} unlit mul={1.18} />
-      <Box p={[0, 0.25, -12.95]} s={[40, 0.5, 0.1]} c="#4d5073" />
-      <Plane p={[0, 8.8, -3]} s={[44, 44]} c="#2e3048" rot={[Math.PI / 2, 0, 0]} />
-      <Box p={[0, 7.7, -12.95]} s={[40, 2.7, 0.1]} c="#2f3150" />
-      <Plane p={[-14, 4.4, -3]} s={[40, 9]} c="#3a3d5d" rot={[0, Math.PI / 2, 0]} />
-      <Plane p={[14, 4.4, -3]} s={[40, 9]} c="#3a3d5d" rot={[0, -Math.PI / 2, 0]} />
-      <Box p={[7.2, 1.1, -12.85]} s={[1.5, 2.2, 0.12]} c="#6b4a42" />
-      <Box p={[7.2, 1.1, -12.78]} s={[1.3, 2.0, 0.05]} c="#7d5a50" />
+      <Plane p={[0, 3.2, -13]} s={[40, 6.4]} map={win} unlit mul={0.78} />
+      {/* side wall of windows (the source's light comes from the side and rakes across the floor) */}
+      <Plane p={[-9.6, 2.8, -4]} s={[34, 4.2]} rot={[0, Math.PI / 2, 0]} map={winSide} unlit mul={0.72} />
+      <Box p={[0, 0.25, -12.95]} s={[40, 0.5, 0.1]} c="#3e415f" />
+      <Plane p={[0, 8.8, -3]} s={[44, 44]} c="#26283d" rot={[Math.PI / 2, 0, 0]} />
+      <Box p={[0, 7.7, -12.95]} s={[40, 2.7, 0.1]} c="#2a2c47" />
+      <Plane p={[-14, 4.4, -3]} s={[40, 9]} c="#33364f" rot={[0, Math.PI / 2, 0]} />
+      <Plane p={[14, 4.4, -3]} s={[40, 9]} c="#33364f" rot={[0, -Math.PI / 2, 0]} />
+      <Box p={[7.2, 1.1, -12.85]} s={[1.5, 2.2, 0.12]} c="#5a4440" />
+      <Box p={[7.2, 1.1, -12.78]} s={[1.3, 2.0, 0.05]} c="#6a4f4a" />
+      {/* menu boards with coloured lines of text (source 0:15) */}
       {[0, 1, 2].map((i) => (
-        <Box key={i} p={[3.6 + i * 1.5, 3.7, -12.85]} s={[1.35, 0.7, 0.08]} c="#14141f" />
+        <group key={i} position={[3.6 + i * 1.5, 3.7, -12.85]}>
+          <Box p={[0, 0, 0]} s={[1.35, 0.7, 0.08]} c="#1b1c28" />
+          <Box p={[-0.2, 0.14, 0.05]} s={[0.55, 0.05, 0.01]} c={['#e7b04a', '#d9786a', '#8bbf8f'][i]} unlit />
+          <Box p={[-0.1, 0, 0.05]} s={[0.75, 0.04, 0.01]} c="#d9d9e8" unlit mul={0.8} />
+          <Box p={[-0.25, -0.14, 0.05]} s={[0.45, 0.04, 0.01]} c="#b7b9d6" unlit mul={0.7} />
+        </group>
       ))}
-      {cols.map((x) => (
+      {cols.map((x, ci) => (
         <group key={x}>
-          <Box p={[x, 0.74, -5.5]} s={[1.25, 0.07, 15]} c="#efedfb" />
-          <Box p={[x, 0.38, -5.5]} s={[0.5, 0.7, 15]} c="#8d8fb4" />
+          <Box p={[x, 0.74, -5.5]} s={[1.25, 0.07, 15]} c="#bfc1d3" />
+          <Box p={[x, 0.38, -5.5]} s={[0.5, 0.7, 15]} c="#5b5f82" />
           {Array.from({length: 11}, (_, i) => (
             <React.Fragment key={i}>
               {[-1, 1].map((sd) => (
                 <mesh key={sd} position={[x + sd * 0.95, 0.22, 1.5 - i * 1.4]}>
                   <cylinderGeometry args={[0.2, 0.17, 0.44, 14]} />
-                  <meshLambertMaterial color="#7a56a6" />
+                  <meshLambertMaterial color="#3d3560" />
                 </mesh>
               ))}
+              {/* clutter: a tray on most seats, a cup on some -- tables read as USED, not as white planks */}
+              {i % 2 === (ci % 2) ? <Box p={[x + (i % 3 - 1) * 0.12, 0.79, 1.5 - i * 1.4 + 0.1]} s={[0.46, 0.025, 0.32]} c="#8a8794" /> : null}
+              {i % 3 === ci % 3 ? (
+                <mesh position={[x + 0.25, 0.83, 1.2 - i * 1.4]}><cylinderGeometry args={[0.04, 0.035, 0.08, 10]} /><meshLambertMaterial color={['#e8e4f4', '#d9a441', '#6fa57a'][i % 3]} /></mesh>
+              ) : null}
             </React.Fragment>
           ))}
         </group>
       ))}
-      {[[-3, -2], [3, -2], [-3, -7], [3, -7], [0, -10]].map(([x, z], i) => (
-        <Lamp key={i} p={[x, 4.5, z]} />
+      {/* pendant lamps WITH a soft halo each (source: warm bokeh pools in the grey) */}
+      {[[-3, -2], [3, -2], [-3, -7], [3, -7], [0, -10], [0, 1]].map(([x, z], i) => (
+        <group key={i}>
+          <Lamp p={[x, 4.5, z]} />
+          <sprite position={[x, 4.3, z]} scale={[2.4, 2.4, 1]}>
+            <spriteMaterial map={lampGlow} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} opacity={0.55} />
+          </sprite>
+        </group>
       ))}
-      <GlowPlane pos={[0, 0.02, -4]} size={[14, 14]} color="#ffe2b0" opacity={0.18} />
+      {/* raking window light on the floor: diagonal pale patches (source 0:20, 0:45, 3:30) */}
+      {[[-5.5, -1, 0.3], [-3.2, -4, 0.28], [-0.8, -7, 0.24], [1.6, -2, 0.18], [3.2, -6, 0.2], [-6.5, -8, 0.26]].map(([x, z, o], i) => (
+        <GlowPlane key={i} pos={[x, 0.03, z]} rot={[-Math.PI / 2, 0, -0.55]} size={[1.5, 8]} color="#eef0ff" opacity={o} />
+      ))}
+      <GlowPlane pos={[0, 0.02, -4]} size={[14, 14]} color="#ffe2b0" opacity={0.1} />
       <Dust box={[-8, 8, 0.5, 4.8, -10, 4]} count={90} size={0.045} vel={[0.01, 0.025, 0]} seed={3} />
     </group>
   );
@@ -191,8 +229,8 @@ export interface EnvDef {
 }
 export const ENVS = {
   cafeteria: {
-    C: Cafeteria, bg: '#40436a', fog: ['#4a4e78', 14, 46],
-    grade: {tint: [0.99, 0.96, 1.02] as [number, number, number], vignette: 0.66, exposure: 0.46, contrast: 1.14, saturation: 0.95},
+    C: Cafeteria, bg: '#34374f', fog: ['#3d4160', 14, 46],
+    grade: {tint: [0.97, 0.97, 1.02] as [number, number, number], vignette: 0.7, exposure: 0.5, contrast: 1.16, saturation: 0.88},
     light: {rim: 0.55, shade: '#14143a', shadeAmt: 0.22, lightDir: -1},
     tint: '#ffffff',
   },

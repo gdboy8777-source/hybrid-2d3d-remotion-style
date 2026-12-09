@@ -1,7 +1,10 @@
+import React from 'react';
 import type {ShotSpec} from '../style/Stage';
+import {CafeTable} from '../style/envs';
 import type {ActorSpec} from '../style/Actor';
 import type {CamKey} from '../style/camera';
 import {LOOKS} from '../style/characterCanvas';
+import type {Face, Arms} from '../style/characterCanvas';
 import {rng, V3, Timeline, K} from '../style/util';
 import {act} from '../perform/acting';
 import type {Beat} from './types';
@@ -14,19 +17,38 @@ import type {Beat} from './types';
  *   - asymmetric: the subject sits off-centre, the partner/foreground is out of focus
  *   - shallow DOF, focus on the subject (rack focus only when the beat names two people)
  */
-const EXTRAS = Object.keys(LOOKS);
+const ALL_LOOKS = Object.keys(LOOKS);
+/** v6 CHARACTER-CONSISTENCY FIX: v5 drew extras from ALL looks -> the hero (curl + mustard hoodie) and Tess (bun + pencil) sat in the crowd as
+ *  "strangers", so the audience could not tell who the protagonist is. Principals are reserved: never an extra, in any shot. */
+const PRINCIPALS = new Set(['curlKid', 'bunGirl', 'itGiulia']);
+let EXCLUDE = new Set<string>();
+const extras = () => { const e = ALL_LOOKS.filter((k) => !PRINCIPALS.has(k) && !EXCLUDE.has(k)); return e.length ? e : ALL_LOOKS; };
 
 function crowd(seed: number, n: number, xs: number[], zr: [number, number], opts: Partial<ActorSpec> = {}): ActorSpec[] {
   const r = rng(seed);
   return Array.from({length: n}, (_, i) => ({
-    look: EXTRAS[Math.floor(r() * EXTRAS.length)],
+    look: extras()[Math.floor(r() * extras().length)],
     at: [xs[Math.floor(r() * xs.length)] + (r() - 0.5) * 0.5, zr[0] + r() * (zr[1] - zr[0])] as [number, number],
     res: 0.32,
     seed: seed + i,
-    face: 'neutral' as const,
-    lookX: (r() - 0.5) * 0.6,
     ...opts,
-  }));
+  })).map((p, i) => {
+    // v6: extras are not statues. They chat with a neighbour (turn toward the aisle centre), glance around, smile, blink out of sync.
+    const r2 = rng(seed * 31 + i * 17);
+    const toward = p.at[0] < 0 ? 1 : -1;
+    const faces = ['neutral', 'smile', 'deadpan', 'bored', 'smirk', 'smile'] as const;
+    const f0 = faces[Math.floor(r2() * faces.length)];
+    const f1 = faces[Math.floor(r2() * faces.length)];
+    const t1 = 1.2 + r2() * 4;
+    return {
+      ...p,
+      face: opts.face ?? K<Face>([[0, f0], [t1, f1], [t1 + 2 + r2() * 4, f0]]),
+      lookX: opts.lookX ?? K([[0, toward * (0.2 + r2() * 0.4)], [0.8 + r2() * 3, -toward * 0.3 + (r2() - 0.5) * 0.4], [4 + r2() * 4, toward * 0.5]]),
+      tilt: opts.tilt ?? K([[0, (r2() - 0.5) * 0.08], [t1, (r2() - 0.5) * 0.12]]),
+      blinks: [0.3 + r2() * 2, 2.8 + r2() * 3, 6 + r2() * 3],
+      arms: opts.arms ?? (r2() < 0.25 ? K<Arms>([[0, 'rest'], [1 + r2() * 4, 'hold'], [4 + r2() * 4, 'rest']]) : undefined),
+    } as ActorSpec;
+  });
 }
 
 /** move camera key `d` metres along its viewing direction (a push-in) */
@@ -40,6 +62,7 @@ const mirrorX = (v: V3, s: number): V3 => [v[0] * s, v[1], v[2]];
 const flipKey = (k: CamKey, s: number): CamKey => ({...k, pos: mirrorX(k.pos, s), look: mirrorX(k.look, s)});
 
 export function compileBeat(b: Beat, i: number): ShotSpec {
+  EXCLUDE = new Set(b.cast ?? []);
   const dur = Math.max(0.5, b.end - b.start);
   const side = (b.side ?? (i % 2 ? 1 : -1)) as 1 | -1;
   const push = 0.5 * (dur / 4); // metres
@@ -49,8 +72,8 @@ export function compileBeat(b: Beat, i: number): ShotSpec {
   const orbOf = (v: Beat['orb']) => (typeof v === 'number' ? v : undefined); // 'cont' is resolved in Episode (resolveOrbs)
   const side0 = side;
   // v4 acting: one performance track per principal; crowd extras keep the rig's own idle
-  const A0 = act(subj, {text: b.text, emo: b.emo, face: b.face, speaking: b.speaker === 0, react: b.react, gaze: b.gaze, gesture: b.gesture}, dur, seed, 0, side0);
-  const A1 = act(mate, {text: undefined, emo: b.emo2, speaking: b.speaker === 1, react: b.react2}, dur, seed + 1, 1, side0);
+  const A0 = act(subj, {text: b.text, emo: b.emo, face: b.face, speaking: b.speaker === 0, react: b.react, gaze: b.gaze ?? (b.framing === 'face2' ? 'partner' : undefined), gesture: b.gesture, engaged: b.cast.length > 1}, dur, seed, 0, side0);
+  const A1 = act(mate, {text: undefined, emo: b.emo2, speaking: b.speaker === 1, react: b.react2, engaged: b.cast.length > 1}, dur, seed + 1, 1, side0);
   // a recipe may add a static seat lean (`tilt: number`); fold it into the acting tilt track instead of killing the reaction
   const withTilt = (A: typeof A0, extra: Partial<ActorSpec>): Partial<ActorSpec> => {
     if (typeof extra.tilt !== 'number' || !(A.tilt instanceof Timeline)) return {};
@@ -118,7 +141,7 @@ export function compileBeat(b: Beat, i: number): ShotSpec {
       cam: {a, b: pushed(a, push), handheld: 0.5, dof: 36, focus: [{t: 0, p: [0, 1.45, -0.4]}]},
       actors: [
         subjActor([0, -0.4], {y: undefined, lookX: 0.5 * side}),
-        ...(b.framing === 'ots' ? [mateActor([-0.8 * side, 1.2], {y: undefined, lookX: 0.9 * side})] : []),
+        ...(b.framing === 'ots' ? [mateActor([-0.5 * side, 0.7], {y: undefined, lookX: 0.9 * side})] : []), // v6: was x=-0.8 = off-screen
         ...crowd(seed, 4, [-1.3, 1.3], [-4, -9], {y: undefined, legs: true}),
       ],
     };
@@ -132,10 +155,13 @@ export function compileBeat(b: Beat, i: number): ShotSpec {
         ...base, ...whip,
         cam: {a, b: pushed(a, push), handheld: 0.5, dof: 42, focus: [{t: 0, p: [0.5 * side, 1.45, -0.9]}]},
         actors: [
-          mateActor([-0.95 * side, 1.35], {y: -0.3, lookX: 0.9 * side, scale: 1.05}), // out-of-focus foreground head
+          // v6 BLOCKING FIX: v5 put this head at x=-0.95 -> OUTSIDE the 28deg frustum (half-width 0.73 m at 1.65 m) = the partner was never on screen.
+          // Now the head sits on the frame edge, cropped by it, like the source's OTS (0:00, 4:10).
+          mateActor([-0.14 * side, 1.5], {y: -0.3, lookX: 0.9 * side, scale: 1.1}), // out-of-focus foreground head
           subjActor([0.55 * side, -0.9], {y: -0.2}),
           ...crowd(seed, 10, [-4, -2.9, 2.9, 4], [-4, -9], {y: -0.42}),
         ],
+        extras: React.createElement(CafeTable, {p: [0.2 * side, 0, -0.2], size: [2.6, 0.9]}),
       };
     }
     case 'two': {
@@ -148,6 +174,21 @@ export function compileBeat(b: Beat, i: number): ShotSpec {
           mateActor([0.7 * side, -0.9], {y: -0.35}),
           ...crowd(seed, 12, [-5.35, -3.45, 3.45, 5.35, -2.4, 2.4], [-3, -10.5], {y: -0.4}),
         ],
+        extras: React.createElement(CafeTable, {p: [0.1 * side, 0, -0.1], size: [2.6, 0.9]}),
+      };
+    }
+    case 'face2': {
+      // v6 [seen 1:00, 1:35, 4:05, 5:30]: two big heads, touching/overlapping, eyelines on each other; the table is IN FRONT so the hands rest on it
+      const a: CamKey = {pos: [0.1 * side, 1.28, 2.9], look: [0.02 * side, 1.28, -1], fov: 30, roll: 0.012 * side};
+      return {
+        ...base, ...whip,
+        cam: {a, b: pushed(a, push * 0.8), handheld: 0.45, dof: 38, focus: [{t: 0, p: [-0.42 * side, 1.3, -0.8]}, {t: Math.max(1, dur * 0.55), p: [0.5 * side, 1.3, -0.9]}]},
+        actors: [
+          subjActor([-0.4 * side, -0.8], {y: -0.3, tilt: 0.05 * side}),
+          mateActor([0.5 * side, -0.95], {y: -0.3, tilt: -0.07 * side}),
+          ...crowd(seed, 8, [-4, -2.9, 2.9, 4], [-4, -9], {y: -0.42}),
+        ],
+        extras: React.createElement(CafeTable, {p: [0, 0, -0.1], size: [2.4, 0.9]}),
       };
     }
     case 'wide': {
@@ -159,14 +200,16 @@ export function compileBeat(b: Beat, i: number): ShotSpec {
         actors: [
           subjActor([-0.6, -1.5], {y: -0.4, lookX: 0.3}),
           mateActor([0.5, -1.9], {y: -0.4, lookX: -0.3}),
-          ...crowd(seed, 22, [-5.9, -2.9, 0, 2.9, 5.9], [-2, -10], {legs: false, y: -0.4, res: 0.36}),
+          ...crowd(seed, 26, [-5.35, -3.45, -2.4, -0.5, 0.5, 2.4, 3.45, 5.35], [-2, -11], {legs: false, y: -0.4, res: 0.36}),
         ],
         overlay: undefined,
       };
     }
     case 'orbs': {
-      const a: CamKey = {pos: [0, 1.7, 6.5], look: [0, 1.3, -5], fov: 34};
-      const people = crowd(seed, 20, [-5.9, -2.9, 0, 2.9, 5.9], [-1.5, -10], {y: -0.4, res: 0.4}).map((p, k) => ({...p, orb: {timer: (k * 37 + seed) % 600, size: 0.9}, lookX: 0}));
+      // v6: higher camera + people on the REAL seat columns (v5 spread them over aisles in one flat row = a 'string of fairy lights')
+      const a: CamKey = {pos: [0.4 * side, 2.5, 6.8], look: [0, 1.0, -5], fov: 36};
+      const SEATS = [-5.35, -3.45, -2.4, -0.5, 0.5, 2.4, 3.45, 5.35];
+      const people = crowd(seed, 30, SEATS, [-1.0, -11], {y: -0.4, res: 0.4}).map((p, k) => ({...p, orb: {timer: (k * 37 + seed) % 600, size: 0.9, label: k < 2}}));
       return {
         ...base, ...whip,
         cam: {a, b: pushed(a, push), handheld: 0.4, dof: 12, focus: [{t: 0, p: [0, 1.3, -4]}]},
@@ -175,15 +218,20 @@ export function compileBeat(b: Beat, i: number): ShotSpec {
     }
     case 'close':
     default: {
-      const a: CamKey = {pos: [0.15 * side, 1.52, 2.6], look: [0.05 * side, 1.5, -1], fov: 27, roll: 0.02 * side};
+      // v6: when the beat needs HANDS (write/phone/chin/hold) the head-and-shoulders crop cuts them off -> lower + pull back, table in front
+      const hands = ['write', 'phone', 'chin', 'lip', 'hold'].includes(b.gesture ?? '');
+      const a: CamKey = hands
+        ? {pos: [0.15 * side, 1.3, 3.0], look: [0.05 * side, 1.15, -1], fov: 30, roll: 0.02 * side}
+        : {pos: [0.15 * side, 1.52, 2.6], look: [0.05 * side, 1.5, -1], fov: 27, roll: 0.02 * side};
       return {
         ...base, ...whip,
         cam: {a, b: {...pushed(a, push), roll: 0.006 * side}, handheld: 0.5, dof: 44, focus: [{t: 0, p: [-0.55 * side, 1.5, -0.5]}]},
         actors: [
-          subjActor([-0.55 * side, -0.5], {y: undefined}),
-          ...(b.cast.length > 1 ? [mateActor([0.7 * side, -2.1], {y: undefined})] : []),
+          subjActor([-0.55 * side, -0.5], {y: hands ? -0.3 : undefined}),
+          ...(b.cast.length > 1 ? [mateActor([1.05 * side, -1.25], {y: undefined, scale: 1.04})] : []), // v6: was z=-2.1 (a tiny, unreadable partner); now a soft second face that balances the frame
           ...crowd(seed, 10, [-4, -2.9, 2.9, 4], [-4, -9], {y: -0.42}),
         ],
+        extras: hands ? React.createElement(CafeTable, {p: [-0.5 * side, 0, 0.3], size: [2.2, 0.9]}) : undefined,
       };
     }
   }

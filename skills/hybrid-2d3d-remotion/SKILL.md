@@ -98,3 +98,11 @@ npm run render:it               # CI / GPU only (CPU swangle = hours)
 **Fix order (v5):** medium (2D ink vs 3D body vs flat card) -> tone/palette (`palette.mjs`) -> line weight (`INK_K`) -> face construction (`EARS`, eyes, mouth) -> set dressing -> shot types -> motion.
 **Pitfalls learned:** (a) never view a file in the same tool batch that writes it; (b) `stills25.mjs` renders `Episode-*` compositions, `stills.mjs` the legacy ones; (c) the source has two stage looks (navy+white disc; sepia haze) — pick per shot; (d) commit source|ours pairs, never the source video; (e) never commit a token; push with `git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push`.
 **Still open (first item = next task):** see POSTMORTEM_v5 §5.
+
+## §10 v6 — animator's laws (added after the frame-by-frame audit; details in `docs/POSTMORTEM_v6.md`)
+1. **Staging first.** Two people = `face2` (heads overlapping, eyelines on each other) or `ots` (big blurred foreground head cropped by the frame edge). Compute the lens half-width before placing a foreground actor; off-screen partners were v5's worst bug.
+2. **Principals are never extras.** Hero/protagonists are reserved looks; the crowd chats, glances, blinks out of sync, and only 1–3 orb timers are labelled.
+3. **Acting range.** Author `emo` (+`emo2` for the listener) on every dialogue beat; use `thinking/anxious/excited/shock/deadpan/wink`; give hands something to do (`write`, `phone`, `chin`, `lip`, `shrug`) and a framing that shows hands.
+4. **Props make the world.** Foreground table with tray/cup, notebook insert with the writing mitten, raking window light, lamp halos. Grey-blue and dark, never lavender.
+5. **Rhythm.** Reference: 254 cuts / 13:44, median 2.4 s, p90 5.7 s, cuts on phrase boundaries (±0.2 s: 68 %), a prop insert every ~30 s, a change of place every ~40 s. `npm run audit:ref` must be 0 FAIL before any render.
+6. **Italian = translate the reference's real narration** (ASR in `docs/reference/transcript-en-asr.json`), not invent a story: `episodes/it-ref-script.json`.

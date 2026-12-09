@@ -1,0 +1,599 @@
+{
+ "title": "Italiano 2.5D — adattamento fedele dei primi 2 minuti del video di riferimento (sceneggiatura tradotta dalla trascrizione ASR)",
+ "channel": "it",
+ "captions": false,
+ "beats": [
+  {
+   "text": "Quattro persone, in questa mensa, ti trovano attraente.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0
+  },
+  {
+   "text": "Puoi vederle.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "surprised",
+   "gaze": "camera"
+  },
+  {
+   "text": "Ognuna ha una piccola luce dorata sopra la testa.",
+   "env": "cafeteria",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0,
+   "emo": "happy"
+  },
+  {
+   "text": "Sotto ogni luce, un timer che corre.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "happy",
+   "orb": 9
+  },
+  {
+   "text": "La ragazza due tavoli più in là ce l'ha da nove secondi.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "itSofia",
+    "curlKid"
+   ],
+   "emo": "shy",
+   "orb": 9
+  },
+  {
+   "text": "Il portiere della squadra, da quattro minuti.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itMarco"
+   ],
+   "emo": "thinking",
+   "orb2": 240,
+   "gesture": "chin"
+  },
+  {
+   "text": "Torni a guardare il tuo vassoio.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "deadpan",
+   "gaze": "down"
+  },
+  {
+   "text": "Qualcuno, in fila, ne ottiene una per un solo secondo.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 1
+  },
+  {
+   "text": "Stai fissando.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "worried"
+  },
+  {
+   "text": "Tess è la tua migliore amica.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "happy",
+   "emo2": "smug",
+   "speaker": 1
+  },
+  {
+   "text": "Ti sta rubando le patatine.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "deadpan",
+   "emo2": "wink",
+   "speaker": 1,
+   "orb2": 0
+  },
+  {
+   "text": "Il suo timer dice tre anni, due mesi e undici giorni.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "smug",
+   "orb": 0,
+   "stamp": {
+    "y": 3,
+    "m": 2,
+    "d": 11
+   }
+  },
+  {
+   "text": "Poi Camille ti guarda.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "emo": "shock",
+   "emo2": "shy"
+  },
+  {
+   "text": "Ti piace dalla terza media.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "shy",
+   "gesture": "lip"
+  },
+  {
+   "text": "Si accende una quinta luce.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itSofia"
+   ],
+   "emo": "happy",
+   "orb": 0
+  },
+  {
+   "text": "Dura tre secondi.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "emo": "anxious",
+   "emo2": "bored",
+   "orb2": 0
+  },
+  {
+   "text": "Visto? Neanche tra un milione di anni.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "deadpan"
+  },
+  {
+   "text": "Pensi che dietro ogni cosa ci sia un trucco.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "sly",
+   "gesture": "chin"
+  },
+  {
+   "text": "Tieni il conto, come sempre.",
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "COSA ACCENDE UNA LUCE?",
+     "sorriso   ..",
+     "battuta   ...",
+     "silenzio  ."
+    ]
+   }
+  },
+  {
+   "text": "E adesso ogni emozione, in questa stanza, ha un cronometro.",
+   "env": "cafeteria",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0,
+   "emo": "happy"
+  },
+  {
+   "text": "Puoi provare a capire cosa accende una luce, e cosa la tiene accesa.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "excited",
+   "emo2": "thinking",
+   "speaker": 0
+  },
+  {
+   "text": "Ma il timer più lungo di questa mensa",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 30
+  },
+  {
+   "text": "si fermerà proprio mentre guardi.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "sad",
+   "orb": "cont"
+  },
+  {
+   "text": "E se potessi vedere chi ti trova attraente, e per quanto tempo?",
+   "env": "cafeteria",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0,
+   "emo": "happy"
+  },
+  {
+   "text": "Una luce dura esattamente quanto il sentimento.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "smug"
+  },
+  {
+   "text": "Il sentimento è il timer.",
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "LUCE = SENTIMENTO",
+     "1 secondo  .",
+     "3 anni  ......"
+    ]
+   }
+  },
+  {
+   "text": "Non brucia un secondo di più.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "deadpan",
+   "emo2": "thinking"
+  },
+  {
+   "text": "Glielo dici lì, subito.",
+   "env": "hallway",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "excited",
+   "emo2": "surprised",
+   "speaker": 0
+  },
+  {
+   "text": "«Vedo chi mi trova attraente. C'è una luce e un numero.»",
+   "env": "hallway",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "sly",
+   "speaker": 0
+  },
+  {
+   "text": "«Quanto dice il tuo?»",
+   "env": "hallway",
+   "framing": "ots",
+   "cast": [
+    "itGiulia",
+    "curlKid"
+   ],
+   "emo": "happy",
+   "emo2": "worried",
+   "speaker": 0
+  },
+  {
+   "text": "Lei chiede se è qualcuno che conosce.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "itGiulia",
+    "curlKid"
+   ],
+   "emo": "thinking",
+   "emo2": "anxious",
+   "speaker": 0
+  },
+  {
+   "text": "Non tu, ovviamente.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "deadpan",
+   "gesture": "shrug"
+  },
+  {
+   "text": "Il timer sopra la sua testa aggiunge un secondo.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "shock",
+   "orb": 14
+  },
+  {
+   "text": "Poi un altro.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "itGiulia",
+    "curlKid"
+   ],
+   "orb": "cont",
+   "emo": "shock"
+  },
+  {
+   "text": "In tre anni non te n'eri mai accorto.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "worried"
+  },
+  {
+   "text": "In uno studio, gli uomini non notavano il flirt due volte su tre.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "thinking",
+   "emo2": "smug"
+  },
+  {
+   "text": "Potresti dirglielo adesso, ma perderesti l'unica persona",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "anxious",
+   "gesture": "hold"
+  },
+  {
+   "text": "con cui non devi mai fare colpo.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "sad",
+   "emo2": "happy"
+  },
+  {
+   "text": "Sul bus 310, tornando a casa, la sua testa trova la tua spalla",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "bored",
+   "emo2": "sleepy"
+  },
+  {
+   "text": "alla seconda fermata.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "itGiulia",
+    "curlKid"
+   ],
+   "emo": "sleepy",
+   "emo2": "deadpan"
+  },
+  {
+   "text": "Dorme per tutto il viaggio.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "sleepy",
+   "gesture": "rest"
+  },
+  {
+   "text": "È così dalla terza media.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "deadpan"
+  },
+  {
+   "text": "Nel finestrino, il suo riflesso mantiene la sua luce.",
+   "env": "bus",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "orb2": 0,
+   "emo": "happy"
+  },
+  {
+   "text": "Il tuo riflesso non ha niente sopra.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "sad"
+  },
+  {
+   "text": "Oggi fai il conto.",
+   "env": "hallway",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "thinking",
+   "gesture": "chin"
+  },
+  {
+   "text": "Tre anni. Due mesi. Undici giorni.",
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "TESS",
+     "3 anni",
+     "2 mesi",
+     "11 giorni  = ?"
+    ]
+   }
+  },
+  {
+   "text": "Tre anni fa. Poi due mesi, poi undici giorni.",
+   "env": "hallway",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "deadpan",
+   "stamp": {
+    "y": 3,
+    "m": 2,
+    "d": 11
+   }
+  },
+  {
+   "text": "Arrivi a un giovedì di dicembre: lo spettacolo d'inverno della terza media.",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "sing"
+  },
+  {
+   "text": "Lei cantò una sua canzone e perse la seconda strofa davanti a quattrocento genitori.",
+   "env": "stage",
+   "framing": "wide",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "worried",
+   "gesture": "hold"
+  },
+  {
+   "text": "Tu eri in quinta fila. Non sapevi nemmeno come si chiamasse.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "surprised",
+   "gesture": "hold"
+  },
+  {
+   "text": "Le restituisti la sua prima strofa, forte e sbagliata più che potevi.",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "laugh",
+   "speaker": 0
+  },
+  {
+   "text": "La sala rise con te.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0
+  },
+  {
+   "text": "La strofa tornò.",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "shy"
+  },
+  {
+   "text": "Lei cantò il resto dritta verso la quinta fila.",
+   "env": "stage",
+   "framing": "wide",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "happy"
+  },
+  {
+   "text": "La sua luce è vecchia esattamente quanto la vostra amicizia.",
+   "env": "cafeteria",
+   "framing": "face2",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "happy",
+   "emo2": "happy",
+   "orb2": "cont"
+  }
+ ]
+}
