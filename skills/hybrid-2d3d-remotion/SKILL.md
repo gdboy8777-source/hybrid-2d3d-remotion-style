@@ -1,6 +1,6 @@
 ---
 name: hybrid-2d3d-remotion
-description: Reverse-engineer an animated explainer that mixes 3D-lit toon scenes, flat 2D cards and 2D typography, then rebuild it (or make new videos in that style) with Remotion + three.js. Use when a reference video has real perspective, depth-of-field, thick-outline toon characters, letterboxing and crisp 2D text on top. v4 - flat-hero character style, one-command same-moment pair + gates (scripts/pair.py), no-root sandbox bootstrap.
+description: (v5 — DEFAULT ENGINE IS 2.5D `src/ink25d`: 2D inked sprites in a lit 3D set; Italian channel) Reverse-engineer an animated explainer that mixes 3D-lit toon scenes, flat 2D cards and 2D typography, then rebuild it (or make new videos in that style) with Remotion + three.js. Use when a reference video has real perspective, depth-of-field, thick-outline toon characters, letterboxing and crisp 2D text on top. v4 - flat-hero character style, one-command same-moment pair + gates (scripts/pair.py), no-root sandbox bootstrap.
 ---
 
 # Playbook: reverse-engineering a 2D+3D hybrid video in Remotion
@@ -79,3 +79,22 @@ No run of static front-on shots; no CSS blur for DOF; no committing source audio
 **Character style:** `CastSpec.style` = `'flat'` (default) | `'ball'`. Flat = lavender-white disc `#dcd8ea` (hue-locked material `flatHead`, shade band ≥ 85 % luminance), ONE ink ring (hair cap has no hull of its own and hugs the head), no ears, line-art face drawn 1.9× larger with 1.3× line weight, fat oval eyes + one catch-light, lens mouth with white teeth. Do not reintroduce shaded spheres for heroes.
 **Rules learned:** (a) the first item in "still wrong" is the next task, not a note; (b) render the *matching* frame (`remotion still … --frame=N`), not the shot midpoint, before reading any gate; (c) a recipe in the skill must have been run end-to-end by whoever wrote it; (d) palette is desaturated grey-blue-violet in interiors — only the gold orb and a yellow bus are warm; (e) no burned-in captions; (f) most shots are medium/close, not wide.
 **Still open (priority order):** desaturate rooms (pink/orange/blue-snow shots), camera scale → medium/close, mitten hands + props, crowd with varied seated characters, 2D insert shots (portrait-card board, phone, galaxy, thought bubble, 3D title on window), ink% gate (21 % vs 10.7 %), port `toon25d` storyboard-from-transcript + lint, 160-shot storyboard against `docs/reference/cuts.json`.
+
+
+## 9. v5 additions — READ FIRST (docs/POSTMORTEM_v5.md)
+**The medium decision beats every number.** The reference is **2.5D = 2D hand-inked characters (flat lavender disc, one thick ink ring, NO ears, black bead eyes + catch-light, lens mouth with teeth) billboarded in a lit 3D set** with DOF/bloom/grade and 2D type on top. The shaded-3D-body engine (`src/three`, compositions `Demo`/`S-*`) is **legacy** — use it only for shots that really need a 3D body. Default engine: `src/ink25d` (compositions `Episode-<id>`, `Showcase`).
+**Make an Italian (or any) video — the verified path (≈ 5 min + render):**
+```bash
+pip install --break-system-packages edge-tts imageio-ffmpeg pillow numpy
+# 1 script -> beats (episodes/it-script.json: one CLAUSE per beat, 2-4 s; fields: text env framing cast emo orb stamp tag title insert)
+npm run narrate:it              # Italian TTS -> public/audio/it-narration.mp3 + episodes/it-demo.json (cuts exactly on phrase edges)
+npm run lint:story              # median 1.6-3.4 s, close/ots/two >= 55 %, wide <= 20 %, inserts   (must not FAIL)
+export LD_LIBRARY_PATH=$PWD/.sandbox/ex/usr/lib/x86_64-linux-gnu   # no-root Chrome libs: scripts/setup-sandbox.sh
+node scripts/stills25.mjs 59 184 486 --comp=Episode-it-demo --scale=0.5   # ~10 s/still
+npm run palette                 # exit != 0 when a still leaves the V/S band
+npm run render:it               # CI / GPU only (CPU swangle = hours)
+```
+**New language = new channel** (`channels/<id>.json`: `lang`, `numerals`, `wpmMax`, `captions`) + units in `AgeStamp` (Overlays.tsx) + keyword pack in `acting.ts` + cast rows + TTS voice. Italian specifics: `ANNI · MESI · GIORNI` (singular `ANNO/MESE/GIORNO`), regexes without `\b` around accented letters, ~190 wpm cap, **captions off** (the source has none; `captions:true` for subtitles), tags/titles in Italian, research citations kept as in the source (`Moreland & Beach, 1992`) only where the beat really is about that study.
+**Fix order (v5):** medium (2D ink vs 3D body vs flat card) -> tone/palette (`palette.mjs`) -> line weight (`INK_K`) -> face construction (`EARS`, eyes, mouth) -> set dressing -> shot types -> motion.
+**Pitfalls learned:** (a) never view a file in the same tool batch that writes it; (b) `stills25.mjs` renders `Episode-*` compositions, `stills.mjs` the legacy ones; (c) the source has two stage looks (navy+white disc; sepia haze) — pick per shot; (d) commit source|ours pairs, never the source video; (e) never commit a token; push with `git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push`.
+**Still open (first item = next task):** see POSTMORTEM_v5 §5.

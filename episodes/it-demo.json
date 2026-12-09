@@ -1,0 +1,509 @@
+{
+ "title": "Italiano 2.5D — Se potessi vedere da quanto tempo qualcuno ti trova attraente (sceneggiatura originale, grammatica del riferimento)",
+ "channel": "it",
+ "captions": false,
+ "audio": "audio/it-narration.mp3",
+ "beats": [
+  {
+   "text": "Immagina di entrare in una mensa piena di gente.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "itSofia"
+   ],
+   "orb": 0,
+   "start": 0.0,
+   "end": 3.91,
+   "caption": "Immagina di entrare in una mensa piena di gente."
+  },
+  {
+   "text": "Sopra la testa di ognuno brilla una piccola luce dorata.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "smug",
+   "orb": 239,
+   "start": 3.91,
+   "end": 8.37,
+   "caption": "Sopra la testa di ognuno brilla una piccola luce dorata."
+  },
+  {
+   "text": "Sotto ogni luce, un cronometro.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "longGirl"
+   ],
+   "orb": 1,
+   "start": 8.37,
+   "end": 12.04,
+   "caption": "Sotto ogni luce, un cronometro."
+  },
+  {
+   "text": "Che non si ferma mai.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "neutral",
+   "orb": 1,
+   "start": 12.04,
+   "end": 14.39,
+   "caption": "Che non si ferma mai."
+  },
+  {
+   "text": "E se potessi vedere chi ti trova attraente...",
+   "env": "cafeteria",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0,
+   "title": {
+    "words": [
+     "E",
+     "SE",
+     "POTESSI",
+     "VEDERE",
+     "CHI",
+     "TI",
+     "TROVA",
+     "ATTRAENTE..."
+    ],
+    "hi": [
+     7
+    ]
+   },
+   "start": 14.39,
+   "end": 18.01,
+   "caption": "E se potessi vedere chi ti trova attraente..."
+  },
+  {
+   "text": "...e da quanto tempo?",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "sly",
+   "orb": "cont",
+   "title": {
+    "words": [
+     "...E",
+     "DA",
+     "QUANTO",
+     "TEMPO?"
+    ],
+    "hi": [
+     2,
+     3
+    ]
+   },
+   "start": 18.01,
+   "end": 20.34,
+   "caption": "...e da quanto tempo?"
+  },
+  {
+   "text": "Quel numero conta i secondi da cui qualcuno ti guarda in quel modo.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "shy",
+   "orb": 14,
+   "start": 20.34,
+   "end": 25.12,
+   "caption": "Quel numero conta i secondi da cui qualcuno ti guarda in quel modo."
+  },
+  {
+   "text": "Alcune luci si accendono per pochi istanti.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "orb": 4,
+   "orb2": 0,
+   "gaze": "partner",
+   "start": 25.12,
+   "end": 29.06,
+   "caption": "Alcune luci si accendono per pochi istanti."
+  },
+  {
+   "text": "Altre bruciano da anni, in silenzio.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itMarco"
+   ],
+   "stamp": {
+    "y": 3,
+    "m": 2,
+    "d": 11
+   },
+   "emo": "surprised",
+   "start": 29.06,
+   "end": 32.78,
+   "caption": "Altre bruciano da anni, in silenzio."
+  },
+  {
+   "text": "Pensa a quanto tempo hai passato accanto a qualcuno.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "worried",
+   "orb": "cont",
+   "start": 32.78,
+   "end": 36.81,
+   "caption": "Pensa a quanto tempo hai passato accanto a qualcuno."
+  },
+  {
+   "text": "Senza sapere niente.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "itGiulia",
+    "curlKid"
+   ],
+   "emo": "sad",
+   "gaze": "away",
+   "start": 36.81,
+   "end": 39.35,
+   "caption": "Senza sapere niente."
+  },
+  {
+   "text": "Un sorriso in corridoio.",
+   "env": "hallway",
+   "framing": "close",
+   "cast": [
+    "itSofia"
+   ],
+   "emo": "happy",
+   "orb": 31,
+   "start": 39.35,
+   "end": 42.09,
+   "caption": "Un sorriso in corridoio."
+  },
+  {
+   "text": "Un posto vicino in aula.",
+   "env": "hallway",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "emo": "shy",
+   "gaze": "partner",
+   "start": 42.09,
+   "end": 44.75,
+   "caption": "Un posto vicino in aula."
+  },
+  {
+   "text": "Gli psicologi lo chiamano effetto di mera esposizione.",
+   "env": "hallway",
+   "framing": "two",
+   "cast": [
+    "itProf",
+    "itLuca"
+   ],
+   "emo": "smug",
+   "tag": "Moreland & Beach, 1992",
+   "start": 44.75,
+   "end": 48.95,
+   "caption": "Gli psicologi lo chiamano effetto di mera esposizione."
+  },
+  {
+   "text": "In un esperimento, quattro studentesse seguirono un corso.",
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "MERA ESPOSIZIONE",
+     "0 lezioni  .",
+     "5 lezioni  ..",
+     "15 lezioni ...."
+    ]
+   },
+   "tag": "Moreland & Beach, 1992",
+   "start": 48.95,
+   "end": 53.63,
+   "caption": "In un esperimento, quattro studentesse seguirono un corso."
+  },
+  {
+   "text": "Ognuna con una frequenza diversa.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "glassesKid",
+    "bunGirl"
+   ],
+   "emo": "smug",
+   "start": 53.63,
+   "end": 56.87,
+   "caption": "Ognuna con una frequenza diversa."
+  },
+  {
+   "text": "Più spesso erano presenti,",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "glassesKid"
+   ],
+   "emo": "neutral",
+   "start": 56.87,
+   "end": 59.61,
+   "caption": "Più spesso erano presenti,"
+  },
+  {
+   "text": "più gli studenti le trovavano simpatiche.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "itMarco",
+    "glassesKid"
+   ],
+   "emo": "happy",
+   "start": 59.61,
+   "end": 63.07,
+   "caption": "più gli studenti le trovavano simpatiche."
+  },
+  {
+   "text": "Ma una luce non è una promessa.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "worried",
+   "start": 63.07,
+   "end": 66.14,
+   "caption": "Ma una luce non è una promessa."
+  },
+  {
+   "text": "A volte il cronometro è lunghissimo,",
+   "env": "bus",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itGiulia"
+   ],
+   "emo": "sad",
+   "stamp": {
+    "y": 2,
+    "m": 8,
+    "d": 7
+   },
+   "start": 66.14,
+   "end": 69.36,
+   "caption": "A volte il cronometro è lunghissimo,"
+  },
+  {
+   "text": "e non succede niente.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "itGiulia"
+   ],
+   "emo": "bored",
+   "orb": 19,
+   "start": 69.36,
+   "end": 71.9,
+   "caption": "e non succede niente."
+  },
+  {
+   "text": "Immagina di salire su un palco,",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "neutral",
+   "start": 71.9,
+   "end": 75.12,
+   "caption": "Immagina di salire su un palco,"
+  },
+  {
+   "text": "sotto un unico faro.",
+   "env": "stage",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0,
+   "start": 75.12,
+   "end": 77.62,
+   "caption": "sotto un unico faro."
+  },
+  {
+   "text": "Tutti ti guardano.",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "worried",
+   "start": 77.62,
+   "end": 79.97,
+   "caption": "Tutti ti guardano."
+  },
+  {
+   "text": "Ma una sola luce conta davvero.",
+   "env": "stage",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0,
+   "start": 79.97,
+   "end": 83.21,
+   "caption": "Ma una sola luce conta davvero."
+  },
+  {
+   "text": "Sul quaderno, un nome. Un punto interrogativo.",
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "TESS ?",
+     "da 3 anni?",
+     "glielo dico?"
+    ]
+   },
+   "start": 83.21,
+   "end": 88.92,
+   "caption": "Sul quaderno, un nome. Un punto interrogativo."
+  },
+  {
+   "text": "E se lei ti guardasse da tre anni,",
+   "env": "hallway",
+   "framing": "ots",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "emo": "surprised",
+   "orb2": 0,
+   "stamp": {
+    "y": 3,
+    "m": 4,
+    "d": 8
+   },
+   "start": 88.92,
+   "end": 92.14,
+   "caption": "E se lei ti guardasse da tre anni,"
+  },
+  {
+   "text": "e tu non lo sapessi mai?",
+   "env": "hallway",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "worried",
+   "orb": 0,
+   "start": 92.14,
+   "end": 94.85,
+   "caption": "e tu non lo sapessi mai?"
+  },
+  {
+   "text": "Cambierebbe il modo in cui la guardi?",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "itSofia"
+   ],
+   "emo": "shy",
+   "orb": 0,
+   "start": 94.85,
+   "end": 97.97,
+   "caption": "Cambierebbe il modo in cui la guardi?"
+  },
+  {
+   "text": "Cambierebbe quello che dici,",
+   "env": "bus",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "itSofia"
+   ],
+   "emo": "sly",
+   "start": 97.97,
+   "end": 100.8,
+   "caption": "Cambierebbe quello che dici,"
+  },
+  {
+   "text": "o quello che non dici?",
+   "env": "bus",
+   "framing": "ots",
+   "cast": [
+    "itSofia",
+    "curlKid"
+   ],
+   "emo": "neutral",
+   "gaze": "partner",
+   "start": 100.8,
+   "end": 103.3,
+   "caption": "o quello che non dici?"
+  },
+  {
+   "text": "Forse la vera domanda è un'altra.",
+   "env": "hallway",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "neutral",
+   "start": 103.3,
+   "end": 106.42,
+   "caption": "Forse la vera domanda è un'altra."
+  },
+  {
+   "text": "Se vedessi la luce di qualcuno...",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "worried",
+   "orb": 0,
+   "start": 106.42,
+   "end": 109.56,
+   "caption": "Se vedessi la luce di qualcuno..."
+  },
+  {
+   "text": "...glielo diresti?",
+   "env": "stage",
+   "framing": "wide",
+   "cast": [
+    "curlKid"
+   ],
+   "emo": "worried",
+   "orb": "cont",
+   "title": {
+    "words": [
+     "GLIELO",
+     "DIRESTI?"
+    ],
+    "hi": [
+     1
+    ]
+   },
+   "start": 109.56,
+   "end": 111.72,
+   "caption": "...glielo diresti?"
+  }
+ ]
+}

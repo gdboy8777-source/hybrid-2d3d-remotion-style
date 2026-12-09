@@ -5,3 +5,5 @@ dist
 .remotion
 docs/reference/transcript.local.json
 .sandbox
+_ref
+*.local.mp4

@@ -1,6 +1,7 @@
 # Instructions for AI agents
-Before touching anything read `skills/hybrid-2d3d-remotion/SKILL.md` (esp. §7, §8), `docs/POSTMORTEM_v4.md`, `docs/POSTMORTEM_v3.md` and `docs/AUDIT.md`.
-Never use `Math.random`; never edit a shot without re-rendering its still (`node scripts/stills.mjs 0.5 <id>`), looking at it, and running `python3 scripts/measure.py src.png ours.png` against the same source moment.
-Fix order: tone curve -> line weight -> shape -> texture -> motion. Tag every claim [measured] / [seen] / [unverified]. Never commit a token.
-
-Sandbox: `scripts/setup-sandbox.sh <drive-id>`; gate: `python3 scripts/pair.py <video> <t> ours.png out.jpg` (never pre-crop frames). The first item of 'still open' in SKILL §8 is the next task.
+Read in this order: `skills/hybrid-2d3d-remotion/SKILL.md` (**§9 first**), `docs/POSTMORTEM_v5.md`, then v4/v3/AUDIT.
+**The reference is 2.5D: 2D inked sprites in a lit 3D set. Default engine = `src/ink25d` (`Episode-*`). `src/three` is legacy.**
+Languages: Italian channel `it` (`episodes/it-script.json` -> `npm run narrate:it`). Never Bangla for Italian videos.
+Never use `Math.random`; never edit a shot without re-rendering its still (`node scripts/stills25.mjs <frame> --comp=Episode-it-demo`), looking at it next to the source frame, and running `npm run palette` + `npm run lint:story`.
+Tag every claim [measured] / [seen] / [unverified]. The first item of "STILL WRONG" in POSTMORTEM_v5 §5 is the next task. Never commit a token or the source video; never read a file in the same tool batch that writes it.
+Sandbox: `scripts/setup-sandbox.sh <drive-id>` (Chrome libs, ffmpeg via imageio-ffmpeg).

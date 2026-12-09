@@ -1,0 +1,167 @@
+{
+ "title": "বাংলা ডেমো: সোনালি আলো (মৌলিক স্ক্রিপ্ট, রেফারেন্সের গ্রামার)",
+ "channel": "night-toon",
+ "captions": true,
+ "beats": [
+  {
+   "start": 0,
+   "end": 2.6,
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "bnSchoolGirl"
+   ],
+   "text": "ক্যান্টিনের প্রতিটি টেবিলের ওপর একটা ছোট্ট সোনালি আলো জ্বলছে।",
+   "orb": 0,
+   "caption": "ক্যান্টিনের প্রতিটি টেবিলের ওপর একটা ছোট্ট সোনালি আলো জ্বলছে।"
+  },
+  {
+   "start": 2.6,
+   "end": 4.8,
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "bnApu"
+   ],
+   "text": "আলোর নিচে একটা করে ঘড়ি চলছে।",
+   "orb": 187,
+   "emo": "smug",
+   "caption": "আলোর নিচে একটা করে ঘড়ি চলছে।"
+  },
+  {
+   "start": 4.8,
+   "end": 7.2,
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "bnApu",
+    "bnSchoolBoy"
+   ],
+   "text": "মিতার আলোটা তিন বছর ধরে জ্বলছে।",
+   "orb": "cont",
+   "stamp": {
+    "y": 3,
+    "m": 2,
+    "d": 11
+   },
+   "emo": "shy",
+   "emo2": "neutral",
+   "caption": "মিতার আলোটা তিন বছর ধরে জ্বলছে।"
+  },
+  {
+   "start": 7.2,
+   "end": 9.3,
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "bnSchoolBoy"
+   ],
+   "text": "কিন্তু মিতা সেটা জানেই না!",
+   "emo": "surprised",
+   "gaze": "camera",
+   "caption": "কিন্তু মিতা সেটা জানেই না!"
+  },
+  {
+   "start": 9.3,
+   "end": 12.2,
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "bnApu",
+    "bnSchoolBoy"
+   ],
+   "text": "সে শুধু প্রতিদিন একই টেবিলে এসে বসে,",
+   "emo": "neutral",
+   "react2": "nod",
+   "gaze": "partner",
+   "caption": "সে শুধু প্রতিদিন একই টেবিলে এসে বসে,"
+  },
+  {
+   "start": 12.2,
+   "end": 14.5,
+   "env": "hallway",
+   "framing": "close",
+   "cast": [
+    "bnSchoolGirl",
+    "bnSchoolBoy"
+   ],
+   "text": "আর রাহাতের দিকে তাকায় না।",
+   "emo": "sad",
+   "gaze": "away",
+   "tag": "নমুনা সূত্র, ২০২৬",
+   "caption": "আর রাহাতের দিকে তাকায় না।"
+  },
+  {
+   "start": 14.5,
+   "end": 17.2,
+   "env": "hallway",
+   "framing": "ots",
+   "cast": [
+    "bnShopkeeper",
+    "bnNani"
+   ],
+   "text": "ভাই, আপনার আলোটা এত উজ্জ্বল কেন?",
+   "emo": "happy",
+   "speaker": 0,
+   "react2": "tilt",
+   "caption": "ভাই, আপনার আলোটা এত উজ্জ্বল কেন?"
+  },
+  {
+   "start": 17.2,
+   "end": 20.6,
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [
+    "bnApu"
+   ],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "৩ বছর ২ মাস",
+     "প্রতিদিন একই টেবিল",
+     "কেউ জানে না"
+    ]
+   }
+  },
+  {
+   "start": 20.6,
+   "end": 23.1,
+   "env": "cafeteria",
+   "framing": "wide",
+   "cast": [
+    "bnApu",
+    "bnSchoolBoy"
+   ],
+   "text": "পুরো ক্যান্টিন জানে। শুধু সে জানে না।",
+   "emo": "worried",
+   "caption": "পুরো ক্যান্টিন জানে। শুধু সে জানে না।"
+  },
+  {
+   "start": 23.1,
+   "end": 25.3,
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "bnSchoolBoy",
+    "bnApu"
+   ],
+   "text": "বাসের জানালায় তখন বৃষ্টি।",
+   "emo": "sad",
+   "emo2": "shy",
+   "caption": "বাসের জানালায় তখন বৃষ্টি।"
+  },
+  {
+   "start": 25.3,
+   "end": 27.7,
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "bnNani"
+   ],
+   "text": "আপনি কি এখনো নিজের আলোটা দেখতে চান?",
+   "emo": "sly",
+   "gaze": "camera",
+   "caption": "আপনি কি এখনো নিজের আলোটা দেখতে চান?"
+  }
+ ]
+}

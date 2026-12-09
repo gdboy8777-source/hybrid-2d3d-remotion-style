@@ -48,3 +48,13 @@ Audit of v1+v2 against the full source (82 sampled frames + pixel measurements).
 
 ## Status (v4) — see `docs/POSTMORTEM_v4.md`
 Flat-hero character style (`style:'flat'`, default), `scripts/pair.py` (same-moment source|ours + gates), `scripts/setup-sandbox.sh`. S-02 close-up [measured]: ring line 18 px (v3) → 27 px (source 28). **Still failing:** ink% 21 vs 10.7, saturated rooms, wide camera scale, ball hands, grid crowd.
+
+
+## Status (v5) — 2.5D engine + Italian, see `docs/POSTMORTEM_v5.md`
+Audit result: v1–v4 built **3D clay bodies**; the reference is **2D ink sprites in a 3D set (2.5D)**. v5 ports the ink-billboard engine (`src/ink25d`), episode/acting/lint/palette tooling, adds the **Italian channel** (`channels/it.json`, ANNI · MESI · GIORNI, Italian cast, TTS narration pipeline) and an original Italian episode `Episode-it-demo` (34 beats, 111.7 s, cuts on phrase boundaries).
+```
+npm run narrate:it && npm run lint:story        # script -> narration + storyboard -> gate
+node scripts/stills25.mjs 59 184 486 --comp=Episode-it-demo --scale=0.5 && npm run palette
+npm run dev                                       # Studio: Episode-it-demo, Showcase, legacy Demo / S-*
+```
+Evidence: `docs/stills/IT-v5-contact-sheet.jpg` (9 stills) · `docs/compare/v5-pair*.jpg` (source | ours). Palette gate 9/9 PASS. **Not done:** full render (CI/GPU), hero 3/4 face + teeth mouth, grey-blue cafeteria, phone/crosshair/portrait-card/galaxy shots, 300-head theatre — see POSTMORTEM_v5 §5.

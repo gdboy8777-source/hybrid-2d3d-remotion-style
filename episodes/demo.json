@@ -1,0 +1,166 @@
+{
+ "title": "Demo episode: the gold lights (original script, same grammar)",
+ "captions": false,
+ "beats": [
+  {
+   "start": 0.0,
+   "end": 2.6,
+   "text": "Every table in this cafeteria has a small gold light.",
+   "env": "cafeteria",
+   "framing": "orbs",
+   "cast": [
+    "curlKid"
+   ],
+   "orb": 0
+  },
+  {
+   "start": 2.6,
+   "end": 4.8,
+   "text": "A timer runs under each one.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "bunGirl"
+   ],
+   "orb": 187,
+   "face": "smirk"
+  },
+  {
+   "start": 4.8,
+   "end": 7.0,
+   "text": "Maya's has been on for three years.",
+   "env": "cafeteria",
+   "framing": "ots",
+   "cast": [
+    "bunGirl",
+    "curlKid"
+   ],
+   "orb": "cont",
+   "stamp": {
+    "y": 3,
+    "m": 2,
+    "d": 11
+   },
+   "face": "smile"
+  },
+  {
+   "start": 7.0,
+   "end": 9.1,
+   "text": "Yours is still at zero.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "face": "bored"
+  },
+  {
+   "start": 9.1,
+   "end": 11.6,
+   "text": "A light lasts exactly as long as the feeling does.",
+   "env": "cafeteria",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "longGirl"
+   ],
+   "orb2": 9,
+   "face": "neutral"
+  },
+  {
+   "start": 11.6,
+   "end": 13.4,
+   "text": "So you start taking notes.",
+   "env": "cafeteria",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "face": "smirk"
+  },
+  {
+   "start": 13.4,
+   "end": 16.0,
+   "text": "One change at a time, one column of seconds.",
+   "env": "cafeteria",
+   "framing": "insert",
+   "cast": [
+    "curlKid"
+   ],
+   "insert": {
+    "kind": "notebook",
+    "lines": [
+     "Mon - new haircut: 4 s",
+     "Tue - held a door: 9 s",
+     "Wed - said nothing: 0 s"
+    ]
+   }
+  },
+  {
+   "start": 16.0,
+   "end": 18.2,
+   "text": "Strangers agree on a face within a tenth of a second.",
+   "env": "hallway",
+   "framing": "ots",
+   "cast": [
+    "blueBoy",
+    "spikyBoy"
+   ],
+   "tag": "Example & Placeholder, 2014",
+   "orb": 1
+  },
+  {
+   "start": 18.2,
+   "end": 20.4,
+   "text": "Friends take months to disagree.",
+   "env": "hallway",
+   "framing": "wide",
+   "cast": [
+    "curlKid",
+    "bunGirl"
+   ],
+   "orb": 187,
+   "orb2": 0
+  },
+  {
+   "start": 20.4,
+   "end": 22.7,
+   "text": "Then the bus ride home.",
+   "env": "bus",
+   "framing": "two",
+   "cast": [
+    "curlKid",
+    "bunGirl"
+   ],
+   "face": "neutral"
+  },
+  {
+   "start": 22.7,
+   "end": 25.0,
+   "text": "Her light was never the one you were counting.",
+   "env": "bus",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "face": "sad",
+   "stamp": {
+    "y": 2,
+    "m": 8,
+    "d": 7
+   }
+  },
+  {
+   "start": 25.0,
+   "end": 27.6,
+   "text": "Do you tell her?",
+   "env": "stage",
+   "framing": "close",
+   "cast": [
+    "curlKid"
+   ],
+   "face": "neutral"
+  }
+ ],
+ "channel": "reference"
+}

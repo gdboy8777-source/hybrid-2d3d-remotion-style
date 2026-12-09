@@ -1,0 +1,43 @@
+{
+  "id": "reference",
+  "label": "Reference (English) — the film this kit was reverse-engineered from",
+  "lang": "en",
+  "numerals": "latin",
+  "fps": 30,
+  "letterbox": 0.065,
+  "captions": false,
+  "grammar": {
+    "medianShot": [
+      1.6,
+      3.4
+    ],
+    "maxShot": 9,
+    "minBeat": 0.5,
+    "shortShotShare": 0.1,
+    "closeOtsTwoMin": 0.55,
+    "wideMax": 0.2,
+    "insertEverySec": 45,
+    "wpmMax": 215,
+    "cutOnWordsTol": 0.4
+  },
+  "grade": {
+    "v": [
+      0.24,
+      0.53
+    ],
+    "s": [
+      0.1,
+      0.35
+    ],
+    "meanV": 0.38,
+    "meanS": 0.21
+  },
+  "acting": {
+    "blinkEverySec": [
+      2.2,
+      5.2
+    ],
+    "saccadeSec": 0.14,
+    "faceBlendSec": 0.2
+  }
+}
