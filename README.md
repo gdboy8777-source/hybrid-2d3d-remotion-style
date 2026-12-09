@@ -45,3 +45,6 @@ Samples: `docs/stills/_contact-sheet.jpg`, per-shot stills in `docs/stills/`, so
 
 ## Status (v3) — see `docs/POSTMORTEM_v3.md`
 Audit of v1+v2 against the full source (82 sampled frames + pixel measurements). Fixed and **measured**: ink is black (black level 33 → 6, source 6), picture white-point 230 → 212 (source 185), hero outline 6 px → ~20 px @1920 (source 22–25). New tool `scripts/measure.py` (numeric look-gate). **Not fixed**: hero head is a shaded 3D sphere whereas the source hero is a flat disc with one uniform ink line; pink head tint near orbs; uneven hull ring; extras/props/rooms/storyboard as listed in the post-mortem. Pair: `docs/compare/S-02-v3-source_v2_v3.jpg`.
+
+## Status (v4) — see `docs/POSTMORTEM_v4.md`
+Flat-hero character style (`style:'flat'`, default), `scripts/pair.py` (same-moment source|ours + gates), `scripts/setup-sandbox.sh`. S-02 close-up [measured]: ring line 18 px (v3) → 27 px (source 28). **Still failing:** ink% 21 vs 10.7, saturated rooms, wide camera scale, ball hands, grid crowd.

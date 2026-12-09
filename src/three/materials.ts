@@ -43,6 +43,37 @@ export const toon = (color: string, rim = 0, rimColor = '#ffc83a') => {
   return m;
 };
 
+/* ---------- v4 FLAT HERO HEAD: hue-locked, 2-band, no pink drift ----------
+ * Source heads (measured v3, S-02): near-flat lavender disc #ababb9 graded, shade band >= 80 % luminance, hue stays lavender even beside the gold orb.
+ * v1-v3 used a cream toon sphere whose hue followed the lights (orb -> peach). Here the lit LUMINANCE is kept and the HUE is forced back to the head colour. */
+const flatRamp = (() => {
+  const d = new Uint8Array([214, 214, 226, 255, 255, 255, 255, 255]);
+  const t = new DataTexture(d, 2, 1, RGBAFormat, UnsignedByteType);
+  t.minFilter = t.magFilter = NearestFilter; t.needsUpdate = true; return t;
+})();
+const flatCache = new Map<string, MeshToonMaterial>();
+export const flatHead = (color: string, rim = 0, rimColor = '#ffc83a') => {
+  const key = `${color}|${rim.toFixed(2)}|${rimColor}`;
+  let m = flatCache.get(key);
+  if (m) return m;
+  m = new MeshToonMaterial({color, gradientMap: flatRamp});
+  const base = new Color(color), bl = base.r * 0.299 + base.g * 0.587 + base.b * 0.114;
+  const tint = new Color(base.r / bl, base.g / bl, base.b / bl), rc = new Color(rimColor);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.rimColor = {value: rc}; sh.uniforms.rimK = {value: rim}; sh.uniforms.flatTint = {value: tint};
+    sh.fragmentShader = sh.fragmentShader
+      .replace('void main() {', 'uniform vec3 rimColor; uniform float rimK; uniform vec3 flatTint;\nvoid main() {')
+      .replace('#include <opaque_fragment>', `float fl = dot(outgoingLight, vec3(0.299, 0.587, 0.114));
+         outgoingLight = vec3(min(fl, 0.9)) * flatTint;                       // hue lock (kills the peach drift)
+         float fres = pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 4.0);
+         outgoingLight += rimColor * smoothstep(0.55, 1.0, fres) * rimK * 0.9;
+         #include <opaque_fragment>`);
+  };
+  m.customProgramCacheKey = () => `flat-head-${rim.toFixed(2)}`;
+  flatCache.set(key, m);
+  return m;
+};
+
 /* ---------- inverted-hull ink outline (world-space thickness, grows with distance a bit) ---------- */
 /** shared with Post.tsx: drawing-buffer size, so outlines can be sized in *pixels* */
 export const OUTLINE_RES = {value: new Vector2(1920, 944)};

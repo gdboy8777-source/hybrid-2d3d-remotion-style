@@ -2,7 +2,7 @@ import {useMemo} from 'react';
 import {Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshToonMaterial, SphereGeometry, TorusGeometry, TubeGeometry, CatmullRomCurve3, Vector3, ConeGeometry, BufferGeometry, Texture} from 'three';
 import type {CastSpec, V3} from '../types';
 import {C} from '../theme';
-import {G, OUTLINE, OUTLINE_THIN, RAMP, toon, radialTex} from './materials';
+import {G, OUTLINE, OUTLINE_THIN, RAMP, toon, flatHead, radialTex} from './materials';
 import {CAST, EXTRA_KEYS, type Look} from './cast';
 import {drawFace, makeFaceTexture, staticFace} from './face';
 import {clamp, hashStr, lerp, noise} from '../lib/math';
@@ -45,10 +45,11 @@ const Part = ({geo, color, p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1], rim = 0,
 const shadowTex = radialTex('rgba(0,0,0,0.9)', 'rgba(0,0,0,0)');
 const shadowMat = new MeshBasicMaterial({map: shadowTex, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false});
 
-const Hair = ({look, rim}: {look: Look; rim: number}) => {
+const Hair = ({look, rim, flat}: {look: Look; rim: number; flat?: boolean}) => {
   const c = look.hairColor;
+  /* v4 flat: the cap hugs the head (r 1.015, not 1.05) and has NO hull of its own, so the head's single ink ring wraps head+hair (v3 §3.3 'hood seam') */
   const cap = (rr: number, tl: number, tilt: number, scale: V3 = [1, 1, 1]) => (
-    <Part geo={hg(`cap${rr}_${tl}`, () => partial(R * rr, 0, Math.PI * 2, 0, tl))} color={c} r={[tilt, 0, 0]} s={scale} rim={rim} line="thin" />
+    <Part geo={hg(`cap${rr}_${tl}`, () => partial(R * (flat ? Math.min(rr, 1.015) : rr), 0, Math.PI * 2, 0, tl))} color={c} r={[tilt, 0, 0]} s={scale} rim={rim} line={flat ? 'none' : 'thin'} />
   );
   switch (look.hair) {
     case 'curl': {
@@ -91,17 +92,19 @@ export const Character3D = ({c, f, u, seed}: Char3DProps) => {
   const walking = !!c.walk;
   const expr = c.expr ?? 'neutral';
   const skin = look.skin ?? C.skin;
+  const flat = (c.style ?? 'flat') === 'flat';
+  const headSkin = flat ? C.skin : skin;   // v4: every source head is the same lavender-white disc
 
   /* --- face texture: live canvas for hero characters, shared static for extras --- */
   const face = useMemo(() => (lo ? null : makeFaceTexture()), [lo]);
   let faceTex: Texture;
-  if (lo) faceTex = staticFace(expr === 'sleep' ? 'neutral' : expr, !!look.blush);
+  if (lo) faceTex = staticFace(expr === 'sleep' ? 'neutral' : expr, !!look.blush, flat);
   else {
     const period = 96 + (sd % 40);
     const bph = (f + sd * 7) % period;
     const blink = bph < 5 ? Math.sin((bph / 5) * Math.PI) : 0;
     const talk = c.talk ? clamp(Math.abs(Math.sin(f * 0.62 + sd)) * (0.55 + 0.45 * Math.abs(Math.sin(f * 0.21))), 0, 1) : 0;
-    drawFace(face!.ctx, {expr, blink, talk, blush: !!look.blush});
+    drawFace(face!.ctx, {expr, blink, talk, blush: !!look.blush, flat});
     face!.tex.needsUpdate = true;
     faceTex = face!.tex;
   }
@@ -184,11 +187,20 @@ export const Character3D = ({c, f, u, seed}: Char3DProps) => {
           {!lo && (<>{arm(-1, pl)}{arm(1, pr)}</>)}
           {/* head */}
           <group position={[0, 1.32, 0]} rotation={[hp, hy, 0]} scale={look.hs ?? 1}>
-            <Part geo={G.sphere(R)} color={skin} s={[1, 1.03, 0.96]} rim={rim} />
+            {flat ? (
+              <group scale={[1, 1.03, 0.96]}>
+                <mesh geometry={G.sphere(R)} material={flatHead(headSkin, rim)} castShadow />
+                <mesh geometry={G.sphere(R)} material={OUTLINE} />
+              </group>
+            ) : (<>
+              <Part geo={G.sphere(R)} color={skin} s={[1, 1.03, 0.96]} rim={rim} />
+            </>)}
             <mesh geometry={faceGeo} material={faceMat} scale={[1, 1.03, 0.96]} renderOrder={5} />
-            <Part geo={G.sphere(R * 0.17)} color={skin} p={[-R * 0.99, -0.02, 0]} line="thin" rim={rim} />
-            <Part geo={G.sphere(R * 0.17)} color={skin} p={[R * 0.99, -0.02, 0]} line="thin" rim={rim} />
-            <Hair look={look} rim={rim} />
+            {!flat && (<>
+              <Part geo={G.sphere(R * 0.17)} color={skin} p={[-R * 0.99, -0.02, 0]} line="thin" rim={rim} />
+              <Part geo={G.sphere(R * 0.17)} color={skin} p={[R * 0.99, -0.02, 0]} line="thin" rim={rim} />
+            </>)}
+            <Hair look={look} rim={rim} flat={flat} />
             {look.glasses && [-1, 1].map((s) => (
               <mesh key={s} position={[s * R * 0.36, 0.015, R * 0.945]} geometry={hg('gl', () => new TorusGeometry(0.075, 0.007, 8, 28))} material={toon(C.ink)} />
             ))}

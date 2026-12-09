@@ -42,6 +42,8 @@ export type CastSpec = {
   headYaw?: number;
   headPitch?: number;
   walk?: V3;                            // walk to this position over the shot
+  /** v4: 'flat' (default) = flat lavender disc + line-art face, no ears (source hero look); 'ball' = legacy shaded sphere */
+  style?: 'flat' | 'ball';
   lo?: boolean;                         // low-detail extra (background crowd)
 };
 export type FxSpec = {dust?: number; shafts?: number; snow?: number; rain?: number; sparks?: number};

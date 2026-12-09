@@ -24,7 +24,7 @@ const EX: Record<Expr, E> = {
 export const FACE_W = 1024, FACE_H = 640, FS = 2;
 const EYE_X = 88, EYE_Y = 170, BROW_Y = 112, MOUTH_Y = 238;
 
-export type FaceParams = {expr: Expr; blink: number; talk: number; blush: boolean};
+export type FaceParams = {expr: Expr; blink: number; talk: number; blush: boolean; /** v4 flat-hero line art: one heavy uniform line, fat oval eyes, lens mouth with teeth */ flat?: boolean};
 
 /**
  * Source face language (measured on 960 px frames): tall black oval eyes with ONE white catch-light,
@@ -36,8 +36,12 @@ export const drawFace = (g: CanvasRenderingContext2D, p: FaceParams) => {
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, FACE_W, FACE_H);
   g.setTransform(FS, 0, 0, FS, 0, 0);
+  /* v4 flat: source features are ~2x larger relative to the head (eye 0.12x0.18 head-diameters, measured on S-02 @64 s) */
+  if (p.flat) { g.translate(256, 200); g.scale(1.9, 1.9); g.translate(-256, -200); }
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = C.ink; g.fillStyle = C.ink;
   const cx = 256;
+  const LW = p.flat ? 1.3 : 1;            // v4: source face lines are as heavy as ~half the head ring
+  const ES = p.flat ? 1.1 : 1;           // v4: source eyes are tall fat ovals
   const bl = (p.blush ? 0.1 : 0) + (e.blush ?? 0) * 0.25;
   if (bl > 0.01) {
     for (const s of [-1, 1]) {
@@ -49,39 +53,43 @@ export const drawFace = (g: CanvasRenderingContext2D, p: FaceParams) => {
   g.fillStyle = C.ink;
   const open = e.shut ? 0 : e.eye * (1 - p.blink);
   for (const s of [-1, 1]) {
-    const x = cx + s * EYE_X, i = s < 0 ? 0 : 1;
+    const x = cx + s * EYE_X * (p.flat ? 0.68 : 1), i = s < 0 ? 0 : 1;
     if (e.arc || e.shut || open < 0.14) {
-      g.lineWidth = 7.5; g.beginPath();
+      g.lineWidth = 7.5 * LW; g.beginPath();
       if (e.arc) g.arc(x, EYE_Y + 8, 17, Math.PI * 1.08, Math.PI * 1.92);
       else { g.moveTo(x - 16, EYE_Y + 3); g.quadraticCurveTo(x, EYE_Y + (e.shut ? 13 : 7), x + 16, EYE_Y + 3); }
       g.stroke();
     } else {
-      const rx = 12.5 * (e.eye > 1.2 ? 1.12 : 1), ry = 19 * open;
+      const rx = 12.5 * ES * (e.eye > 1.2 ? 1.12 : 1), ry = 19 * ES * open;
       g.save();
       if (e.lid > 0.05) { g.beginPath(); g.rect(x - 30, EYE_Y - ry + e.lid * ry * 1.25, 60, 80); g.clip(); } // heavy lid = clipped oval
       g.beginPath(); g.ellipse(x, EYE_Y, rx, Math.max(3, ry), 0, 0, Math.PI * 2); g.fill();
       g.restore();
-      if (e.lid > 0.05) { g.lineWidth = 7; g.beginPath(); const ly = EYE_Y - ry + e.lid * ry * 1.25; g.moveTo(x - 18, ly + (s < 0 ? 1.5 : -1.5)); g.lineTo(x + 18, ly + (s < 0 ? -1.5 : 1.5)); g.stroke(); }
+      if (e.lid > 0.05) { g.lineWidth = 7 * LW; g.beginPath(); const ly = EYE_Y - ry + e.lid * ry * 1.25; g.moveTo(x - 18, ly + (s < 0 ? 1.5 : -1.5)); g.lineTo(x + 18, ly + (s < 0 ? -1.5 : 1.5)); g.stroke(); }
       else { g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x + 3.2, EYE_Y - ry * 0.36, 4.4, Math.max(2, ry * 0.2), 0, 0, Math.PI * 2); g.fill(); g.fillStyle = C.ink; }
     }
     const by = BROW_Y - e.brow[i] * 1.5;
-    g.lineWidth = 6.5; g.beginPath();
+    g.lineWidth = 6.5 * LW; g.beginPath();
     const t = e.tilt[i] * 22;
     const ix = x - s * 24, ox = x + s * 24;
     g.moveTo(ix, by + t + 3); g.quadraticCurveTo(x, by - 7 + (t - t) , ox, by - t + 3);
     g.stroke();
   }
   const talk = p.talk;
-  g.lineWidth = 6.5; g.strokeStyle = C.ink;
+  g.lineWidth = 6.5 * LW; g.strokeStyle = C.ink;
   const my = MOUTH_Y;
   const openMouth = (w: number, h: number) => {
+    if (p.flat) {   // v4: lens-shaped mouth (pointed corners) with white teeth + ink line, as in the source
+      g.fillStyle = '#fbf9ff'; g.beginPath(); g.moveTo(cx - w * 1.15, my + h * 0.2);
+      g.quadraticCurveTo(cx, my - h * 0.95, cx + w * 1.15, my + h * 0.2); g.quadraticCurveTo(cx, my + h * 1.9, cx - w * 1.15, my + h * 0.2); g.closePath(); g.fill(); g.stroke(); return;
+    }
     g.fillStyle = '#fbf9ff'; g.beginPath(); g.ellipse(cx, my + h * 0.3, w, h, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-    g.lineWidth = 4.5; g.beginPath(); g.moveTo(cx - w * 0.85, my + h * 0.05); g.lineTo(cx + w * 0.85, my + h * 0.05); g.stroke(); g.lineWidth = 6.5;
+    g.lineWidth = 4.5 * LW; g.beginPath(); g.moveTo(cx - w * 0.85, my + h * 0.05); g.lineTo(cx + w * 0.85, my + h * 0.05); g.stroke(); g.lineWidth = 6.5 * LW;
   };
   g.beginPath();
   switch (e.mouth) {
     case 'flat': if (talk > 0.08) { openMouth(16, 5 + talk * 16); } else { g.moveTo(cx - 17, my); g.lineTo(cx + 17, my); g.stroke(); } break;
-    case 'tiny': if (talk > 0.08) { openMouth(13, 4 + talk * 14); } else { g.moveTo(cx - 10, my); g.quadraticCurveTo(cx, my + 4, cx + 10, my); g.stroke(); } break;
+    case 'tiny': if (talk > 0.08 || p.flat) { openMouth(13, 4 + Math.max(talk, 0.18) * 14); } else { g.moveTo(cx - 10, my); g.quadraticCurveTo(cx, my + 4, cx + 10, my); g.stroke(); } break;
     case 'smile': if (talk > 0.08) { openMouth(22, 7 + talk * 15); } else { g.moveTo(cx - 30, my - 4); g.quadraticCurveTo(cx, my + 26, cx + 30, my - 4); g.stroke(); } break;
     case 'smirk': if (talk > 0.08) { openMouth(18, 5 + talk * 13); } else { g.moveTo(cx - 22, my + 3); g.quadraticCurveTo(cx + 5, my + 9, cx + 30, my - 8); g.stroke(); } break;
     case 'frown': g.moveTo(cx - 22, my + 8); g.quadraticCurveTo(cx, my - 10, cx + 22, my + 8); g.stroke(); break;
@@ -100,12 +108,12 @@ export const makeFaceTexture = () => {
   return {canvas: c, tex: t, ctx: c.getContext('2d')!};
 };
 /** shared, never-animated face for background extras (1 texture upload total, not 1 per frame) */
-export const staticFace = (expr: Expr, blush: boolean) => {
-  const k = `${expr}${blush}`;
+export const staticFace = (expr: Expr, blush: boolean, flat = false) => {
+  const k = `${expr}${blush}${flat}`;
   let t = staticCache.get(k);
   if (!t) {
     const f = makeFaceTexture();
-    drawFace(f.ctx, {expr, blink: 0, talk: 0, blush});
+    drawFace(f.ctx, {expr, blink: 0, talk: 0, blush, flat});
     f.tex.needsUpdate = true; t = f.tex; staticCache.set(k, t);
   }
   return t;
