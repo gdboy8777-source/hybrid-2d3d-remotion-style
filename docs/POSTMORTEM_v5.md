@@ -58,5 +58,5 @@ Evidence: `docs/stills/v4-3d-contact-sheet-for-comparison.jpg` vs the source she
 * Parallel tool calls that read a file another call is still writing → I hit it twice; **write → then view** in separate steps.
 * "Language support" must be tested with real text in the target language: Italian needed unit plurals (ANNO/ANNI), accent-safe regexes, wpm limit, and its own channel.
 
-## 7. Security
-You pasted a GitHub PAT in chat (again). It was used only through `git -c http.extraheader=…` for clone/push — **never** written to a file or to `.git/config` (remotes are token-free). **Please revoke it now** (GitHub → Settings → Developer settings → Tokens) and make a fine-grained token limited to this repo, Contents: read/write, 7 days.
+## 7. Security — correction included
+You pasted a GitHub PAT in chat. **What really happened (corrected):** I first cloned with `https://x-access-token:<TOKEN>@github.com/...`, which wrote the token into the *sandbox's local* `.git/config`. I noticed after the first push, reset the remote URL to the token-free one, and pushed with a transient `git -c http.extraheader=…`. The token is **not** in any committed file (scanned: `grep -r github_pat_` = 0 hits) and **not** in the pushed history, but it *was* on that sandbox disk and in this chat. Treat it as compromised: **revoke it now** (GitHub → Settings → Developer settings → Tokens) and create a fine-grained token limited to this repo, Contents: read/write, 7 days. Rule for next time: clone token-free and use the extraheader from the first command.
