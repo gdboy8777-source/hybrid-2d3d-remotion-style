@@ -3,3 +3,4 @@ out
 dist
 *.log
 .remotion
+docs/reference/transcript.local.json

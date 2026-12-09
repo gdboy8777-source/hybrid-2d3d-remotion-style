@@ -1,7 +1,7 @@
 import {PerspectiveCamera, Vector3} from 'three';
 import type {CamSpec, CamState, V3} from '../types';
 import {EASE, lerp, noise} from '../lib/math';
-import {H, W} from '../theme';
+import {VH, W} from '../theme';
 
 const lv = (a: V3, b: V3, t: number): V3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 
@@ -40,17 +40,17 @@ export const applyCam = (cam: PerspectiveCamera, s: CamState) => {
   cam.lookAt(new Vector3(...s.t));
   cam.rotateZ(s.roll);
   cam.fov = s.fov;
-  cam.aspect = W / H;
+  cam.aspect = W / VH;
   cam.near = 0.1;
   cam.far = 90;
   cam.updateProjectionMatrix();
   cam.updateMatrixWorld(true);
 };
 
-/** world point -> screen px (1920x1080); z<0 means behind camera */
+/** world point -> screen px inside the 1920x944 picture area; z<0 means behind camera */
 export const project = (s: CamState, p: V3): {x: number; y: number; z: number} => {
   const cam = new PerspectiveCamera();
   applyCam(cam, s);
   const v = new Vector3(...p).project(cam);
-  return {x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * H, z: v.z};
+  return {x: (v.x * 0.5 + 0.5) * W, y: (-v.y * 0.5 + 0.5) * VH, z: v.z};
 };

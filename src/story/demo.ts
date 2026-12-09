@@ -58,6 +58,12 @@ export const DEMO: Shot[] = [
     cam: push(K([0, 0.6, 4.2], [0, 1.2, -3], 36), K([0.4, 1.8, 3.0], [0, 1.15, -3], 32)),
     cast: [P('tess', [0, 0.24, -3], 'sing', {pose: 'hold', orb: orbLive(0, 1, 1), rim: 0.8, talk: true})],
   }),
+  // source ~6:48 (S-117 in docs/reference/cuts.json): high camera over a 200-head raked audience, stage + curtain on the right
+  shot('08b-auditorium-crowd', 4.5, {
+    room: 'auditorium', mood: 'warm', grade: 'cool', fx: {dust: 50}, dof: {focus: 11, aperture: 0.3},
+    cam: push(K([4.6, 5.4, -2.2], [-3.0, 0.9, 6.5], 44), K([4.0, 5.0, -1.4], [-3.0, 0.9, 6.5], 42), 0.4),
+    cast: [P('you', [3.2, 0.24, -3.4], 'neutral', {ry: 0.2, pose: 'rest', headPitch: 0.1})],
+  }),
   shot('09-library-dolly', 4.5, {
     room: 'library', grade: 'warm', fx: {dust: 100, shafts: 1}, dof: {focus: 'you', aperture: 0.8},
     cam: push(K([0.5, 1.8, -0.6], [0, 0.95, -6], 38), K([0.3, 1.65, -2.6], [0, 0.95, -6], 34), 0.4),

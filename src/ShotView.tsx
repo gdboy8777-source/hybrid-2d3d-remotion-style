@@ -1,7 +1,7 @@
 import {AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import type {Shot} from './types';
-import {FPS, H, W} from './theme';
+import {FPS, LB, VH, W} from './theme';
 import {cameraAt} from './three/camera';
 import {Scene3D} from './three/Scene3D';
 import {Caption, Fade, Notebook, OrbLabels, SourceTag, Title} from './ui/Overlays';
@@ -14,15 +14,15 @@ export const ShotView = ({shot, quality = 40}: {shot: Shot; quality?: number}) =
   const cam = cameraAt(shot.cam, u, f, hashStr(shot.id) % 50);
   return (
     <Fade f={f} dur={dur} n={shot.fade ?? 0}>
-      <AbsoluteFill>
-        <ThreeCanvas width={W} height={H} shadows dpr={1} gl={{antialias: false, preserveDrawingBuffer: true}} camera={{fov: cam.fov, near: 0.1, far: 90, position: cam.p}}>
+      <div style={{position: 'absolute', left: 0, top: LB, width: W, height: VH, overflow: 'hidden'}}>
+        <ThreeCanvas width={W} height={VH} shadows dpr={1} gl={{antialias: false, preserveDrawingBuffer: true}} camera={{fov: cam.fov, near: 0.1, far: 90, position: cam.p}}>
           <Scene3D shot={shot} f={f} u={u} cam={cam} quality={quality} />
         </ThreeCanvas>
-      </AbsoluteFill>
-      <OrbLabels cast={shot.cast} cam={cam} f={f} u={u} />
-      {shot.insert === 'notebook' && <Notebook f={f} />}
-      {shot.title && <Title t={shot.title} f={f} />}
-      {shot.src && <SourceTag text={shot.src} f={f} />}
+        <OrbLabels cast={shot.cast} cam={cam} f={f} u={u} />
+        {shot.insert === 'notebook' && <Notebook f={f} />}
+        {shot.title && <Title t={shot.title} f={f} />}
+        {shot.src && <SourceTag text={shot.src} f={f} />}
+      </div>
       {shot.caption && <Caption text={shot.caption} f={f} />}
     </Fade>
   );

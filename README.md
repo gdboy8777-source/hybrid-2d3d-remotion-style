@@ -11,6 +11,9 @@ npm run dev                 # Remotion Studio  (one composition per shot: S-01-.
 npm run stills              # QA: one still per shot -> out/stills   (node scripts/stills.mjs 0.5 [filter])
 npm run render              # out/demo.mp4   (GL=angle on GPU machines, default swangle on CPU-only)
 npm run typecheck
+node scripts/analyze.mjs ref.mp4            # reference: letterbox, cuts.json, audio windows, contact sheets
+node scripts/compare.mjs ref.mp4 S-<id> <t> # source | ours side-by-side  (the QA step v1 skipped)
+python3 scripts/transcribe.py ref.mp4       # narration text + timings = master clock
 ```
 Linux without a GPU needs the Chrome libs (`libnss3 libnspr4 libgbm1 …`, see `.github/workflows/render.yml`) and `--gl=swangle`.
 
@@ -18,6 +21,7 @@ Linux without a GPU needs the Chrome libs (`libnss3 libnspr4 libgbm1 …`, see `
 | Layer | Files |
 |---|---|
 | Characters (3D toon rig, ink outline, rim-light, FK arm poses, walk/sit, blink + lip-sync, 13 expressions, 9 hair kinds) | `src/three/Character3D.tsx`, `cast.ts`, `face.ts` (2D canvas face painted on a 3D head) |
+| Crowd (instanced audience, 200+ heads in 5 draw calls) | `src/three/Audience.tsx` (room `auditorium`) |
 | Rooms (real 3D, one-point & off-axis camera friendly) | `src/three/rooms.tsx` – cafeteria, hallway, library, bus interior, dusk street + bus, stage, snow/moon, void |
 | FX | `Fx3D.tsx` – gold **Orb** (sprite + HDR core + point light), dust, snow, rain, sparks; `prims.tsx` – god-rays, glow discs |
 | Camera | `camera.ts` – **pure** `cameraAt()`; same function drives WebGL camera *and* 2D overlays (zero drift) |
@@ -26,19 +30,15 @@ Linux without a GPU needs the Chrome libs (`libnss3 libnspr4 libgbm1 …`, see `
 | Authoring | `story/dsl.ts` + `story/demo.ts` – one shot = one `shot(...)` call |
 
 ## Make a new video
-1. Copy `src/story/demo.ts`, write shots with `shot(id, seconds, {room, cast:[P(...)], cam: push/orbit/hold, dof, grade, fx, title, caption})`.
-2. Register it in `src/Root.tsx` (`Film` takes `shots`).
-3. `npm run stills` → look at the sheet → fix framing/exposure → render.
-4. Read **`docs/AUDIT.md`** (why the old repos failed), **`docs/STYLE_BIBLE.md`** (numbers), and **`skills/hybrid-2d3d-remotion/SKILL.md`** (the agent playbook).
+1. `node scripts/analyze.mjs ref.mp4` and **look at every sheet** (SKILL §1). Write shots against `docs/reference/cuts.json` + speech timing.
+2. Copy `src/story/demo.ts`, write `shot(id, seconds, {room, cast:[P(...)], cam: push/orbit/hold, dof, grade, fx, title})`, register in `src/Root.tsx`.
+3. For each shot: `node scripts/compare.mjs ref.mp4 S-<id> <source-seconds>` → fix the biggest difference → repeat.
+4. Read **`docs/POSTMORTEM.md`** (what v1 got wrong, measured), `docs/AUDIT.md` (the two earlier 2D repos), `docs/STYLE_BIBLE.md` (numbers) and **`skills/hybrid-2d3d-remotion/SKILL.md`** (agent playbook, v2).
 
-Audio: bring your own narration (`<Audio src={staticFile('narration.mp3')}/>` in `Film`) – none is bundled.
+Audio: bring your own narration (`<Audio src={staticFile('narration.mp3')}/>`); none is committed.
 
-## Output samples (rendered headless in a CPU-only container with `--gl=swangle`, half resolution)
-![contact sheet](docs/stills/_contact-sheet.jpg)
+## Status (v2) — honest
+Fixed vs v1 (see `docs/POSTMORTEM.md §2`, verified with `docs/compare/*.jpg`): letterbox 1920×944, peach-glow heads, face seam, thin outline (now screen-space px), muddy toon bands, tiny eyes/blush, 10× orb, counter typography, first-pass instanced auditorium crowd (technique works: 200 heads / 5 draw calls; **composition, floor rake and scale still do not match the source** - see `docs/stills/S-08b-*`).
+**Still not matching the source** (`POSTMORTEM §4`): no full 160-shot storyboard yet, extras look like pawns, no flat-2D "casting card" mode, hands/props are spheres, rooms are procedural boxes, outline of hero close-ups is still lighter than the source's ~8 px ink ring, CPU render is slow. The demo is a *style test*, not a reproduction.
 
-* Per-shot stills: `docs/stills/`
-* 3-second video clip of the opening shot (camera push + rack focus + kinetic title + orb counter): `docs/preview/preview-cafeteria.mp4`
-
-## Status / honesty
-This is a **style foundation**, not a finished film. Working: real-3D rooms and characters, DOF/bloom/grade, 2D overlays, storyboard DSL, stills QA loop.
-Known gaps are listed in `docs/AUDIT.md §5` (simple hands, procedural rooms, CPU render speed, no audience-orb crowd yet, no audio). The source video was analysed from sampled frames only.
+Samples: `docs/stills/_contact-sheet.jpg`, per-shot stills in `docs/stills/`, source|ours pairs in `docs/compare/`.

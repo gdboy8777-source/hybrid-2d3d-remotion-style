@@ -1,8 +1,8 @@
 import {useMemo} from 'react';
-import {Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, SphereGeometry, TorusGeometry, TubeGeometry, CatmullRomCurve3, Vector3, ConeGeometry, BufferGeometry, Texture} from 'three';
+import {Color, CylinderGeometry, DoubleSide, MeshBasicMaterial, MeshToonMaterial, SphereGeometry, TorusGeometry, TubeGeometry, CatmullRomCurve3, Vector3, ConeGeometry, BufferGeometry, Texture} from 'three';
 import type {CastSpec, V3} from '../types';
 import {C} from '../theme';
-import {G, OUTLINE, OUTLINE_THIN, toon, radialTex} from './materials';
+import {G, OUTLINE, OUTLINE_THIN, RAMP, toon, radialTex} from './materials';
 import {CAST, EXTRA_KEYS, type Look} from './cast';
 import {drawFace, makeFaceTexture, staticFace} from './face';
 import {clamp, hashStr, lerp, noise} from '../lib/math';
@@ -105,7 +105,12 @@ export const Character3D = ({c, f, u, seed}: Char3DProps) => {
     face!.tex.needsUpdate = true;
     faceTex = face!.tex;
   }
-  const faceMat = useMemo(() => new MeshBasicMaterial({map: faceTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, toneMapped: false}), [faceTex]);
+  const faceMat = useMemo(() => {
+    const m = new MeshToonMaterial({map: faceTex, transparent: true, gradientMap: RAMP, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2});
+    m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = min(outgoingLight, vec3(0.94));\n#include <opaque_fragment>'); };
+    m.customProgramCacheKey = () => 'face-clamp';
+    return m;
+  }, [faceTex]);
   const faceGeo = useMemo(() => hg('face', () => new SphereGeometry(R * 1.006, 56, 32, Math.PI / 2 - 0.95, 1.9, Math.PI / 2 - 0.7, 1.4)), []);
 
   /* --- idle / walk motion --- */
@@ -128,11 +133,11 @@ export const Character3D = ({c, f, u, seed}: Char3DProps) => {
     const col = look.topColor;
     return (
       <group key={side} position={[side * 0.2, 1.06, 0]} rotation={[x, 0, side * z]}>
-        <Part geo={G.sphere(0.055)} color={col} line="thin" rim={rim} />
-        <Part geo={G.capsule(0.043, 0.15)} color={col} p={[0, -0.12, 0]} rim={rim} line="thin" />
+        <Part geo={G.sphere(0.04)} color={col} line="thin" rim={rim} />
+        <Part geo={G.capsule(0.03, 0.17)} color={col} p={[0, -0.12, 0]} rim={rim} line="thin" />
         <group position={[0, -0.23, 0]} rotation={[e, 0, side * wob]}>
-          <Part geo={G.capsule(0.04, 0.15)} color={look.top === 'shirt' || look.top === 'jacket' ? col : col} p={[0, -0.12, 0]} rim={rim} line="thin" />
-          <Part geo={G.sphere(0.052)} color={skin} p={[0, -0.27, 0]} rim={rim} line="thin" />
+          <Part geo={G.capsule(0.027, 0.17)} color={col} p={[0, -0.12, 0]} rim={rim} line="thin" />
+          <Part geo={G.sphere(0.05)} color={skin} p={[0, -0.28, 0]} rim={rim} line="thin" />
         </group>
       </group>
     );
@@ -143,9 +148,9 @@ export const Character3D = ({c, f, u, seed}: Char3DProps) => {
     const kneeRx = sit ? Math.PI / 2 - 0.04 : Math.max(0, -ph) * 0.9;
     return (
       <group key={side} position={[side * 0.095, HIP_Y, 0]} rotation={[hipRx, 0, 0]}>
-        <Part geo={G.capsule(0.058, 0.2)} color={look.pants} p={[0, -0.16, 0]} line="thin" />
+        <Part geo={G.capsule(0.042, 0.22)} color={look.pants} p={[0, -0.16, 0]} line="thin" />
         <group position={[0, -0.31, 0]} rotation={[kneeRx, 0, 0]}>
-          <Part geo={G.capsule(0.052, 0.18)} color={look.pants} p={[0, -0.14, 0]} line="thin" />
+          <Part geo={G.capsule(0.038, 0.2)} color={look.pants} p={[0, -0.14, 0]} line="thin" />
           <Part geo={G.rbox(0.11, 0.07, 0.19, 0.03)} color={look.shoes ?? '#e8e4f1'} p={[0, -0.3, 0.04]} line="thin" />
         </group>
       </group>
@@ -163,7 +168,7 @@ export const Character3D = ({c, f, u, seed}: Char3DProps) => {
         <group position={[0, sitDrop, 0]}>
           {/* torso */}
           <group position={[0, 0.9, 0]} scale={[1.08, breath, 0.82]}>
-            <Part geo={G.capsule(0.17, 0.2)} color={look.topColor} rim={rim} />
+            <Part geo={G.capsule(0.14, 0.2)} color={look.topColor} rim={rim} />
           </group>
           {look.top === 'hoodie' && (<>
             <Part geo={G.rbox(0.24, 0.1, 0.05, 0.02)} color={C.ink} p={[0, 0.78, 0.16]} line="none" />

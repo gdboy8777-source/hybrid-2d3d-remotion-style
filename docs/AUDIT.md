@@ -1,3 +1,5 @@
+> **v2 update:** the claims below about *this repo's* look were never checked against the source frame-by-frame; see `docs/POSTMORTEM.md` for the measured audit and fixes.
+
 # Audit & post-mortem
 
 Subjects

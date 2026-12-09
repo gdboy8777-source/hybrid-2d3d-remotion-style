@@ -8,7 +8,7 @@ import fs from 'node:fs';
 const scale = Number(process.argv[2] ?? 0.5);
 const filter = process.argv[3] ?? '';
 const gl = process.env.GL ?? 'swangle';
-const out = path.resolve('out/stills');
+const out = path.resolve(process.env.OUT ?? 'out/stills');
 fs.mkdirSync(out, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
 const ids = (await import('node:child_process')).execSync('npx remotion compositions src/index.ts --quiet', {encoding: 'utf8'})

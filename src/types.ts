@@ -7,7 +7,7 @@ export type Expr =
 export type Mood = 'day' | 'dusk' | 'night' | 'warm' | 'void';
 export type GradeName = 'cool' | 'warm' | 'dusk' | 'night' | 'gold' | 'neutral';
 export type RoomName =
-  | 'cafeteria' | 'hallway' | 'library' | 'bus' | 'street' | 'stage' | 'snow' | 'void';
+  | 'cafeteria' | 'hallway' | 'library' | 'bus' | 'street' | 'stage' | 'auditorium' | 'snow' | 'void';
 
 export type CamKey = {p: V3; t: V3; fov: number; roll?: number};
 export type CamSpec = {

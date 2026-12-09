@@ -20,71 +20,74 @@ const EX: Record<Expr, E> = {
   shy:      {eye: 0.85, lid: 0.2,  brow: [4, 4],  tilt: [-0.15, -0.15], mouth: 'smile', blush: 0.75},
 };
 
-export const FACE_W = 512, FACE_H = 320;
-const EYE_X = 92, EYE_Y = 168, BROW_Y = 124, MOUTH_Y = 232;
+/** logical drawing space is 512x320; the canvas is 2x for crisp lines on close-ups */
+export const FACE_W = 1024, FACE_H = 640, FS = 2;
+const EYE_X = 88, EYE_Y = 170, BROW_Y = 112, MOUTH_Y = 238;
 
 export type FaceParams = {expr: Expr; blink: number; talk: number; blush: boolean};
 
+/**
+ * Source face language (measured on 960 px frames): tall black oval eyes with ONE white catch-light,
+ * thin arched brows, a small open mouth with white teeth, NO blush on hero characters.
+ * Line weight ~ 7 logical px (= ~5 px on a 1080p close-up).
+ */
 export const drawFace = (g: CanvasRenderingContext2D, p: FaceParams) => {
   const e = EX[p.expr];
+  g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, FACE_W, FACE_H);
+  g.setTransform(FS, 0, 0, FS, 0, 0);
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = C.ink; g.fillStyle = C.ink;
-  const cx = FACE_W / 2;
-  // blush
-  const bl = (p.blush ? 0.32 : 0) + (e.blush ?? 0) * 0.6;
+  const cx = 256;
+  const bl = (p.blush ? 0.1 : 0) + (e.blush ?? 0) * 0.25;
   if (bl > 0.01) {
     for (const s of [-1, 1]) {
-      const gr = g.createRadialGradient(cx + s * 138, 214, 0, cx + s * 138, 214, 42);
-      gr.addColorStop(0, `rgba(255,120,150,${bl})`); gr.addColorStop(1, 'rgba(255,120,150,0)');
-      g.fillStyle = gr; g.fillRect(cx + s * 138 - 50, 160, 100, 100);
+      const gr = g.createRadialGradient(cx + s * 140, 222, 0, cx + s * 140, 222, 38);
+      gr.addColorStop(0, `rgba(235,140,170,${bl})`); gr.addColorStop(1, 'rgba(235,140,170,0)');
+      g.fillStyle = gr; g.fillRect(cx + s * 140 - 45, 170, 90, 100);
     }
   }
   g.fillStyle = C.ink;
-  // eyes
   const open = e.shut ? 0 : e.eye * (1 - p.blink);
   for (const s of [-1, 1]) {
     const x = cx + s * EYE_X, i = s < 0 ? 0 : 1;
-    if (e.arc || e.shut || open < 0.12) {
-      g.lineWidth = 6.5; g.beginPath();
-      if (e.arc) g.arc(x, EYE_Y + 6, 15, Math.PI * 1.1, Math.PI * 1.9); else { g.moveTo(x - 15, EYE_Y + 3); g.quadraticCurveTo(x, EYE_Y + (e.shut ? 12 : 6), x + 15, EYE_Y + 3); }
+    if (e.arc || e.shut || open < 0.14) {
+      g.lineWidth = 7.5; g.beginPath();
+      if (e.arc) g.arc(x, EYE_Y + 8, 17, Math.PI * 1.08, Math.PI * 1.92);
+      else { g.moveTo(x - 16, EYE_Y + 3); g.quadraticCurveTo(x, EYE_Y + (e.shut ? 13 : 7), x + 16, EYE_Y + 3); }
       g.stroke();
     } else {
-      const ry = 12.5 * open * (1 - e.lid * 0.55);
-      g.beginPath(); g.ellipse(x, EYE_Y + e.lid * 4, 11.5 * (e.eye > 1.2 ? 1.1 : 1), Math.max(2, ry), 0, 0, Math.PI * 2); g.fill();
-      g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.ellipse(x + 3.5, EYE_Y + e.lid * 4 - ry * 0.3, 3.2, Math.max(1, ry * 0.25), 0, 0, Math.PI * 2); g.fill(); g.fillStyle = C.ink;
-      if (e.lid > 0.05) { // heavy lid line
-        g.lineWidth = 6; g.beginPath();
-        const ly = EYE_Y + e.lid * 4 - ry + 2;
-        g.moveTo(x - 17, ly + s * 0 + (s < 0 ? 1 : 0)); g.lineTo(x + 17, ly);
-        g.stroke();
-      }
+      const rx = 12.5 * (e.eye > 1.2 ? 1.12 : 1), ry = 19 * open;
+      g.save();
+      if (e.lid > 0.05) { g.beginPath(); g.rect(x - 30, EYE_Y - ry + e.lid * ry * 1.25, 60, 80); g.clip(); } // heavy lid = clipped oval
+      g.beginPath(); g.ellipse(x, EYE_Y, rx, Math.max(3, ry), 0, 0, Math.PI * 2); g.fill();
+      g.restore();
+      if (e.lid > 0.05) { g.lineWidth = 7; g.beginPath(); const ly = EYE_Y - ry + e.lid * ry * 1.25; g.moveTo(x - 18, ly + (s < 0 ? 1.5 : -1.5)); g.lineTo(x + 18, ly + (s < 0 ? -1.5 : 1.5)); g.stroke(); }
+      else { g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(x + 3.2, EYE_Y - ry * 0.36, 4.4, Math.max(2, ry * 0.2), 0, 0, Math.PI * 2); g.fill(); g.fillStyle = C.ink; }
     }
-    // brow
-    const by = BROW_Y - e.brow[i] * 1.4;
-    g.lineWidth = 5.5; g.beginPath();
-    const t = e.tilt[i] * 22; // + = inner end lowered (angry), - = inner end raised (sad)
-    const ix = x - s * 20, ox = x + s * 20;
-    g.moveTo(ix, by + t); g.lineTo(ox, by - t);
+    const by = BROW_Y - e.brow[i] * 1.5;
+    g.lineWidth = 6.5; g.beginPath();
+    const t = e.tilt[i] * 22;
+    const ix = x - s * 24, ox = x + s * 24;
+    g.moveTo(ix, by + t + 3); g.quadraticCurveTo(x, by - 7 + (t - t) , ox, by - t + 3);
     g.stroke();
   }
-  // mouth
   const talk = p.talk;
-  g.lineWidth = 6; g.strokeStyle = C.ink;
+  g.lineWidth = 6.5; g.strokeStyle = C.ink;
   const my = MOUTH_Y;
   const openMouth = (w: number, h: number) => {
-    g.fillStyle = '#3a1220'; g.beginPath(); g.ellipse(cx, my + h * 0.3, w, h, 0, 0, Math.PI * 2); g.fill(); g.stroke();
-    g.fillStyle = '#d65b78'; g.beginPath(); g.ellipse(cx, my + h * 0.75, w * 0.55, h * 0.38, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fbf9ff'; g.beginPath(); g.ellipse(cx, my + h * 0.3, w, h, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.lineWidth = 4.5; g.beginPath(); g.moveTo(cx - w * 0.85, my + h * 0.05); g.lineTo(cx + w * 0.85, my + h * 0.05); g.stroke(); g.lineWidth = 6.5;
   };
   g.beginPath();
   switch (e.mouth) {
-    case 'flat': if (talk > 0.08) { openMouth(15, 4 + talk * 16); } else { g.moveTo(cx - 16, my); g.lineTo(cx + 16, my); g.stroke(); } break;
-    case 'tiny': if (talk > 0.08) { openMouth(11, 3 + talk * 14); } else { g.moveTo(cx - 9, my); g.quadraticCurveTo(cx, my + 3, cx + 9, my); g.stroke(); } break;
-    case 'smile': if (talk > 0.08) { openMouth(20, 6 + talk * 15); } else { g.moveTo(cx - 28, my - 4); g.quadraticCurveTo(cx, my + 24, cx + 28, my - 4); g.stroke(); } break;
-    case 'smirk': if (talk > 0.08) { openMouth(16, 4 + talk * 13); } else { g.moveTo(cx - 20, my + 3); g.quadraticCurveTo(cx + 5, my + 8, cx + 28, my - 8); g.stroke(); } break;
-    case 'frown': g.moveTo(cx - 20, my + 8); g.quadraticCurveTo(cx, my - 10, cx + 20, my + 8); g.stroke(); break;
-    case 'laugh': openMouth(26, 14 + talk * 6); break;
-    case 'open': openMouth(18, 10 + talk * 10); break;
-    case 'o': openMouth(11, 13 + talk * 4); break;
+    case 'flat': if (talk > 0.08) { openMouth(16, 5 + talk * 16); } else { g.moveTo(cx - 17, my); g.lineTo(cx + 17, my); g.stroke(); } break;
+    case 'tiny': if (talk > 0.08) { openMouth(13, 4 + talk * 14); } else { g.moveTo(cx - 10, my); g.quadraticCurveTo(cx, my + 4, cx + 10, my); g.stroke(); } break;
+    case 'smile': if (talk > 0.08) { openMouth(22, 7 + talk * 15); } else { g.moveTo(cx - 30, my - 4); g.quadraticCurveTo(cx, my + 26, cx + 30, my - 4); g.stroke(); } break;
+    case 'smirk': if (talk > 0.08) { openMouth(18, 5 + talk * 13); } else { g.moveTo(cx - 22, my + 3); g.quadraticCurveTo(cx + 5, my + 9, cx + 30, my - 8); g.stroke(); } break;
+    case 'frown': g.moveTo(cx - 22, my + 8); g.quadraticCurveTo(cx, my - 10, cx + 22, my + 8); g.stroke(); break;
+    case 'laugh': openMouth(28, 15 + talk * 6); break;
+    case 'open': openMouth(20, 11 + talk * 10); break;
+    case 'o': openMouth(12, 14 + talk * 4); break;
   }
 };
 

@@ -1,20 +1,21 @@
 import {
   BackSide, CapsuleGeometry, Color, DataTexture, MeshBasicMaterial, MeshStandardMaterial, MeshToonMaterial,
   NearestFilter, RGBAFormat, ShaderMaterial, SphereGeometry, BufferGeometry, CanvasTexture, LinearFilter,
-  SRGBColorSpace, RepeatWrapping, UnsignedByteType,
+  SRGBColorSpace, RepeatWrapping, UnsignedByteType, Vector2,
 } from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {C} from '../theme';
 
-/* ---------- toon ramp: 4 soft cel bands ---------- */
+/* ---------- toon ramp: 4 SHALLOW cel bands (source heads are almost flat: shade band >= 50 % luminance) ---------- */
 const ramp = (() => {
-  const d = new Uint8Array([70, 70, 70, 255, 150, 150, 150, 255, 215, 215, 215, 255, 255, 255, 255, 255]);
+  const d = new Uint8Array([128, 128, 140, 255, 188, 188, 198, 255, 232, 232, 238, 255, 255, 255, 255, 255]);
   const t = new DataTexture(d, 4, 1, RGBAFormat, UnsignedByteType);
   t.minFilter = t.magFilter = NearestFilter;
   t.needsUpdate = true;
   return t;
 })();
 
+export const RAMP = ramp;
 const toonCache = new Map<string, MeshToonMaterial>();
 /** cel-shaded material with an optional Fresnel rim-light (gold when a character stands near an orb) */
 export const toon = (color: string, rim = 0, rimColor = '#ffc83a') => {
@@ -22,39 +23,53 @@ export const toon = (color: string, rim = 0, rimColor = '#ffc83a') => {
   let m = toonCache.get(key);
   if (m) return m;
   m = new MeshToonMaterial({color, gradientMap: ramp});
-  if (rim > 0) {
-    const rc = new Color(rimColor);
-    m.onBeforeCompile = (sh) => {
-      sh.uniforms.rimColor = {value: rc};
-      sh.uniforms.rimK = {value: rim};
-      sh.fragmentShader = sh.fragmentShader
-        .replace('void main() {', 'uniform vec3 rimColor; uniform float rimK;\nvoid main() {')
-        .replace(
-          '#include <opaque_fragment>',
-          `float fres = pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 2.2);
-           outgoingLight += rimColor * fres * rimK * 0.85;
-           #include <opaque_fragment>`,
-        );
-    };
-    m.customProgramCacheKey = () => `rim-${rim.toFixed(2)}`;
-  }
+  const rc = new Color(rimColor);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.rimColor = {value: rc};
+    sh.uniforms.rimK = {value: rim};
+    sh.fragmentShader = sh.fragmentShader
+      .replace('void main() {', 'uniform vec3 rimColor; uniform float rimK;\nvoid main() {')
+      .replace(
+        '#include <opaque_fragment>',
+        `// characters never exceed 0.94 -> orb point-lights can no longer blow the head out into the bloom (was the "peach glow" bug)
+         outgoingLight = min(outgoingLight, vec3(0.94));
+         float fres = pow(1.0 - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0.0, 1.0), 4.0);
+         outgoingLight += rimColor * smoothstep(0.55, 1.0, fres) * rimK * 0.9;   // thin gold edge only
+         #include <opaque_fragment>`,
+      );
+  };
+  m.customProgramCacheKey = () => `toon-rim-${rim.toFixed(2)}`;
   toonCache.set(key, m);
   return m;
 };
 
 /* ---------- inverted-hull ink outline (world-space thickness, grows with distance a bit) ---------- */
-export const outlineMat = (thick = 0.014, color = C.ink) =>
+/** shared with Post.tsx: drawing-buffer size, so outlines can be sized in *pixels* */
+export const OUTLINE_RES = {value: new Vector2(1920, 944)};
+/**
+ * Inverted-hull ink line with SCREEN-SPACE width: world thickness projected to pixels, then clamped to [minPx,maxPx]
+ * (source: ~1.5 px on far extras, ~3 px medium, ~10 px on a hero close-up @1080p; the old world-space hull gave hairlines).
+ */
+export const outlineMat = (thick = 0.021, color = C.ink, minPx = 1.8, maxPx = 20) =>
   new ShaderMaterial({
     side: BackSide,
-    uniforms: {th: {value: thick}, col: {value: new Color(color)}},
-    vertexShader: `uniform float th; void main(){
-      vec4 mv = modelViewMatrix * vec4(position,1.0);
-      float d = clamp(-mv.z * 0.28, 0.8, 2.6);
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position + normal * th * d, 1.0); }`,
+    uniforms: {th: {value: thick}, col: {value: new Color(color)}, res: OUTLINE_RES, mn: {value: minPx}, mx: {value: maxPx}},
+    vertexShader: `uniform float th; uniform vec2 res; uniform float mn; uniform float mx; void main(){
+      mat4 mvm = modelViewMatrix;
+      #ifdef USE_INSTANCING
+      mvm = modelViewMatrix * instanceMatrix;
+      #endif
+      vec4 clip = projectionMatrix * mvm * vec4(position, 1.0);
+      float pxPerM = projectionMatrix[1][1] * 944.0 * 0.5 / max(clip.w, 0.05);   // px per metre at the 944-px reference height
+      float px = clamp(th * pxPerM, mn, mx) * (res.y / 944.0);
+      vec3 nv = normalize(mat3(mvm) * normal);
+      vec2 dir = normalize((projectionMatrix * vec4(nv, 0.0)).xy + 1e-5);
+      clip.xy += dir * px * 2.0 / res * clip.w;
+      gl_Position = clip; }`,
     fragmentShader: `uniform vec3 col; void main(){ gl_FragColor = vec4(col,1.0); }`,
   });
 export const OUTLINE = outlineMat();
-export const OUTLINE_THIN = outlineMat(0.008);
+export const OUTLINE_THIN = outlineMat(0.009, C.ink, 1.4, 9);
 
 /* ---------- cached geometry ---------- */
 const geoCache = new Map<string, BufferGeometry>();

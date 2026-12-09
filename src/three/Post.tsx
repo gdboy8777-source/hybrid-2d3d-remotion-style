@@ -5,6 +5,7 @@ import {
   ShaderMaterial, UnsignedIntType, Vector2, Vector3, WebGLRenderTarget, NearestFilter, LinearFilter,
 } from 'three';
 import type {Grade} from '../theme';
+import {OUTLINE_RES} from './materials';
 
 const VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const FRAG = /* glsl */ `
@@ -108,7 +109,7 @@ export const Post = ({focus, aperture, grade, frame, quality = 40}: PostProps) =
     gl.getDrawingBufferSize(v);
     if (rig.rt.width !== v.x || rig.rt.height !== v.y) rig.rt.setSize(v.x, v.y);
     const u = rig.mat.uniforms;
-    u.res.value.copy(v);
+    u.res.value.copy(v); OUTLINE_RES.value.copy(v);
     const cam = camera as PerspectiveCamera;
     u.near.value = cam.near; u.far.value = cam.far;
     u.focus.value = focus; u.aperture.value = aperture; u.time.value = frame * 1.37;

@@ -1,7 +1,7 @@
 import type {CSSProperties, ReactNode} from 'react';
 import {AbsoluteFill, interpolate} from 'remotion';
 import type {CamState, CastSpec, OrbSpec, TitleSpec} from '../types';
-import {C, H, W} from '../theme';
+import {C, VH, W} from '../theme';
 import {project} from '../three/camera';
 import {orbPos} from '../three/Character3D';
 import {clamp, easeOutBack} from '../lib/math';
@@ -12,7 +12,13 @@ export const clock = (sec: number) => {
   const s = Math.max(0, Math.floor(sec));
   return `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}`;
 };
-const stroke: CSSProperties = {color: '#fff', textShadow: `0 0 6px ${C.ink}, 0 0 3px ${C.ink}, 2px 2px 0 ${C.ink}, -2px -2px 0 ${C.ink}, 2px -2px 0 ${C.ink}, -2px 2px 0 ${C.ink}`};
+/** counter text measured from the source: cream fill (#ece6d4), thick ink outline painted *behind* the fill, Montserrat Black */
+const stroke = (fs: number): CSSProperties => ({color: '#ece6d4', WebkitTextStroke: `${Math.max(2, fs * 0.2)}px ${C.ink}`, paintOrder: 'stroke fill', textShadow: `0 ${fs * 0.06}px ${fs * 0.2}px rgba(0,0,0,0.45)`});
+/** "3 YEARS · 2 MONTHS · 11 DAYS": numbers big, unit words small (as in the source) */
+const Ymd = ({v, fs}: {v: [number, number, number]; fs: number}) => {
+  const U = ['YEARS', 'MONTHS', 'DAYS'];
+  return <>{v.map((n, i) => <span key={i}><span style={{fontSize: fs * 1.3}}>{n}</span><span style={{fontSize: fs * 0.82}}> {U[i]}</span>{i < 2 && <span style={{fontSize: fs * 0.82}}> · </span>}</span>)}</>;
+};
 
 /** 2D labels pinned to 3D orbs through the same pure camera function the WebGL camera uses */
 export const OrbLabels = ({cast, cam, f, u}: {cast: CastSpec[]; cam: CamState; f: number; u: number}) => (
@@ -23,19 +29,19 @@ export const OrbLabels = ({cast, cam, f, u}: {cast: CastSpec[]; cam: CamState; f
       const s = project(cam, p3);
       if (s.z > 1) return null;
       const d = Math.hypot(cam.p[0] - p3[0], cam.p[1] - p3[1], cam.p[2] - p3[2]);
-      const pxm = (H / 2) / (Math.tan((cam.fov * Math.PI) / 360) * d);
-      const fs = clamp(0.1 * pxm * (o.size ?? 1), 14, 54);
-      let l1 = o.label ?? '', l2 = '';
+      const pxm = (VH / 2) / (Math.tan((cam.fov * Math.PI) / 360) * d);
+      const fs = clamp(0.1 * pxm * (o.size ?? 1), 14, 62);
+      let l1: ReactNode = o.label ?? '', l2 = '';
       if (o.live) l1 = clock(o.live.from + o.live.dir * (f / 30));
       if (o.ymd) {
-        l1 = `${o.ymd[0]} YEARS · ${o.ymd[1]} MONTHS · ${o.ymd[2]} DAYS`;
+        l1 = <Ymd v={o.ymd} fs={fs} />;
         l2 = o.hms ?? '';
       }
       if (!l1) return null;
       return (
-        <div key={i} style={{position: 'absolute', left: clamp(s.x, 330, W - 330), top: s.y + fs * 0.9 + 0.09 * pxm, transform: 'translateX(-50%)', textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: fs, letterSpacing: fs * 0.04, whiteSpace: 'nowrap', ...stroke}}>
+        <div key={i} style={{position: 'absolute', left: clamp(s.x, 330, W - 330), top: s.y + fs * 0.9 + 0.09 * pxm, transform: 'translateX(-50%)', textAlign: 'center', fontFamily: MONT, fontWeight: 900, fontSize: fs, letterSpacing: fs * 0.03, whiteSpace: 'nowrap', ...stroke(fs)}}>
           <div>{l1}</div>
-          {l2 && <div style={{fontSize: fs * 0.6, fontWeight: 600, opacity: 0.95}}>{l2}</div>}
+          {l2 && <div style={{fontSize: fs * 0.62, fontWeight: 800, WebkitTextStroke: `${Math.max(1.5, fs * 0.12)}px ${C.ink}`}}>{l2}</div>}
         </div>
       );
     })}
@@ -66,7 +72,7 @@ export const SourceTag = ({text, f}: {text: string; f: number}) => (
 );
 
 export const Caption = ({text, f}: {text: string; f: number}) => (
-  <div style={{position: 'absolute', left: 0, right: 0, bottom: 78, display: 'flex', justifyContent: 'center', opacity: clamp(f / 6)}}>
+  <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, display: 'flex', justifyContent: 'center', opacity: clamp(f / 6)}}>
     <div style={{fontFamily: `${BN}, ${MONT}`, fontWeight: 700, fontSize: 46, color: '#fff', padding: '8px 26px', borderRadius: 14, background: 'rgba(14,12,30,0.55)', textShadow: '0 2px 6px #000', maxWidth: 1500, textAlign: 'center', lineHeight: 1.25}}>{text}</div>
   </div>
 );

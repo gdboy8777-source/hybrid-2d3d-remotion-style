@@ -1,5 +1,9 @@
 # Style bible – "paper-diorama 2D+3D"
 
+## Frame (measured)
+Output 1920×1080, **picture area 1920×944 (2.034:1) at y=68**, black bars top/bottom. 30 fps. Shot rhythm: median 2.7 s, mean 5.2 s, long takes up to 33 s.
+Ink outline (screen px @1080): far extras ≈1.5–2 · medium ≈3–4 · hero close-up ≈8–10 (`outlineMat` clamps 1.8–20). Toon ramp shade ≥ 50 %. Lit character colour clamped < 0.95.
+
 ## Units & stage
 * 1 unit = 1 m. Y up. Camera looks toward −Z; characters face +Z when `ry = 0`.
 * Character: head radius 0.34, head centre y = 1.32, shoulders y = 1.06, hips y = 0.62, sit drop 0.2. A seated hero behind a table whose top is y = 0.6 shows head + shoulders.

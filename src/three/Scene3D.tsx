@@ -10,6 +10,7 @@ import {Orb3D, Dust, Snow, Rain} from './Fx3D';
 import {Post} from './Post';
 import {BusInterior, Cafeteria, Hallway, Library, Lights, Snow3, Stage, Street, VoidRoom} from './rooms';
 import {Shaft} from './prims';
+import {Auditorium} from './Audience';
 import {hashStr} from '../lib/math';
 
 const dist = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -40,6 +41,7 @@ export const Scene3D = ({shot, f, u, cam, quality}: {shot: Shot; f: number; u: n
     bus: <BusInterior f={f} mood={mood} />,
     street: <Street f={f} mood={mood} />,
     stage: <Stage f={f} />,
+    auditorium: <Auditorium f={f} />,
     snow: <Snow3 f={f} />,
     void: <VoidRoom />,
   } as const;

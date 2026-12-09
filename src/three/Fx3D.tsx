@@ -12,10 +12,10 @@ export const Orb3D = ({p, size = 1, light = true, f}: {p: V3; size?: number; lig
   const core = useMemo(() => new MeshBasicMaterial({color: new Color(C.goldHot).multiplyScalar(2.6), toneMapped: false}), []);
   return (
     <group position={p}>
-      <sprite material={spr} scale={[0.95 * size * pulse, 0.95 * size * pulse, 1]} />
-      <sprite material={spr} scale={[0.4 * size, 0.4 * size, 1]} />
-      <mesh material={core}><sphereGeometry args={[0.042 * size, 20, 14]} /></mesh>
-      {light && <pointLight color="#ffb830" intensity={0.9 * size} distance={4} decay={1.6} />}
+      <sprite material={spr} scale={[0.5 * size * pulse, 0.5 * size * pulse, 1]} />
+      <sprite material={spr} scale={[0.2 * size, 0.2 * size, 1]} />
+      <mesh material={core}><sphereGeometry args={[0.032 * size, 20, 14]} /></mesh>
+      {light && <pointLight color="#ffb830" intensity={0.55 * size} distance={3.2} decay={1.6} />}
     </group>
   );
 };

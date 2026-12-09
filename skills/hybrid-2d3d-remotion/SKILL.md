@@ -1,59 +1,65 @@
 ---
 name: hybrid-2d3d-remotion
-description: Reverse-engineer an animated explainer video that mixes 2D graphics with 3D-lit scenes and rebuild it (or make new videos in that style) with Remotion + three.js. Use when a reference video has real perspective, depth-of-field, rim light and 2D typography on top.
+description: Reverse-engineer an animated explainer that mixes 3D-lit toon scenes, flat 2D cards and 2D typography, then rebuild it (or make new videos in that style) with Remotion + three.js. Use when a reference video has real perspective, depth-of-field, thick-outline toon characters, letterboxing and crisp 2D text on top. v2 - rewritten after docs/POSTMORTEM.md.
 ---
 
 # Playbook: reverse-engineering a 2D+3D hybrid video in Remotion
 
-## 0. Decide the medium BEFORE drawing anything
-Tells — if you see ≥3 it is **3D (or 2.5D) + 2D overlay**, not SVG illustration:
-1. camera moves change *perspective* (parallax between near/far), not just scale
-2. off-axis shots: low angle, high angle, over-shoulder, profile
-3. blur that grows with distance **and** blurs the foreground; bokeh discs
-4. soft shaded forms + rim light; floor shadows
-5. light shafts / glowing emissives with bloom
-6. crisp flat 2D text/counters/inserts layered on top
-→ build: three.js scene → HDR target → DOF/bloom/grade shader → 2D DOM overlay.
+> Read `docs/POSTMORTEM.md` first. The #1 failure of every earlier attempt was **judging the style from memory instead of against the source**.
+> Hard rules: (1) measure before you build, (2) every shot gets a source|ours side-by-side, (3) say what you did NOT verify.
 
-## 1. Analyse the reference properly
-* Download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o v.mp4`; ffmpeg via `npm i ffmpeg-static`.
-* **Cut detection first**: `ffmpeg -i v.mp4 -vf "select='gt(scene,0.25)',showinfo" -f null -` → real shot list and average shot length. Never assume 6 s.
-* Then contact sheets at 1 frame / 2–3 s for style, and 8-frame bursts around 3–4 representative moves to read camera speed and easing.
-* Per shot write: room, camera (angle/height/distance/fov guess), who is in frame, expression, orb value, overlays, grade.
-* Use the SRT as the master clock. State your sampled coverage; never claim certainty about what you did not see.
+## 0. Decide the medium per shot, not per video
+Three modes appear in the reference (see POSTMORTEM §1):
+| Mode | Tells | Build with |
+|---|---|---|
+| **3D scene** | camera moves change perspective, off-axis angles, blur grows with distance incl. foreground, floor shadows, light shafts | `Scene3D` + `Post` |
+| **Flat 2D card** | no parallax, vignette + spotlight disc, crosshair ticks, notebook / phone / stats / book-spine | DOM/SVG layer (`ui/Overlays.tsx`) over a blurred plate |
+| **2D type/graphics over either** | counters pinned to orbs, source tags, titles | `OrbLabels`/`Title`/`SourceTag` via pure `cameraAt()` |
+Pipeline: three.js → HDR target → DOF (+tiny bloom) → grade → 2D overlay. Letter-box last (picture 1920×944, bars 68 px).
 
-## 2. Architecture (this repo)
-`storyboard (data) → ShotView → [ThreeCanvas(Scene3D + Post)] + [2D overlays pinned via the pure cameraAt()]`
-* Camera = **pure function of frame**, so overlays can project 3D points with zero drift.
-* All motion from `useCurrentFrame()`. Deterministic RNG only (`rng(seed)`); `Math.random` is forbidden (frames render in parallel).
-* One storyboard line per shot; rooms/characters are components registered by name.
+## 1. Analyse the reference — in THIS order (`node scripts/analyze.mjs video.mp4`)
+1. **Probe + letterbox** (`cropdetect`). Never assume 16:9 picture area. *(source: 1920×944 @ y=68)*
+2. **Cut detection** → `docs/reference/cuts.json` (count, mean, **median**, min/max, long takes). *(source: 160 shots, median 2.7 s, longest 33 s — bimodal)*
+3. **Audio**: loudness (`ebur128`), speech windows (`silencedetect`), words (`python3 scripts/transcribe.py video.mp4` → faster-whisper). The narration is the **master clock**; write the storyboard against speech time, not guessed seconds.
+4. **Contact sheets** 1 frame / 8 s, time-stamped — look at *every* sheet. Then 1 frame / 2 s around each new location.
+5. **Hi-res frames** of one example per shot type (wide, medium, close-up, over-shoulder, insert, flat card, crowd) at ≥ 960 px; measure: head-to-frame ratio, outline px, eye size, text px, palette (sample pixels).
+6. **Motion**: 8-frame bursts (every 4 frames) around 3–4 representative moves → camera path and easing.
+7. Per shot write: location, mode, camera (angle/height/dist/fov), who, expression, orb value, overlays, grade, speech line. State coverage honestly.
+Download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o v.mp4` (the plain `uc?export=download` URL returns a "virus scan" HTML page for big files). ffmpeg: `npm i -D ffmpeg-static`.
 
-## 3. Remotion + WebGL pitfalls (all hit in practice)
+## 2. Look rules (measured on the source)
+* **Characters**: flat pale-lavender head `#dcd8ea`, shade band ≥ 50 % luminance, **thick ink outline `#16122b` in screen px** (≈ 1.5 px far extras · 3 px medium · 5–10 px hero close-up @1080), tall oval eyes + **one** white catch-light, thin arched brows, mouth with **white teeth**, antenna curl on the hero, **no blush**, tiny body, **stick-thin limbs**, extras often cropped at the chest.
+* **Light**: lit colour is clamped < 1 on characters (orbs can't burn them); gold shows as a **thin rim** only; bloom is nearly 0 except lamps/orbs.
+* **Orb**: ≈ 0.1 m halo + 3 cm core, gold `#ffc83a`; counters cream `#ece6d4` + thick ink stroke, Montserrat Black, numerals ×1.3 of unit words.
+* **Grade**: muted blue-violet, sat ≈ 0.72, vignette ≈ 0.5, grain ≈ 0.03.
+* **No burned-in captions**; only a small bottom-left source tag.
+
+## 3. Architecture & Remotion/WebGL pitfalls
+`storyboard (data) → ShotView → [ThreeCanvas(Scene3D + Post)] + [2D overlays pinned via the pure cameraAt()]`, all inside the 1920×944 picture box.
+* Camera = **pure function of frame**; overlays project 3D points with zero drift. Only `useCurrentFrame()`; **never `Math.random`**.
 | Symptom | Cause / fix |
 |---|---|
-| `THREE.WebGLRenderer: Error creating WebGL context` | no GPU → `--gl=swangle` (CPU). On a GPU machine use `--gl=angle`. |
-| `libnspr4.so: cannot open shared object file` | `sudo apt-get install -y libnss3 libnspr4 libgbm1 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libasound2 libpango-1.0-0` |
-| `concurrency is set higher than CPU cores` | `--concurrency` ≤ cores |
-| face texture never updates | redraw canvas in render and set `texture.needsUpdate = true` every frame |
-| flicker between frames | something time-based (`Date.now`, `Math.random`, clock delta). Use frame only. |
-| frame blown white | HDR + no tone-map: ACES in the post shader, lights ≈ 0.7-1.1, emissive ×1.4–2.6 only on small panels |
-| hero skin blown out | skin ≤ `#dcd8ea`, orb point light ≤ 1, rim ≤ 0.85 |
-| seated characters hidden by table | seat drop 0.2, table top 0.6 |
-| label cut by frame edge | clamp label x to [330, W−330] |
-| `PCFSoftShadowMap has been removed` | pass `shadows` (boolean) |
-| slow iteration | `--scale=0.5`; `node scripts/stills.mjs 0.5 <filter>`; final at scale 1 on a GPU |
+| `Error creating WebGL context` | no GPU → `--gl=swangle`; GPU machine → `--gl=angle` |
+| `libnspr4.so / libnss3.so: cannot open shared object file` | with root: `apt-get install -y libnss3 libnspr4 libgbm1 …`. **Without root**: `curl -O http://deb.debian.org/debian/pool/main/n/nss/libnss3_3.87.1-1+deb12u2_amd64.deb` + `…/nspr/libnspr4_4.35-1_amd64.deb`, `dpkg -x each ex/`, then `export LD_LIBRARY_PATH=$PWD/ex/usr/lib/x86_64-linux-gnu` (verified in this repo's sandbox) |
+| face is a pale rectangle / seam | face must use the **same lit toon material** as the head (v1 bug) |
+| heads glow peach | clamp lit colour in the shader, thin rim, small orb light (v1 bug) |
+| hairline outlines | size outlines in **screen px**, not world units (v1 bug) |
+| face texture never updates | redraw canvas and set `texture.needsUpdate = true` every frame |
+| flicker | something time-based; use frame only |
+| frame blown white | HDR + no tone-map: ACES in post, lights 0.7–1.1, emissive ×1.4–2.6 on small panels |
+| `PCFSoftShadowMap has been removed` | pass `shadows` boolean |
+| slow iteration | `--scale=0.5`; `node scripts/stills.mjs 0.5 <filter>` (30 s/still on CPU) |
 
-## 4. QA loop (mandatory)
+## 4. QA loop (mandatory, per shot)
 1. `npm run typecheck`
-2. `node scripts/stills.mjs 0.5` → contact sheet → compare **side by side** with the reference sheet
-3. Per shot: ① face readable ② one focus plane ③ gold is the only saturated colour ④ labels in safe area ⑤ camera really moves in 3D (compare first/last frame) ⑥ no clipping through walls ⑦ highlights not clipped
-4. Render a 3 s clip of the most complex shot before queuing a full render.
+2. `node scripts/compare.mjs video.mp4 S-<id> <source-seconds>` → **left = source, right = ours**. Fix the biggest difference first (framing → outline/face → light → grade → text).
+3. Checklist: ① letterbox/aspect ② face readable & matches ③ outline px ④ one focus plane ⑤ gold only accent ⑥ text in safe area ⑦ camera really moves in 3D (first vs last frame) ⑧ no highlight clipping.
+4. Commit the best pairs to `docs/compare/` — a style claim without a pair is not a claim.
+5. 3 s clip of the hardest shot before any full render.
 
 ## 5. Extending
-* **Character**: row in `CAST` (`src/three/cast.ts`).
-* **Room**: component in `rooms.tsx` (floor y=0, cast z∈[−6,0], camera at +z), register in `Scene3D.tsx`.
-* **Expression**: `EX` in `face.ts`. **Pose**: `POSES` `{x,z,e}` in `Character3D.tsx` (negative x = swing forward).
-* **Orb**: `orb: orbLive(from, ±1)` or `orbYMD(y,m,d,'H:MM:SS')`.
+* **Character**: row in `CAST` (`src/three/cast.ts`). **Room**: component in `rooms.tsx` (floor y=0, cast z∈[−6,0], camera +z) registered in `Scene3D.tsx`. **Expression**: `EX` in `face.ts`. **Pose**: `POSES` in `Character3D.tsx`. **Orb**: `orbLive(from, ±1)` / `orbYMD(y,m,d,'H:MM:SS')`.
+* **Next to build (POSTMORTEM §4)**: crowd instancing, flat-2D card mode, hands/props, full storyboard against `docs/reference/cuts.json`.
 
 ## 6. Don'ts
-No run of static front-on shots; no CSS blur for DOF; no committing source audio/video; no `Math.random`; no unreviewed renders.
+No run of static front-on shots; no CSS blur for DOF; no committing source audio/video; no `Math.random`; no unreviewed renders; **no style claim without a source|ours pair**; never commit a token (`git remote set-url origin https://github.com/<repo>.git` after pushing with one).
