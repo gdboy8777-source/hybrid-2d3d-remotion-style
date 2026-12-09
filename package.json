@@ -19,7 +19,11 @@
     "audit:ref": "node scripts/animation-audit.mjs episodes/it-ref.json",
     "narrate:ref": "python3 scripts/it-narration.py episodes/it-ref-script.json episodes/it-ref.json public/audio/it-ref.mp3 --rate=+10% --pad=0.08",
     "render:ref": "remotion render src/index.ts Episode-it-ref out/it-ref.mp4 --gl=${GL:-swangle} --concurrency=2",
-    "reference:cuts": "python3 scripts/reference-cuts.py"
+    "reference:cuts": "python3 scripts/reference-cuts.py",
+    "refine:ref": "node scripts/refine-episode.mjs episodes/it-ref.json episodes/it-ref7.json",
+    "audit:ref7": "node scripts/animation-audit.mjs episodes/it-ref7.json",
+    "render:ref7": "remotion render src/index.ts Episode-it-ref7 out/it-ref7.mp4 --gl=${GL:-swangle} --concurrency=2",
+    "camera:measure": "python3 scripts/camera-motion.py"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",

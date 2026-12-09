@@ -72,7 +72,11 @@ if (B.length > 20 && gest.size < 4) add('WARN', 'acting', undefined, `only ${ges
 const envs = new Set(B.map((b) => b.env));
 if (total && total > 90 && envs.size < 3) add('WARN', 'richness', undefined, `${envs.size} environment(s) in ${total.toFixed(0)} s: the reference changes place every ~40 s`);
 let run = 0, last = '';
-B.forEach((b, i) => { if (b.env === last) run += hasTimes ? dur(b) : 3; else { run = hasTimes ? dur(b) : 3; last = b.env; } if (run > 75 && run - (hasTimes ? dur(b) : 3) <= 75) add('WARN', 'richness', i, `${last} for ${run.toFixed(0)} s without a change of place`); });
+B.forEach((b, i) => { if (b.env === last) run += hasTimes ? dur(b) : 3; else { run = hasTimes ? dur(b) : 3; last = b.env; } if (run > 95 && run - (hasTimes ? dur(b) : 3) <= 95) add('WARN', 'richness', i, `${last} for ${run.toFixed(0)} s without a change of place (reference [measured v7]: cafeteria 0:00-1:28 = 88 s, then a new place every 20-40 s)`); });
+// v7: the LISTENER must act too (audit of v6 stills: partner = statue). A two-person beat >3.5 s needs a partner gesture/emotion/reaction.
+B.forEach((b, i) => { if ((b.cast?.length ?? 0) > 1 && b.framing !== 'insert' && dur(b) > 3.5 && !b.gesture2 && !b.react2 && !b.emo2) add('WARN', 'acting', i, 'partner has no gesture2/emo2/react2 for >3.5 s: the listener is a statue'); });
+// v7: a timer must not jump to another person on a reverse shot
+B.forEach((b, i) => { const p = B[i - 1]; if (p && b.orb === 'cont' && p.cast?.[0] !== b.cast?.[0] && p.framing !== 'orbs' && b.framing !== 'orbs') add('FAIL', 'continuity', i, 'reverse shot moved the subject but the timer stayed on cast[0] -> it now floats over the wrong head'); });
 
 const fails = out.filter((o) => o.sev === 'FAIL'), warns = out.filter((o) => o.sev === 'WARN');
 console.log(`[audit] ${file}: ${B.length} beats${total ? `, ${total.toFixed(0)} s, median ${med.toFixed(2)} s` : ''}`);

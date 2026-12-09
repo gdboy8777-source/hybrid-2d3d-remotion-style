@@ -106,3 +106,11 @@ npm run render:it               # CI / GPU only (CPU swangle = hours)
 4. **Props make the world.** Foreground table with tray/cup, notebook insert with the writing mitten, raking window light, lamp halos. Grey-blue and dark, never lavender.
 5. **Rhythm.** Reference: 254 cuts / 13:44, median 2.4 s, p90 5.7 s, cuts on phrase boundaries (±0.2 s: 68 %), a prop insert every ~30 s, a change of place every ~40 s. `npm run audit:ref` must be 0 FAIL before any render.
 6. **Italian = translate the reference's real narration** (ASR in `docs/reference/transcript-en-asr.json`), not invent a story: `episodes/it-ref-script.json`.
+
+
+## 10. v7 additions (read `docs/POSTMORTEM_v7.md`)
+**Animator's audit loop that worked (≈ 40 min):** ① contact sheets 1 frame/4 s *and view them*; ② render 6–8 stills of your own episode at the same story moments (`scripts/stills25.mjs`, 0.5 scale, ≈ 12 s each); ③ stack source|ours (`scripts/pairs.py`) and write each difference as a class — consistency / environment / expression / acting / blocking / pacing; ④ measure what you can (`scripts/camera-motion.py`, `scripts/palette.mjs`, `scripts/animation-audit.mjs`); ⑤ fix, re-render, re-pair; ⑥ **audit your own fixes** (v7 found 3 bugs it had just introduced).
+**Camera:** push rate is a per-shot draw from the measured distribution (25 % locked, median 2.8 %/s, 75 % push in) — `compileBeat` in `src/ink25d/episode/recipes.ts`.
+**Acting:** `gesture2` directs the listener; `refine-episode.mjs` cuts long beats at word/comma boundaries into shot/reverse-shot without touching audio.
+**Props & places:** `street` env + `SchoolBus`; `PhoneInsert` (stamp slam), `BooksInsert` (pastel spines, text reads top→bottom); bus windows = dusk gradient + silhouettes + stars; hallway cool grey-blue with cork board + clock.
+**Don'ts added:** blush; keying behaviour to cast order; trusting an audit threshold you did not derive from the reference; judging a reference frame that may be a whip-blur (extract t and t+3 s).

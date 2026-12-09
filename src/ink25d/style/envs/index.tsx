@@ -124,7 +124,8 @@ const Cafeteria: React.FC = () => {
 const Hallway: React.FC = () => {
   const lock = lockerTex('hall', '#4a5882');
   lock.wrapS = THREE.RepeatWrapping; lock.repeat.set(4, 1);
-  const win = windowTex('hall', 6, 2, '#f1d6ea', '#bfa6dc', 1);
+  // v7 [seen 2:16, 4:28-4:40]: the school hallway is grey-blue, not lavender; v6 right wall was saturated pink-violet
+  const win = windowTex('hall', 6, 2, '#cfd8ea', '#9fb0d0', 1);
   win.wrapS = THREE.RepeatWrapping; win.repeat.set(3, 1);
   const floor = checkerTex('hall-floor', '#60648a', '#575b80', 4);
   floor.wrapS = floor.wrapT = THREE.RepeatWrapping; floor.repeat.set(2, 14);
@@ -137,7 +138,13 @@ const Hallway: React.FC = () => {
       <Plane p={[0, 3.2, -8]} s={[4.4, 40]} c="#3a3c58" rot={[Math.PI / 2, 0, 0]} />
       <Plane p={[-2.2, 1.6, -8]} s={[40, 3.2]} rot={[0, Math.PI / 2, 0]} map={lock} />
       <Plane p={[2.2, 1.6, -8]} s={[40, 3.2]} rot={[0, -Math.PI / 2, 0]} map={win} unlit mul={1.1} />
-      <Plane p={[0, 1.6, -25]} s={[4.4, 3.2]} c="#8b92c4" unlit mul={1.1} />
+      <Plane p={[0, 1.6, -25]} s={[4.4, 3.2]} c="#dfe6f5" unlit mul={1.15} />
+      {/* v7 richness [seen 4:28, 4:36]: cork bulletin board with pinned notes on the locker wall, wall clock, door frames, glass doors with a bright outside */}
+      <Box p={[-2.17, 1.65, -6]} s={[0.05, 1.0, 2.4]} c="#7d5a4e" />
+      {[0, 1, 2, 3, 4].map((i) => <Box key={'n' + i} p={[-2.13, 1.5 + (i % 2) * 0.32, -5.2 - i * 0.42]} s={[0.02, 0.26, 0.2]} c={['#efe6c8', '#e7b04a', '#c9d3ea', '#efe6c8', '#d9a0a0'][i]} />)}
+      <mesh position={[2.14, 2.7, -4]} rotation={[0, -Math.PI / 2, 0]}><circleGeometry args={[0.22, 24]} /><meshBasicMaterial color="#e8e8f2" toneMapped={false} /></mesh>
+      {[-14, -22].map((z) => <Box key={'d' + z} p={[-2.15, 1.0, z]} s={[0.08, 2.1, 1.0]} c="#3a3f63" />)}
+      <GlowPlane pos={[0, 1.4, -24.5]} rot={[0, 0, 0]} size={[4, 4]} color="#fff2d8" opacity={0.5} />
       {Array.from({length: 7}, (_, i) => (
         <Plane key={i} p={[0, 3.18, -1 - i * 3]} s={[0.7, 1.7]} rot={[Math.PI / 2, 0, 0]} c="#fff4dc" unlit mul={1.5} />
       ))}
@@ -152,7 +159,8 @@ const Hallway: React.FC = () => {
 /* ===================== BUS INTERIOR (night / snow) ===================== */
 const Bus: React.FC = () => {
   const {t} = useStage();
-  const night = vGradTex('bus-night', [[0, '#232a57'], [1, '#3c3560']]);
+  // v7 [seen 1:32-1:48, 13:20]: windows show a DUSK sky (violet top -> pink -> orange horizon band) with dark tree/roof silhouettes; v6 was flat navy = a bus in a void
+  const night = vGradTex('bus-dusk', [[0, '#3b3a78'], [0.45, '#7a5a96'], [0.72, '#d9809a'], [0.9, '#f0a27c'], [1, '#2b2742']]);
   const seatC = '#3f8056';
   return (
     <group>
@@ -166,6 +174,17 @@ const Bus: React.FC = () => {
           <Plane p={[s * 1.45, 1.25, -8]} s={[30, 2.5]} rot={[0, -s * Math.PI / 2, 0]} c="#454a6c" />
           {/* window glass showing the night outside */}
           <Plane p={[s * 1.44, 1.5, -8]} s={[30, 1.15]} rot={[0, -s * Math.PI / 2, 0]} map={night} unlit mul={0.95} />
+          {/* silhouettes outside: treeline + roofs sliding past (parallax) */}
+          {Array.from({length: 14}, (_, i) => {
+            const z = ((((i * 2.3 + t * (s > 0 ? 3.2 : 2.6)) % 32) + 32) % 32) - 24;
+            return <Box key={'sil' + i} p={[s * 4.6, 0.7 + (i % 3) * 0.28, z]} s={[0.3, 1.1 + (i % 4) * 0.45, 1.3 + (i % 3) * 0.6]} c="#2a2540" unlit mul={0.9} />;
+          })}
+          {/* faint constellations in the upper panes (source 1:40: stars + joined lines at dusk) */}
+          {Array.from({length: 9}, (_, i) => (
+            <sprite key={'st' + i} position={[s * 5.2, 2.0 + ((i * 37) % 10) * 0.06, -3 - i * 1.9 + ((i * 53) % 7) * 0.2]} scale={[0.1, 0.1, 1]}>
+              <spriteMaterial color="#fff6dc" transparent opacity={0.55 + 0.35 * Math.sin(t * 2 + i)} toneMapped={false} />
+            </sprite>
+          ))}
           {/* window frames */}
           {Array.from({length: 10}, (_, i) => (
             <Box key={i} p={[s * 1.43, 1.5, 3 - i * 1.55]} s={[0.07, 1.25, 0.08]} c="#262a40" />
@@ -199,6 +218,70 @@ const Bus: React.FC = () => {
       )}
       <Dust box={[1.55, 5.5, 0, 4, -14, 4]} count={90} size={0.05} color="#ffffff" vel={[-0.2, -0.5, 1.8]} seed={8} opacity={0.85} />
       <Dust box={[-5.5, -1.55, 0, 4, -14, 4]} count={90} size={0.05} color="#ffffff" vel={[0.2, -0.5, 1.8]} seed={9} opacity={0.85} />
+    </group>
+  );
+};
+
+/* ===================== STREET AT DUSK + SCHOOL BUS (v7; source 9:48-10:04, 13:28-13:44) ===================== */
+export const SchoolBus: React.FC<{p: V; rot?: number; len?: number}> = ({p, rot = 0, len = 9}) => (
+  <group position={p} rotation={[0, rot, 0]}>
+    <Box p={[0, 1.45, 0]} s={[len, 1.9, 2.5]} c="#e2ae25" />
+    <Box p={[len / 2 - 1.1, 0.95, 0]} s={[2.2, 1.0, 2.4]} c="#dca21f" />
+    <Box p={[0, 0.75, 1.26]} s={[len + 0.05, 0.12, 0.02]} c="#1c1727" unlit />
+    <Box p={[0, 1.55, 1.26]} s={[len + 0.05, 0.1, 0.02]} c="#1c1727" unlit />
+    {Array.from({length: Math.floor(len / 1.2) - 1}, (_, i) => (
+      <group key={i} position={[-len / 2 + 1.2 + i * 1.2, 1.9, 1.27]}>
+        <Box p={[0, 0, 0]} s={[0.92, 0.7, 0.03]} c="#26263c" />
+        <Box p={[0, 0, 0.02]} s={[0.84, 0.6, 0.02]} c={i % 3 === 1 ? '#d9a35c' : '#4b5272'} unlit mul={i % 3 === 1 ? 1.2 : 0.8} />
+      </group>
+    ))}
+    {[-len * 0.32, len * 0.3].map((x, i) => (
+      <group key={i} position={[x, 0.45, 1.25]} rotation={[Math.PI / 2, 0, 0]}>
+        <mesh><cylinderGeometry args={[0.46, 0.46, 0.3, 20]} /><meshLambertMaterial color="#14141f" /></mesh>
+        <mesh position={[0, 0.16, 0]}><cylinderGeometry args={[0.2, 0.2, 0.04, 16]} /><meshLambertMaterial color="#8c90a8" /></mesh>
+      </group>
+    ))}
+    <sprite position={[len / 2 + 0.2, 0.8, 0.8]} scale={[1.2, 1.2, 1]}>
+      <spriteMaterial map={radialTex('hl', [[0, 'rgba(255,240,200,1)'], [0.4, 'rgba(255,220,150,0.35)'], [1, 'rgba(255,200,120,0)']])} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} />
+    </sprite>
+  </group>
+);
+
+const Street: React.FC = () => {
+  const {t} = useStage();
+  // dusk sky: violet -> pink -> orange band at the horizon, dark cloud bellies
+  const sky = vGradTex('street-sky', [[0, '#4a3f7e'], [0.35, '#7d5c98'], [0.62, '#d9809c'], [0.8, '#f2a67e'], [1, '#e9b98a']]);
+  const clouds = vGradTex('street-clouds', [[0, 'rgba(60,40,90,0.9)'], [1, 'rgba(60,40,90,0)']]);
+  const glow = radialTex('lampg2', [[0, 'rgba(255,214,150,1)'], [0.3, 'rgba(255,190,100,0.45)'], [1, 'rgba(255,170,80,0)']]);
+  return (
+    <group>
+      <hemisphereLight args={['#b5a4d6', '#2c2a48', 1.35]} />
+      <directionalLight position={[-6, 3, -6]} intensity={1.4} color="#ffc9a0" />
+      <Plane p={[0, 12, -40]} s={[140, 50]} map={sky} unlit mul={0.95} />
+      {/* cloud banks (dark undersides, pink lit tops) */}
+      {[[-22, 17, 0.9], [-4, 19, 1.1], [16, 16, 1.0], [34, 18, 0.8]].map(([x, y, k], i) => (
+        <Plane key={i} p={[x + Math.sin(t * 0.05 + i) * 0.5, y, -39]} s={[26 * k, 7 * k]} map={clouds} unlit mul={0.8} />
+      ))}
+      <Plane p={[0, 0, -10]} s={[140, 80]} rot={FLOOR} c="#4a4a63" />
+      <Plane p={[0, 0.02, -14]} s={[140, 9]} rot={FLOOR} c="#3a3a52" />
+      <Box p={[0, 0.05, -2.9]} s={[140, 0.12, 0.9]} c="#7b7b98" />
+      {/* school building at the left with lit windows (source 9:48) */}
+      <Box p={[-9, 3.2, -17]} s={[12, 6.4, 5]} c="#4d4767" />
+      {Array.from({length: 10}, (_, i) => (
+        <Box key={i} p={[-13.4 + (i % 5) * 2.2, 2.2 + Math.floor(i / 5) * 2.1, -14.45]} s={[1.0, 1.2, 0.05]} c={i % 3 === 0 ? '#ffd9a0' : '#6d7195'} unlit mul={i % 3 === 0 ? 1.1 : 0.75} />
+      ))}
+      {/* far treeline silhouette */}
+      {Array.from({length: 22}, (_, i) => (
+        <Box key={i} p={[-40 + i * 4, 1.5 + (i % 4) * 0.5, -34]} s={[3.4, 3 + (i % 5) * 0.7, 1]} c="#2b2744" unlit mul={0.95} />
+      ))}
+      <SchoolBus p={[5.6, 0, -6.5]} rot={0.18} />
+      {[-7, 0.5].map((x, i) => (
+        <group key={i} position={[x, 0, -3.8]}>
+          <mesh position={[0, 2.2, 0]}><cylinderGeometry args={[0.04, 0.05, 4.4, 8]} /><meshBasicMaterial color="#17171f" /></mesh>
+          <sprite position={[0, 4.4, 0]} scale={[2.6, 2.6, 1]}><spriteMaterial map={glow} transparent blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} opacity={0.9} /></sprite>
+        </group>
+      ))}
+      <Dust box={[-8, 8, 0.3, 4.5, -10, 3]} count={80} size={0.04} vel={[0.02, 0.03, 0]} seed={21} opacity={0.7} />
     </group>
   );
 };
@@ -245,6 +328,12 @@ export const ENVS = {
     grade: {tint: [0.92, 0.95, 1.04] as [number, number, number], vignette: 0.7, bloom: 0.7, exposure: 1.08, saturation: 0.6},
     light: {rim: 0.5, shade: '#0c1038', shadeAmt: 0.4, lightDir: -1},
     tint: '#d9dcff',
+  },
+  street: {
+    C: Street, bg: '#7d5c98', fog: ['#8a6a9c', 22, 90],
+    grade: {tint: [1.0, 0.96, 1.02] as [number, number, number], vignette: 0.62, bloom: 0.5, exposure: 0.95, contrast: 1.12, saturation: 0.92},
+    light: {rim: 0.7, shade: '#241c4a', shadeAmt: 0.32, lightDir: -1},
+    tint: '#f4e8f4',
   },
   stage: {
     C: StageVoid, bg: '#11132b', fog: ['#151833', 6, 22],

@@ -40,6 +40,8 @@ export interface Beat {
   react2?: Reaction;
   gaze?: Gaze;
   gesture?: Arms;
+  /** v7: the PARTNER's gesture (v6 could only direct the subject's hands -> the listener never did anything with her hands) */
+  gesture2?: Arms;
   /** gold-orb timer in seconds shown above the subject. 'cont' = continue the previous beat's timer (+ its length) */
   orb?: number | 'cont';
   /** extra orb on the partner */
@@ -52,7 +54,12 @@ export interface Beat {
   title?: {words: string[]; hi?: number[]};
   /** burned-in caption (the reference has NONE; use for Bangla/English subtitles only if you want them) */
   caption?: string;
-  insert?: {kind: 'notebook'; lines: string[]};
+  insert?:
+    | {kind: 'notebook'; lines: string[]}
+    // v7 [seen 4:00, 4:20]: phone held by two mitten hands, headline card + red RETRACTED stamp
+    | {kind: 'phone'; headline: string; sub?: string; stamp?: string; tag?: string}
+    // v7 [seen 10:16]: bookshelf of identical spines, ONE glowing differently (STRANGERS ... FRIENDS)
+    | {kind: 'books'; word: string; special: string; cite?: string};
   /** hard cut is the default (reference); use 'whip' only for scene transitions */
   transition?: 'cut' | 'whip';
   /** camera drift side, +1 / -1; default alternates automatically so consecutive shots are not mirror twins */

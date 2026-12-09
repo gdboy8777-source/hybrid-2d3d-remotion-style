@@ -19,6 +19,8 @@ export const HY = 250;
 export const HR = 150;
 
 export type Face = 'neutral' | 'smirk' | 'sly' | 'smile' | 'laugh' | 'surprise' | 'bored' | 'sad' | 'sleep' | 'sing' | 'grin' | 'worry' | 'deadpan' | 'wow' | 'wink';
+/** reference [seen all 165 frames]: nobody has blush. Kept as a switch for other channels. */
+const BLUSH_ON = false;
 export type Arms = 'rest' | 'wave' | 'cross' | 'hold' | 'point' | 'hip' | 'up' | 'chin' | 'write' | 'phone' | 'shrug' | 'lip';
 export type Hair = 'curl' | 'bun' | 'long' | 'spiky' | 'hijab' | 'bob' | 'swoop' | 'none';
 export type Top = 'hoodie' | 'jacket' | 'cardigan' | 'shirt' | 'sweater';
@@ -489,7 +491,7 @@ export function drawCharacter(canvas: HTMLCanvasElement, look: Look, s: CharStat
     const bp = pmod(frame + s.seed * 47, 118);
     const blink = s.blink !== undefined ? clamp(s.blink) : bp < 5 ? Math.abs(bp - 2.5) / 2.5 : 1;
     const lid = ex.lid * blink;
-    if (look.blush) {
+    if (look.blush && BLUSH_ON) { // v7: OFF - no character in the reference has blush (audit: Sofia/Tess pink cheeks = off-model)
       ctx.fillStyle = 'rgba(255,120,150,0.42)';
       [[-92, 44], [92, 44]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 24, 14, 0, 0, Math.PI * 2); ctx.fill(); });
     }

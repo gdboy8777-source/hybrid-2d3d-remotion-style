@@ -2,6 +2,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
 import {Stage, ShotSpec} from '../style/Stage';
 import {AgeStamp, Caption, NotebookInsert, SourceTag, Title} from '../style/Overlays';
+import {PhoneInsert, BooksInsert} from '../style/Inserts';
 import {compileBeat} from './recipes';
 import {resolveOrbs, validateStoryboard} from './validate';
 import {channelOf} from '../channel';
@@ -47,7 +48,9 @@ export const Episode: React.FC<{sb: Storyboard}> = ({sb}) => {
         return (
           <Sequence key={i} from={tl.from[i]} durationInFrames={d}>
             {b.framing === 'insert' && b.insert ? (
-              <NotebookInsert lines={b.insert.lines} dur={d / fps} />
+              b.insert.kind === 'phone' ? <PhoneInsert headline={b.insert.headline} sub={b.insert.sub} stamp={b.insert.stamp} tag={b.insert.tag} dur={d / fps} />
+              : b.insert.kind === 'books' ? <BooksInsert word={b.insert.word} special={b.insert.special} cite={b.insert.cite} dur={d / fps} />
+              : <NotebookInsert lines={b.insert.lines} dur={d / fps} />
             ) : (
               <Stage shot={{...compileBeat(b, i), dur: d / fps, bar: ch.letterbox, numerals: ch.numerals, overlay: overlayFor(b, ch, captions)} as ShotSpec} />
             )}

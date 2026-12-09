@@ -58,3 +58,12 @@ node scripts/stills25.mjs 59 184 486 --comp=Episode-it-demo --scale=0.5 && npm r
 npm run dev                                       # Studio: Episode-it-demo, Showcase, legacy Demo / S-*
 ```
 Evidence: `docs/stills/IT-v5-contact-sheet.jpg` (9 stills) · `docs/compare/v5-pair*.jpg` (source | ours). Palette gate 9/9 PASS. **Not done:** full render (CI/GPU), hero 3/4 face + teeth mouth, grey-blue cafeteria, phone/crosshair/portrait-card/galaxy shots, 300-head theatre — see POSTMORTEM_v5 §5.
+
+
+## Status (v7) — see `docs/POSTMORTEM_v7.md`
+Animator audit of v6 against the reference (stills pairs + **measured camera motion** on 40 takes). Fixed: no blush; bus dusk windows + head-on-shoulder; street-at-dusk + school bus env; phone and bookshelf inserts; crowd seated on real stools; face2 overlapping heads; hallway grey-blue + cork board/clock; partner gestures (`gesture2`); per-shot camera law from measurement; episode `it-ref7` (72 beats, median 2.48 s, audit 0 FAIL). Pairs: `docs/compare/v7-pairs-A.jpg`, `v7-pairs-B.jpg`; sheet `docs/stills/v7-contact-sheet.jpg`.
+**Not done (POSTMORTEM_v7 §5):** tighter bus close-ups, larger street bus, hallway glass-door end, tilted phone, full render.
+```
+npm run refine:ref && npm run audit:ref7
+node scripts/stills25.mjs 240 1005 3443 3626 3700 3860 --comp=Episode-it-ref7 --scale=0.5
+```

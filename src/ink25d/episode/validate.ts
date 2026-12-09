@@ -27,7 +27,13 @@ export function validateStoryboard(sb: Storyboard): Issue[] {
     if (!b.cast?.length && b.framing !== 'insert') e(i, 'cast is empty');
     for (const c of b.cast ?? []) if (!LOOKS[c]) e(i, `unknown cast "${c}" (have: ${Object.keys(LOOKS).join(', ')})`);
     if (b.face && !FACE_NAMES.includes(b.face)) e(i, `unknown face "${b.face}" (have: ${FACE_NAMES.join(', ')})`);
-    if (b.framing === 'insert' && !b.insert?.lines?.length) e(i, 'framing "insert" needs insert.lines');
+    if (b.framing === 'insert') {
+      const ins = b.insert;
+      if (!ins) e(i, 'framing "insert" needs `insert`');
+      else if (ins.kind === 'notebook' && !ins.lines?.length) e(i, 'notebook insert needs insert.lines');
+      else if (ins.kind === 'phone' && !ins.headline) e(i, 'phone insert needs insert.headline');
+      else if (ins.kind === 'books' && !(ins.word && ins.special)) e(i, 'books insert needs insert.word + insert.special');
+    }
     if (b.speaker !== undefined && !b.cast?.[b.speaker]) e(i, `speaker ${b.speaker} is not in cast`);
     if (b.orb === 'cont' && i === 0) e(i, "orb 'cont' on the first beat has nothing to continue");
   });

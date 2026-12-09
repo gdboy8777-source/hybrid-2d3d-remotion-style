@@ -11,6 +11,7 @@ import bnDemo from '../episodes/bn-demo.json';
 import itDemo from '../episodes/it-demo.json';
 import v6Lab from '../episodes/v6-lab.json';
 import itRef from '../episodes/it-ref.json';
+import itRef7 from '../episodes/it-ref7.json';
 
 /**
  * v5: TWO engines live here.
@@ -22,6 +23,7 @@ const EPISODES: Record<string, Storyboard> = {
   'it-demo': itDemo as unknown as Storyboard,
   'v6-lab': v6Lab as unknown as Storyboard,
   'it-ref': itRef as unknown as Storyboard,
+  'it-ref7': itRef7 as unknown as Storyboard,
   demo: demo as unknown as Storyboard,
   'bn-demo': bnDemo as unknown as Storyboard,
 };
