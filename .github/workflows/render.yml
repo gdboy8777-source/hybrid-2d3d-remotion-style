@@ -1,0 +1,20 @@
+name: Render
+on:
+  workflow_dispatch:
+    inputs:
+      composition: {description: 'Composition id', default: 'Demo'}
+      scale: {description: 'Render scale (0.5 = fast preview)', default: '1'}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20, cache: npm}
+      - run: npm ci
+      - name: Chrome deps
+        run: sudo apt-get update && sudo apt-get install -y libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libgbm1 libasound2t64 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 ffmpeg
+      - name: Render (CPU WebGL = swangle; use --gl=angle on GPU machines)
+        run: npx remotion render src/index.ts "${{ inputs.composition }}" out/video.mp4 --gl=swangle --scale=${{ inputs.scale }} --concurrency=2 --crf=20
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: out/video.mp4}

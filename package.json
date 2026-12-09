@@ -1,0 +1,29 @@
+{
+  "name": "hybrid-2d3d-remotion-style",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "2D + 3D (three.js) hybrid 'paper-diorama' style engine for Remotion",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Demo out/still.png --frame=60 --gl=${GL:-swangle}",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render src/index.ts Demo out/demo.mp4 --gl=${GL:-swangle} --concurrency=2",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/three": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}
